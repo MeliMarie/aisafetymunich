@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- The Learning page was split into /fellowships/, the home page and /resources. This page only forwards old links,
+<!-- The Learning page was split into the home page, /fellowships/<name> and /resources. This page only forwards old links,
      sending each old #section to where it lives now. -->
-<title>Fellowships | Munich AI Safety Initiative (MAISI)</title>
+<title>Our fellowships | Munich AI Safety Initiative (MAISI)</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://munichaisafety.com/fellowships/">
+<link rel="canonical" href="https://munichaisafety.com/">
 <script>
   (function () {
     var h = window.location.hash, q = window.location.search, moved = {
@@ -16,15 +16,15 @@
       '#reading': '/fellowships/compute-verification#reading',
       '#resources': '/resources', '#start-here': '/resources#start-here', '#courses': '/resources#courses',
       '#research': '/resources#research', '#careers': '/resources#careers',
-      '#projects': '/fellowships/', '#get-involved': '/fellowships/', '#contact': '/#contact',
-      '#events': '/' + q + '#events', '#register': '/' + q + '#register'
+      '#projects': '/#fellowships', '#get-involved': '/#get-involved', '#contact': '/#contact',
+      '#events': '/' + q + '#events'
     }[h];
-    window.location.replace(moved || '/fellowships/');
+    window.location.replace(moved || '/#fellowships');
   })();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/fellowships/"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=/#fellowships"></noscript>
 </head>
 <body>
-<p>This page has moved to <a href="/fellowships/">Fellowships</a>.</p>
+<p>This page has moved to <a href="/#fellowships">Our fellowships</a> on the home page.</p>
 </body>
 </html>

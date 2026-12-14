@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Research | Munich AI Safety Initiative (MAISI)</title>
+<title>AI Safety Research | Munich AI Safety Initiative (MAISI)</title>
 <meta name="description" content="Research from the Munich AI Safety Initiative: a prize-winning study of how frontier language models change their beliefs after arguing a side, and a database of AI incidents.">
 <link rel="canonical" href="https://munichaisafety.com/research">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
-<meta property="og:title" content="Research | Munich AI Safety Initiative (MAISI)">
+<meta property="og:title" content="AI Safety Research | Munich AI Safety Initiative (MAISI)">
 <meta property="og:description" content="Research from the Munich AI Safety Initiative: a prize-winning study of how frontier language models change their beliefs after arguing a side, and a database of AI incidents.">
 <meta property="og:url" content="https://munichaisafety.com/research">
 <meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon.png">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-<link rel="icon" type="image/png" href="/assets/img/maissi-emblem.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -37,7 +37,6 @@
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Site">
       <a href="/about">About</a>
-      <a href="/fellowships/">Fellowships</a>
       <a href="/research" aria-current="page">Research</a>
       <a href="/resources">Resources</a>
     </nav>
@@ -56,7 +55,7 @@
       <div class="page-hero__inner">
         <div class="page-hero__copy">
           <h1 id="hero-title" class="h1">Research</h1>
-          <p class="lead">Research by members of MAISI: experiments on how frontier AI models behave, and work on how AI incidents are reported.</p>
+          <p class="lead">Projects by our members, from experiments on frontier AI models to a database of reported AI incidents.</p>
         </div>
         <svg class="page-hero__plot" viewBox="40 24 424 296" aria-hidden="true" focusable="false">
           <path class="plot-grid" d="M60 60H452M60 120H452M60 180H452M60 240H452"/>
@@ -86,8 +85,8 @@
        TO ADD A PROJECT, copy one <li> block. The head is a band across the top of the card (project__band,
        outside project__body), with a line under it and dots at its right end. The class project--winner
        on the article makes the band blue: that is for the winning project, so keep it for one card at most.
-       From 64em the first card takes 7 of 12 columns and the second 5; with three or more
-       projects, change grid-template-columns of .projects in site.css.
+       From 64em the first card takes 7 of 12 columns and the second 5; any card after them spans
+       the full width (layout of .projects in site.css).
        ================================================================ -->
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container">
@@ -118,7 +117,7 @@
             </div>
             <div class="project__body">
               <h3 class="project__title"><a href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener">From Self-Persuasion to Self-Dissuasion: Frontier LLMs Doubt the Side They Argue<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
-              <p class="project__text">Self-persuasion, the tendency to adopt a position one was assigned to argue, is well documented in humans and has also been observed in language models. We tested whether it holds for current frontier models: each model argued for and against factual claims and, after each argument, stated its probability that the claim is true. As in earlier work, GPT-4o and GPT-4.1 shift towards the side they argued. GPT-6.x and Claude 5.5 (except Claude Haiku), however, shift away from it: arguing that a claim is true lowers their confidence that it is true. This is the reverse of self-persuasion. Systems in which models argue assigned positions, such as AI debate, should measure this bias for each model they deploy.</p>
+              <p class="project__text">Self-persuasion, the tendency to adopt a position one was assigned to argue, has been observed in humans and in earlier language models such as GPT-4o. We tested whether it holds for current frontier models. Most GPT-6.x and Claude 5.5 models show the opposite: arguing that a claim is true makes them less confident that it is true. To our knowledge, this is the first report of such a reversal, with implications for AI debate and other systems in which models argue assigned positions.</p>
               <div class="project__actions">
                 <a class="text-link" href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener">Sprint results <span class="arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
               </div>
@@ -136,7 +135,7 @@
               </div>
             </div>
             <div class="project__body">
-              <h3 class="project__title"><a href="/?interest=incident-database#register">AI incident database</a></h3>
+              <h3 class="project__title">AI incident database</h3>
               <p class="project__text">A database of reported AI incidents, built by members of the community.</p>
               <div class="project__block">
                 <p class="project__label">What we do</p>
@@ -147,8 +146,28 @@
                 </ol>
               </div>
               <div class="project__actions">
-                <a class="btn btn-primary btn-sm" href="/?interest=incident-database#register">Join the project <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="mailto:hello@safeaimunich.org?subject=Incident%20database">Ask a question</a>
+                <a class="btn btn-primary btn-sm" href="mailto:hello@safeaimunich.org?subject=Joining%20the%20incident%20database">Help build it <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Placeholder for the fellowship projects that are still running. Replace it with one card per
+             project once they are finished. -->
+        <li data-reveal style="--reveal-delay: 180ms">
+          <article class="project">
+            <div class="project__head project__band">
+              <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></span>
+              <div>
+                <p class="project__kind">Fellowship projects</p>
+                <p class="project__sub">In progress</p>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3 class="project__title"><a href="/fellowships/">Projects from our fellowships</a></h3>
+              <p class="project__text">Fellows from our two fellowships are working on research projects right now. We will add them here once they are finished.</p>
+              <div class="project__actions">
+                <a class="text-link" href="/fellowships/">See the fellowships <span class="arrow" aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
@@ -163,9 +182,7 @@
       <div class="closing" data-reveal>
         <div class="closing__main">
           <h2 id="join-title" class="h2">Do research with us</h2>
-          <p class="lead">Join a project that is already running, and work on it with other members of the community.</p>
-          <a class="btn btn-primary" href="/#register">Register your interest <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
+          <p class="lead">Join a project that is already running, and work on it with other members of the community.</p>        </div>
         <div class="closing__side">
           <h3 class="h3">Have your own idea?</h3>
           <p>Tell us what you want to work on and we will help make it happen.</p>
@@ -187,10 +204,8 @@
       </div>
       <nav class="site-footer__col" aria-label="Fellowships">
         <p class="site-footer__title">Fellowships</p>
-        <a href="/fellowships/">Overview</a>
         <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
         <a href="/fellowships/compute-verification">Compute Verification Fellowship</a>
-        <a href="/#register">Register</a>
       </nav>
       <nav class="site-footer__col" aria-label="Community">
         <p class="site-footer__title">Community</p>

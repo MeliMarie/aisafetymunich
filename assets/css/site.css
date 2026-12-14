@@ -111,6 +111,14 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(3px); }
 }
 .tag--accent { background: var(--accent-soft); border-color: transparent; color: var(--accent-strong); }
 .tag--ink { background: var(--text); border-color: var(--text); color: var(--bg); }
+/* Status: a dated notice such as "Next cohort: ...", where a button would otherwise be. The same
+   outlined pill as a tag, but bigger. */
+.status {
+  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+  padding: 10px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--bg); color: var(--text);
+  font-size: 0.9375rem; line-height: 1.35; font-weight: 600;
+}
 
 /* ---------- Header ---------- */
 .site-header {
@@ -307,7 +315,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .offer__actions { margin-top: 4px; }
 }
 @media (min-width: 64em) {
-  .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- Fellowships overview: the two fellowships side by side ----------
@@ -639,50 +647,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .resource-group__head { position: sticky; top: calc(var(--header-height) + var(--subnav-h, 0px) + 32px); }
 }
 
-/* ---------- Registration form ---------- */
-.reg-layout { display: grid; gap: var(--space-6); align-items: start; }
-.reg-layout .section-head { margin-bottom: 0; }
-.reg-aside { display: grid; gap: var(--space-3); }
-@media (min-width: 64em) {
-  .reg-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); }
-  .reg-aside { position: sticky; top: calc(var(--header-height) + var(--subnav-h, 0px) + 32px); }
-}
-.reg-form { display: grid; gap: 22px; padding: clamp(22px, 3.5vw, 40px); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
-.field { display: grid; gap: 7px; }
-fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
-.field > label:not(.check), .field legend { padding: 0; font-weight: 600; font-size: 0.9688rem; color: var(--text); }
-.field .hint, .hint { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
-.hint a { color: var(--accent); }
-.field input[type="text"], .field input[type="email"], .field textarea {
-  width: 100%; min-height: 48px; padding: 11px 14px;
-  font: inherit; color: var(--text);
-  background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
-  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
-}
-.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.field textarea { min-height: 132px; resize: vertical; }
-.field input:hover, .field textarea:hover { border-color: var(--muted); }
-.field input:focus-visible, .field textarea:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.field [aria-invalid="true"] { border-color: var(--danger); }
-.checks { display: grid; gap: 10px; margin-top: 4px; }
-.check { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease; }
-.check:hover { border-color: var(--muted); }
-.check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.check:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
-.check:has(input:disabled):hover { border-color: var(--border-strong); }
-.check input { flex: none; width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--accent); }
-.check small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 0.875rem; line-height: 1.45; }
-.check--plain { padding: 0; border: 0; font-weight: 400; font-size: 0.9063rem; line-height: 1.5; color: var(--muted); }
-.check--plain:hover, .check--plain:has(input:checked) { background: transparent; }
-.check--plain a { color: var(--accent); }
-.field-error { color: var(--danger); font-size: 0.875rem; font-weight: 500; }
-.field-error:empty { display: none; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.reg-status { padding: 14px 16px; border-radius: var(--radius-md); font-size: 0.9688rem; }
-.reg-status:empty { display: none; }
-.reg-status--ok { background: var(--ok-soft); color: var(--ok); }
-.reg-status--err { background: var(--danger-soft); color: var(--danger); }
-
 /* ---------- People ---------- */
 .person { gap: 8px; }
 .person__role { color: var(--accent); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -848,7 +812,11 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width: 40em) {
   .project { --pad: var(--space-4); }
 }
-@media (min-width: 64em) { .projects { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+/* From 64em: the first two cards side by side (7 and 5 of 12 columns); any card after them spans the full width */
+@media (min-width: 64em) {
+  .projects { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .projects > li:nth-child(n+3) { grid-column: 1 / -1; }
+}
 
 /* ---------- Prose (legal pages) ---------- */
 .prose { max-width: var(--measure); display: grid; gap: var(--space-2); }

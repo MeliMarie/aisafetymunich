@@ -16,14 +16,30 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon.png">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-<link rel="icon" type="image/png" href="/assets/img/maissi-emblem.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Analytics: paste the GoatCounter snippet here once the account exists (see README.md). -->
+<!-- Structured data for search engines: the fellowship as a course. Keep it in step with the page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "AI Safety Fellowship",
+  "description": "A six-week introduction to AI safety for students from every discipline in Munich: one topic a week, from AI failures and jobs to alignment and governance, ending with projects and next steps.",
+  "url": "https://munichaisafety.com/fellowships/ai-safety",
+  "inLanguage": "en",
+  "provider": {
+    "@type": "Organization",
+    "name": "Munich AI Safety Initiative",
+    "url": "https://munichaisafety.com/"
+  }
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +53,6 @@
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Site">
       <a href="/about">About</a>
-      <a href="/fellowships/" aria-current="page">Fellowships</a>
       <a href="/research">Research</a>
       <a href="/resources">Resources</a>
     </nav>
@@ -53,7 +68,7 @@
   <section class="page-hero page-hero--compact" aria-labelledby="hero-title">
     <div class="container">
       <div class="page-hero__inner">
-        <a class="crumb" href="/fellowships/"><span aria-hidden="true">←</span> Fellowships</a>
+        <a class="crumb" href="/#fellowships"><span aria-hidden="true">←</span> Our fellowships</a>
         <h1 id="hero-title" class="h1">AI Safety Fellowship</h1>
         <p class="lead">A six-week introduction to AI safety for students from every discipline.</p>
       </div>
@@ -66,12 +81,14 @@
         <dl class="facts">
           <div><dt>Length</dt><dd>Six weeks, one session a week</dd></div>
           <div><dt>Open to</dt><dd>Students from all disciplines</dd></div>
-          <div><dt>Good fit if</dt><dd>You are new to AI safety and want a structured start, whatever you study</dd></div>
+          <div><dt>Good fit if</dt><dd>You want a structured way into AI safety or to go deeper, whether you are new to it or already know the basics</dd></div>
           <div><dt>Cohort</dt><dd>Current cohort started <time datetime="2026-11-17">17 November 2026</time></dd></div>
           <div><dt>Lead</dt><dd>Begüm Balat</dd></div>
         </dl>
         <div class="programme__actions">
-          <a class="btn btn-primary" href="https://forms.gle/bB5veM4RntUCavif7" target="_blank" rel="noopener noreferrer">Apply on Google Forms <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <!-- Applications are closed until the next cohort. To reopen them, put back the Apply button:
+               <a class="btn btn-primary" href="https://forms.gle/bB5veM4RntUCavif7" target="_blank" rel="noopener noreferrer">Apply on Google Forms <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> -->
+          <p class="status">Next cohort: summer semester 2027</p>
         </div>
       </div>
       <div class="programme__main">
@@ -91,7 +108,7 @@
             <li><span class="weeks__label">Week 6</span><span class="weeks__topic">Projects &amp; next steps</span></li>
           </ol>
         </div>
-        <p class="programme__note" data-reveal>The current cohort started on Tuesday, 17 November 2026. You can still apply through the form, and we will get in touch about next steps.</p>
+        <p class="programme__note" data-reveal>The current cohort started on Tuesday, 17 November 2026.</p>
         <div class="panel" data-reveal>
           <div class="panel__title">
             <h2 class="h3">Questions?</h2>
@@ -142,10 +159,8 @@
       </div>
       <nav class="site-footer__col" aria-label="Fellowships">
         <p class="site-footer__title">Fellowships</p>
-        <a href="/fellowships/">Overview</a>
         <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
         <a href="/fellowships/compute-verification">Compute Verification Fellowship</a>
-        <a href="/#register">Register</a>
       </nav>
       <nav class="site-footer__col" aria-label="Community">
         <p class="site-footer__title">Community</p>
