@@ -86,16 +86,40 @@
           entry.target.classList.add('is-visible');
           io.unobserve(entry.target);
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
       Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
     } else {
       Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-visible'); });
     }
   }
 
+  // ---------- Sub-menu (Learning page): mark the chapter in view ----------
+  // Each link points at the start of a chapter. The current chapter is the last one whose start
+  // has scrolled up past the bottom of the sub-menu; above the first chapter, none is marked.
+  var subnav = doc.querySelector('.subnav');
+  if (subnav) {
+    var spyLinks = Array.prototype.slice.call(subnav.querySelectorAll('a[href^="#"]'));
+    var spyTargets = spyLinks.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+    var spyQueued = false;
+    var spy = function () {
+      spyQueued = false;
+      var line = subnav.getBoundingClientRect().bottom + 40;
+      var current = -1;
+      spyTargets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) current = i; });
+      spyLinks.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!spyQueued) { spyQueued = true; window.requestAnimationFrame(spy); }
+    }, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+  }
+
   /* ------------------------------------------------------------------
      GOOGLE FORM SETUP
-     The registration form on /student-initiative/ submits straight into the Google
+     The registration form on the home page submits straight into the Google
      Form "MAISSI Interest Form". Responses appear in Google Forms under
      Responses (and in the linked Sheet, if one is set up).
 
@@ -147,7 +171,7 @@
   }
 
   // Links with data-interest="<option value>" pre-select that option. From other pages,
-  // /student-initiative/?interest=compute-verification#register (or =incident-database) does the same.
+  // /?interest=compute-verification#register (or =incident-database) does the same.
   Array.prototype.forEach.call(doc.querySelectorAll('a[data-interest]'), function (link) {
     link.addEventListener('click', function () { preselect(link.getAttribute('data-interest')); });
   });

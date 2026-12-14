@@ -33,7 +33,7 @@
   --space-6: 48px;
   --space-8: 64px;
   --space-12: 96px;
-  --section-y: clamp(72px, 4.5rem + 4vw, 136px);
+  --section-y: clamp(64px, 3.5rem + 3vw, 112px);
 
   /* Shape */
   --radius-sm: 6px;
