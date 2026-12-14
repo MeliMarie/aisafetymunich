@@ -1,8 +1,11 @@
 /* MAIS interactive net: the Olympiapark roof as a live network, plus the animated logo mark.
    No dependencies. Colors come from the element's CSS tokens (--muted for cables, --accent for signals, --text for the logo).
-     <div data-mais-net></div>        cable-net roof with travelling signals; nodes react to the cursor
+     <div data-mais-net></div>        cable-net roof. It appears from its peaks down, signals run along single cables.
+                                      It dents under the cursor, without lighting up
      <canvas data-mais-logo></canvas> logo mark: tower, arc and net, drawn still. Add data-animate for travelling signals and hover
-   Options: data-speed (default 0.4). Pauses out of view; one still frame for prefers-reduced-motion. */
+   Options: data-speed (default 0.4), data-ink (0 to 0.5, default 0: stronger lines, for light backgrounds). Pauses out of view; one still frame for prefers-reduced-motion.
+   Logo only, for large drawings: data-weight (line weight, default 1), data-nodes (node size, default 1),
+   data-reach (cursor radius as a share of the width, default 0.45), data-push (how far nodes move, default 60). */
 (function (global) {
   'use strict';
   var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -50,21 +53,24 @@
     { x: 1.35, z: -0.2, h: 0.45, r: 0.65, mast: [0.3, -0.3] }, { x: 2.0, z: 0.1, h: 0.32, r: 0.55 }
   ];
   function net(el, opts) {
+    var ink = (opts && opts.ink) || 0;
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true'); canvas.__maisOwned = true;
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
     el.appendChild(canvas);
     var o = { x0: -2.8, x1: 2.8, z0: -1.35, z1: 1.35, nx: 96, nz: 46, th: 0.025, yaw: -0.82, pitch: 0.62, peaks: PEAKS };
     var line = token(el, '--muted', [157, 176, 200]), acc = token(el, '--accent', [255, 145, 80]), txt = token(el, '--text', [230, 237, 246]);
+    var mix = function (a, b, u) { return [Math.round(a[0] + (b[0] - a[0]) * u), Math.round(a[1] + (b[1] - a[1]) * u), Math.round(a[2] + (b[2] - a[2]) * u)]; };
+    var glint = mix(acc, [255, 255, 255], 0.55);
     var height = function (x, z) {
       var s = 0;
       for (var i = 0; i < o.peaks.length; i++) { var p = o.peaks[i], d = Math.hypot(x - p.x, (z - p.z) * 1.15) / p.r; if (d < 1) s += Math.pow(p.h * Math.pow(1 - d, 1.7), 4); }
       return Math.pow(s, 0.25);
     };
-    var pts = [], nx = o.nx, nz = o.nz;
+    var pts = [], nx = o.nx, nz = o.nz, cols = nx + 1;
     for (var j = 0; j <= nz; j++) for (var i = 0; i <= nx; i++) {
       var x = o.x0 + (o.x1 - o.x0) * i / nx, z = o.z0 + (o.z1 - o.z0) * j / nz, h = height(x, z);
-      pts.push({ x: x, z: z, h: h, m: h > o.th, a: 0, sx: 0, sy: 0 });
+      pts.push({ x: x, z: z, h: h, m: h > o.th, lum: 0, order: 0, sx: 0, sy: 0, k: 1, A: 0, a: 0, c: 0 });
     }
     var live = pts.filter(function (p) { return p.m; });
     // Shading: height (higher = brighter) mixed with Lambert light from the upper right
@@ -74,68 +80,134 @@
       var e = 0.02, dx = (height(p.x + e, p.z) - height(p.x - e, p.z)) / (2 * e), dz = (height(p.x, p.z + e) - height(p.x, p.z - e)) / (2 * e);
       var nl = Math.hypot(dx, 1, dz), lam = Math.max(0, (-dx * L[0] + L[1] - dz * L[2]) / nl);
       p.lum = Math.max(0, Math.min(1, 0.6 * Math.pow(p.h / hMax, 0.8) + 0.5 * lam - 0.12));
+      p.order = 1 - Math.pow(p.h / hMax, 0.5); // the roof appears from its peaks down to the hem
     });
-    var LEVELS = 8;
-    var waves = [], lastSpawn = 0;
-    function edges(fn) {
-      for (var j = 0; j <= nz; j++) for (var i = 0; i <= nx; i++) {
-        var p = pts[j * (nx + 1) + i]; if (!p.m) continue;
-        if (i < nx) { var q = pts[j * (nx + 1) + i + 1]; if (q.m) fn(p, q); }
-        if (j < nz) { var q2 = pts[(j + 1) * (nx + 1) + i]; if (q2.m) fn(p, q2); }
+    // Every cable segment once, as pairs of points
+    var E = [];
+    for (var ej = 0; ej <= nz; ej++) for (var ei = 0; ei <= nx; ei++) {
+      var ep = pts[ej * cols + ei]; if (!ep.m) continue;
+      if (ei < nx && pts[ej * cols + ei + 1].m) E.push(ep, pts[ej * cols + ei + 1]);
+      if (ej < nz && pts[(ej + 1) * cols + ei].m) E.push(ep, pts[(ej + 1) * cols + ei]);
+    }
+    // Unbroken stretches of cable, lengthwise and crosswise: the tracks the signals travel on
+    var runs = [];
+    function scan(count, len, at, min) {
+      for (var n = 0; n < count; n++) {
+        var s0 = -1;
+        for (var m = 0; m <= len; m++) {
+          var on = m < len && pts[at(n, m)].m;
+          if (on && s0 < 0) s0 = m;
+          if (!on && s0 >= 0) { if (m - s0 >= min) { var ids = []; for (var q = s0; q < m; q++) ids.push(at(n, q)); runs.push(ids); } s0 = -1; }
+        }
       }
     }
+    scan(nz + 1, cols, function (r, c) { return r * cols + c; }, 30);
+    scan(cols, nz + 1, function (c, r) { return r * cols + c; }, 18);
+
+    var NB = 14, NA = 8, TAIL = 18, base = [], over = [];
+    for (var b0 = 0; b0 < NB; b0++) base.push([]);
+    for (var a0 = 0; a0 < NA; a0++) over.push([]);
+    var signals = [], lit = [], nextSignal = 0, start = 0, lastNow = 0;
+    // Exponential smoothing, independent of frame rate: tau is the time (ms) to cover about two thirds of the way.
+    var ease = function (cur, to, dt, tau) { return cur + (to - cur) * (1 - Math.exp(-dt / tau)); };
+    var mx = 0, my = 0, mi = 0;
+
     function draw(t, st) {
       var W = st.W, H = st.H, ctx = st.ctx, mouse = st.mouse;
       if (!W || !H) return;
-      var mo = !reduced(), tt = mo ? t : 0;
+      var mo = !reduced(), tt = mo ? t : 0, now = performance.now();
+      if (!start) start = now;
+      var dt = lastNow ? Math.min(64, now - lastNow) : 16; lastNow = now;
+      var narrow = W < 640, R = Math.max(110, Math.min(170, W * 0.14));
+
+      // Pointer: the net gives way under the cursor, like fabric under a hand. No light, only shape.
+      // The dent trails the cursor a little and eases in and out.
+      var inside = mo && mouse.x > -R && mouse.x < W + R && mouse.y > -R && mouse.y < H + R;
+      if (inside && mi < 0.02) { mx = mouse.x; my = mouse.y; }
+      if (inside) { mx = ease(mx, mouse.x, dt, 110); my = ease(my, mouse.y, dt, 110); }
+      mi = ease(mi, inside ? 1 : 0, dt, inside ? 200 : 450);
+
+      // Entrance: the roof appears from its peaks down
+      var rp = mo ? Math.min(1, (now - start) / 2400) : 1, re = (1 - Math.pow(1 - rp, 3)) * 1.3;
+
+      // Signals: a point of light with a fading tail, running along one cable
+      for (var li = 0; li < lit.length; li++) lit[li].c = 0;
+      lit.length = 0;
+      if (mo) {
+        if (rp >= 1 && now > nextSignal && signals.length < (narrow ? 2 : 4)) {
+          signals.push({ ids: runs[(Math.random() * runs.length) | 0], pos: 0, v: 15 + Math.random() * 9, rev: Math.random() < 0.5 });
+          nextSignal = now + 700 + Math.random() * 1500;
+        }
+        for (var si = signals.length - 1; si >= 0; si--) {
+          var sg = signals[si], sn = sg.ids.length;
+          sg.pos += sg.v * dt / 1000;
+          if (sg.pos > sn - 1 + TAIL) { signals.splice(si, 1); continue; }
+          var env = Math.min(1, sg.pos / 5);
+          for (var tb = 0; tb <= TAIL; tb++) {
+            var at = Math.floor(sg.pos) - tb; if (at < 0 || at > sn - 1) continue;
+            var pt = pts[sg.ids[sg.rev ? sn - 1 - at : at]], tv = env * Math.pow(Math.max(0, 1 - (sg.pos - at) / TAIL), 2.2);
+            if (tv > pt.c) pt.c = tv;
+            lit.push(pt);
+          }
+        }
+      }
+
       ctx.clearRect(0, 0, W, H);
-      var yaw = o.yaw + (mo ? Math.sin(tt * 0.00006) * 0.16 : 0);
-      var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(o.pitch), sp = Math.sin(o.pitch);
-      var narrow = W < 640;
-      var S = Math.min(W * (narrow ? 0.3 : 0.25), H * (narrow ? 0.42 : 0.5)), cx = W * (narrow ? 0.62 : 0.7), cy = H * (narrow ? 0.5 : 0.5), f = 4.2;
-      function proj(x, y, z) { var xr = x * cyw - z * syw, zr = x * syw + z * cyw, yy = y * cp - zr * sp, zz = y * sp + zr * cp, k = f / (f - zz); return [cx + xr * S * k, cy - yy * S * k]; }
-      if (mo && t - lastSpawn > 1800) { lastSpawn = t; var sp0 = live[(Math.random() * live.length) | 0]; waves.push({ x: sp0.x, z: sp0.z, t0: t }); }
-      while (waves.length && t - waves[0].t0 > 4200) waves.shift();
-      for (var k = 0; k < live.length; k++) {
-        var p = live[k], a = 0;
-        for (var w = 0; w < waves.length; w++) { var wv = waves[w], age = (t - wv.t0) / 1000, d = Math.hypot(p.x - wv.x, p.z - wv.z), q = (d - age * 0.62) / 0.08; a += Math.exp(-q * q) * Math.max(0, 1 - age / 4); }
-        var br = mo ? 0.012 * Math.sin(tt * 0.0011 + p.x * 2.3 + p.z * 3.1) : 0;
-        var s = proj(p.x, p.h + br, p.z), sx = s[0], sy = s[1];
-        var dm = Math.hypot(sx - mouse.x, sy - mouse.y);
-        if (dm < 140) { var qm = 1 - dm / 140; a += qm * qm; sy += qm * qm * 10; }
-        p.sx = sx; p.sy = sy; p.a = Math.min(1, a);
+      var yaw = o.yaw + (mo ? Math.sin(tt * 0.00006) * 0.16 : 0), pitch = o.pitch;
+      var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var S = Math.min(W * (narrow ? 0.3 : 0.25), H * (narrow ? 0.42 : 0.5)), cx = W * (narrow ? 0.62 : 0.7), cy = H * 0.5, f = 4.2;
+      var kMin = 1e9, kMax = -1e9, n, p;
+      for (n = 0; n < live.length; n++) {
+        p = live[n];
+        var y = p.h + (mo ? 0.012 * Math.sin(tt * 0.0011 + p.x * 2.3 + p.z * 3.1) : 0);
+        var xr = p.x * cyw - p.z * syw, zr = p.x * syw + p.z * cyw, yy = y * cp - zr * sp, k = f / (f - (y * sp + zr * cp));
+        p.sx = cx + xr * S * k; p.sy = cy - yy * S * k; p.k = k;
+        if (k < kMin) kMin = k; if (k > kMax) kMax = k;
       }
-      var shade = []; for (var lv = 0; lv < LEVELS; lv++) shade.push([]);
-      edges(function (p, q) { shade[Math.min(LEVELS - 1, (((p.lum + q.lum) / 2) * LEVELS) | 0)].push(p, q); });
-      for (var lv2 = 0; lv2 < LEVELS; lv2++) {
-        var b = shade[lv2]; if (!b.length) continue;
-        var u = (lv2 + 0.5) / LEVELS;
-        var col = [line[0] + (txt[0] - line[0]) * u, line[1] + (txt[1] - line[1]) * u, line[2] + (txt[2] - line[2]) * u].map(Math.round);
-        ctx.strokeStyle = rgba(col, 0.08 + u * u * 0.62); ctx.lineWidth = 0.55 + u * 0.55; ctx.beginPath();
-        for (var k2 = 0; k2 < b.length; k2 += 2) { ctx.moveTo(b[k2].sx, b[k2].sy); ctx.lineTo(b[k2 + 1].sx, b[k2 + 1].sy); }
+      var kr = (kMax - kMin) || 1, RR = R * R;
+      for (n = 0; n < live.length; n++) {
+        p = live[n];
+        var near = (p.k - kMin) / kr; // 1 = closest to the viewer
+        var rv = Math.max(0, Math.min(1, (re - p.order) / 0.3)); rv = rv * rv * (3 - 2 * rv);
+        if (mi > 0.01) { var dxm = p.sx - mx, dym = p.sy - my; p.sy += mi * Math.exp(-2.2 * (dxm * dxm + dym * dym) / RR) * 8; }
+        var u = Math.min(1, p.lum * (0.62 + 0.38 * near));
+        p.A = Math.min(1, 0.07 + ink * 0.5 + u * u * (0.62 + ink)) * rv; // far cables are fainter: depth without fog
+        p.a = p.c * rv;
+      }
+
+      // The net itself, drawn in a few batches from faint to bright
+      var e, bi;
+      for (bi = 0; bi < NB; bi++) base[bi].length = 0;
+      for (bi = 0; bi < NA; bi++) over[bi].length = 0;
+      for (e = 0; e < E.length; e += 2) {
+        var A = (E[e].A + E[e + 1].A) / 2, a = (E[e].a + E[e + 1].a) / 2;
+        if (A > 0.012) base[Math.min(NB - 1, (A / 0.7 * NB) | 0)].push(e);
+        if (a > 0.035) over[Math.min(NA - 1, (a * NA) | 0)].push(e);
+      }
+      for (bi = 0; bi < NB; bi++) {
+        var bb = base[bi]; if (!bb.length) continue;
+        var al = (bi + 0.5) / NB * 0.7, lv = Math.sqrt(Math.max(0, al - 0.07) / 0.62);
+        ctx.strokeStyle = rgba(mix(line, txt, lv), al); ctx.lineWidth = 0.5 + ink * 0.5 + lv * 0.6; ctx.beginPath();
+        for (e = 0; e < bb.length; e++) { ctx.moveTo(E[bb[e]].sx, E[bb[e]].sy); ctx.lineTo(E[bb[e] + 1].sx, E[bb[e] + 1].sy); }
         ctx.stroke();
       }
-      var buckets = [[], [], [], [], []];
-      edges(function (p, q) { var a = (p.a + q.a) / 2; if (a > 0.05) buckets[Math.min(4, (a * 5) | 0)].push(p, q); });
-      ctx.lineWidth = 1.2;
-      buckets.forEach(function (b, i) {
-        if (!b.length) return; ctx.strokeStyle = rgba(acc, 0.22 + i * 0.18); ctx.beginPath();
-        for (var k = 0; k < b.length; k += 2) { ctx.moveTo(b[k].sx, b[k].sy); ctx.lineTo(b[k + 1].sx, b[k + 1].sy); }
+      for (bi = 0; bi < NA; bi++) {
+        var ob = over[bi]; if (!ob.length) continue;
+        var ou = (bi + 0.5) / NA;
+        ctx.strokeStyle = rgba(acc, 0.06 + ou * 0.8); ctx.lineWidth = 0.9 + ou * 0.45; ctx.beginPath();
+        for (e = 0; e < ob.length; e++) { ctx.moveTo(E[ob[e]].sx, E[ob[e]].sy); ctx.lineTo(E[ob[e] + 1].sx, E[ob[e] + 1].sy); }
         ctx.stroke();
-      });
-      ctx.fillStyle = rgba(acc, 0.95);
-      for (var n = 0; n < live.length; n++) { var lp = live[n]; if (lp.a > 0.3) { ctx.beginPath(); ctx.arc(lp.sx, lp.sy, 0.8 + lp.a * 1.8, 0, 6.283); ctx.fill(); } }
-      function drawMasts() {
-      ctx.strokeStyle = rgba(line, 0.14); ctx.lineWidth = 0.8;
-      o.peaks.forEach(function (p) {
-        if (!p.mast) return;
-        var mx = p.mast[0], mz = p.mast[1];
-        var T = proj(p.x + mx * 0.6, p.h + 0.42, p.z + mz * 0.6), B = proj(p.x + mx, 0, p.z + mz), P = proj(p.x, height(p.x, p.z), p.z), G = proj(p.x + mx * 1.9, 0, p.z + mz * 1.9);
-        ctx.beginPath(); ctx.moveTo(B[0], B[1]); ctx.lineTo(T[0], T[1]); ctx.stroke();
-        ctx.save(); ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(T[0], T[1]); ctx.lineTo(P[0], P[1]);
-        [-0.18, 0.18].forEach(function (dx) { var Q = proj(p.x + dx, height(p.x + dx, p.z), p.z); ctx.moveTo(T[0], T[1]); ctx.lineTo(Q[0], Q[1]); });
-        ctx.moveTo(T[0], T[1]); ctx.lineTo(G[0], G[1]); ctx.stroke(); ctx.restore();
-      });
+      }
+      // Signal heads
+      for (var hi = 0; hi < signals.length; hi++) {
+        var hs = signals[hi], hn = hs.ids.length; if (hs.pos > hn - 1) continue;
+        var i0 = Math.floor(hs.pos), fr = hs.pos - i0, i1 = Math.min(hn - 1, i0 + 1);
+        var pa = pts[hs.ids[hs.rev ? hn - 1 - i0 : i0]], pb = pts[hs.ids[hs.rev ? hn - 1 - i1 : i1]];
+        var hx = pa.sx + (pb.sx - pa.sx) * fr, hy = pa.sy + (pb.sy - pa.sy) * fr, ha = Math.min(1, hs.pos / 5, (hn - 1 - hs.pos) / 4);
+        var hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 9);
+        hg.addColorStop(0, rgba(acc, 0.3 * ha)); hg.addColorStop(1, rgba(acc, 0));
+        ctx.fillStyle = hg; ctx.fillRect(hx - 9, hy - 9, 18, 18);
+        ctx.fillStyle = rgba(glint, 0.95 * ha); ctx.beginPath(); ctx.arc(hx, hy, 1.5, 0, 6.283); ctx.fill();
       }
     }
     return host(canvas, draw, opts.speed, function () { return reduced(); });
@@ -154,6 +226,7 @@
 
   function logo(canvas, opts) {
     var c = token(canvas, '--text', [230, 237, 246]), spark = token(canvas, '--accent', [255, 145, 80]);
+    var wt = opts.weight || 1, ns = opts.nodes || 1, reach = opts.reach || 0.45, push = opts.push === undefined ? 60 : opts.push;
     var all = [].concat(SCALLOP.map(function (e) { return [e[0], e[1], 's']; }), CABLES.map(function (e) { return [e[0], e[1], 'c']; }), NET.map(function (e) { return [e[0], e[1], 'n']; }));
     var adj = LN.map(function () { return []; });
     all.forEach(function (e, k) { adj[e[0]].push(k); adj[e[1]].push(k); });
@@ -179,14 +252,14 @@
         var px = n[0], py = n[1];
         if (mo && n[2] && i > 4) { px += Math.sin(t * 0.0009 + i * 1.7) * 3; py += Math.cos(t * 0.0011 + i * 2.3) * 3; }
         if (mo && inside) {
-          var d = Math.hypot(X(px) - mouse.x, Y(py) - mouse.y), R = Math.max(16, W * 0.45);
-          if (d < R && d > 0.01) { var q = 1 - d / R; px += (X(px) - mouse.x) / d * q * q * 60; py += (Y(py) - mouse.y) / d * q * q * 60; glow[i] = Math.max(glow[i], q); }
+          var d = Math.hypot(X(px) - mouse.x, Y(py) - mouse.y), R = Math.max(16, W * reach);
+          if (d < R && d > 0.01) { var q = 1 - d / R; px += (X(px) - mouse.x) / d * q * q * push; py += (Y(py) - mouse.y) / d * q * q * push; glow[i] = Math.max(glow[i], q); }
         }
         return [px, py, n[2]];
       });
       for (var g = 0; g < glow.length; g++) glow[g] = Math.max(0, glow[g] - dt * 0.0015);
       ctx.lineCap = 'round';
-      ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 36 * s;
+      ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 36 * s * wt;
       var a0 = Math.PI - 0.295; ctx.beginPath(); ctx.arc(X(626), Y(686), 496 * s, a0, a0 + Math.PI + 0.59); ctx.stroke();
       ctx.fillStyle = rgba(c, 1); ctx.lineWidth = 8 * s;
       ctx.beginPath(); ctx.moveTo(X(388), Y(345)); ctx.lineTo(X(388), Y(475)); ctx.stroke();
@@ -198,7 +271,7 @@
       });
       all.forEach(function (e) {
         var p = P[e[0]], q = P[e[1]], cc = ctrl(p, q, e[2]);
-        ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = (e[2] === 's' ? 9 : 7) * s;
+        ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = Math.max(1, (e[2] === 's' ? 9 : 7) * s * wt);
         ctx.beginPath(); ctx.moveTo(X(p[0]), Y(p[1]));
         if (cc) ctx.quadraticCurveTo(X(cc[0]), Y(cc[1]), X(q[0]), Y(q[1])); else ctx.lineTo(X(q[0]), Y(q[1]));
         ctx.stroke();
@@ -211,12 +284,12 @@
           if (u >= 1) { glow[to] = 1; pulses.splice(i, 1); if (pu.hops > 0) spawn(to, t, pu.hops - 1); continue; }
           var cc2 = ctrl(P[e[0]], P[e[1]], e[2]), uu = pu.fwd ? u : 1 - u;
           var hd = bez(P[e[0]], cc2, P[e[1]], uu);
-          ctx.fillStyle = rgba(spark, 1); ctx.beginPath(); ctx.arc(X(hd[0]), Y(hd[1]), Math.max(1.4, 14 * s), 0, 6.283); ctx.fill();
+          ctx.fillStyle = rgba(spark, 1); ctx.beginPath(); ctx.arc(X(hd[0]), Y(hd[1]), Math.max(1.4, 14 * s * ns), 0, 6.283); ctx.fill();
         }
       }
       P.forEach(function (n, i) {
         if (!n[2]) return;
-        var gl = glow[i], r = n[2] * s * 1.7;
+        var gl = glow[i], r = n[2] * s * 1.7 * ns;
         ctx.fillStyle = gl > 0.05 ? rgba(spark, Math.min(1, 0.4 + gl)) : rgba(c, 1);
         ctx.beginPath(); ctx.arc(X(n[0]), Y(n[1]), Math.max(1, r * (1 + gl * 0.35)), 0, 6.283); ctx.fill();
       });
@@ -226,9 +299,13 @@
 
   function init() {
     var nets = document.querySelectorAll('[data-mais-net]');
-    for (var i = 0; i < nets.length; i++) if (!nets[i].__maisNet) nets[i].__maisNet = net(nets[i], { speed: parseFloat(nets[i].getAttribute('data-speed')) || 0.4 });
+    for (var i = 0; i < nets.length; i++) if (!nets[i].__maisNet) nets[i].__maisNet = net(nets[i], { speed: parseFloat(nets[i].getAttribute('data-speed')) || 0.4, ink: parseFloat(nets[i].getAttribute('data-ink')) || 0 });
     var logos = document.querySelectorAll('[data-mais-logo]');
-    for (var j = 0; j < logos.length; j++) if (!logos[j].__maisNet) logos[j].__maisNet = logo(logos[j], { speed: parseFloat(logos[j].getAttribute('data-speed')) || 0.5, still: !logos[j].hasAttribute('data-animate') });
+    for (var j = 0; j < logos.length; j++) if (!logos[j].__maisNet) logos[j].__maisNet = logo(logos[j], {
+      speed: parseFloat(logos[j].getAttribute('data-speed')) || 0.5, still: !logos[j].hasAttribute('data-animate'),
+      weight: parseFloat(logos[j].getAttribute('data-weight')) || 1, nodes: parseFloat(logos[j].getAttribute('data-nodes')) || 1,
+      reach: parseFloat(logos[j].getAttribute('data-reach')) || 0.45, push: logos[j].hasAttribute('data-push') ? parseFloat(logos[j].getAttribute('data-push')) : 60
+    });
   }
   global.MAISNet = { net: net, logo: logo, init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
