@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research | Munich AI Safety Initiative (MAISI)</title>
+<meta name="description" content="Research from the Munich AI Safety Initiative: a prize-winning study of how frontier language models change their beliefs after arguing a side, and a database of AI incidents.">
+<link rel="canonical" href="https://munichaisafety.com/research">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
+<meta property="og:title" content="Research | Munich AI Safety Initiative (MAISI)">
+<meta property="og:description" content="Research from the Munich AI Safety Initiative: a prize-winning study of how frontier language models change their beliefs after arguing a side, and a database of AI incidents.">
+<meta property="og:url" content="https://munichaisafety.com/research">
+<meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/img/maissi-emblem.png">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<!-- Analytics: paste the GoatCounter snippet here once the account exists (see README.md). -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-theme="dark">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Munich AI Safety Initiative, home">
+      <canvas class="brand__mark" data-mais-logo aria-hidden="true"></canvas>
+      <span class="brand__name">MAISI</span>
+      <span class="brand__full">Munich AI Safety<br>Initiative</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/about">About</a>
+      <a href="/fellowships/">Fellowships</a>
+      <a href="/research" aria-current="page">Research</a>
+      <a href="/resources">Resources</a>
+    </nav>
+    <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO. The chart is a schematic, not data, so it has no numbers: AI capabilities rise faster than the
+       safeguards for them, and the gap between the two widens. The two curves draw themselves, then the gap
+       lines appear one by one (site.css, "Research page"). Each element's start time is its --d. -->
+  <section class="page-hero page-hero--compact page-hero--plot" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="page-hero__inner">
+        <div class="page-hero__copy">
+          <h1 id="hero-title" class="h1">Research</h1>
+          <p class="lead">Research by members of MAISI: experiments on how frontier AI models behave, and work on how AI incidents are reported.</p>
+        </div>
+        <svg class="page-hero__plot" viewBox="40 24 424 296" aria-hidden="true" focusable="false">
+          <path class="plot-grid" d="M60 60H452M60 120H452M60 180H452M60 240H452"/>
+          <path class="plot-tick" d="M53 60h7M53 120h7M53 180h7M53 240h7M96 300v7M176 300v7M256 300v7M336 300v7M416 300v7"/>
+          <path class="plot-axis" d="M60 36V300H452"/>
+          <path class="plot-bar plot-pt" style="--d:2.2s" d="M244 223V261"/>
+          <path class="plot-bar plot-pt" style="--d:2.3s" d="M287 194V254"/>
+          <path class="plot-bar plot-pt" style="--d:2.4s" d="M327 160V247"/>
+          <path class="plot-bar plot-pt" style="--d:2.5s" d="M354 133V242"/>
+          <path class="plot-bar plot-pt" style="--d:2.6s" d="M377 107V236"/>
+          <path class="plot-bar plot-pt" style="--d:2.7s" d="M394 87V233"/>
+          <path class="plot-bar plot-pt" style="--d:2.8s" d="M410 69V223"/>
+          <path class="plot-curve" pathLength="1" style="--d:0.3s" d="M72 272C190 262 300 210 410 60"/>
+          <path class="plot-curve plot-curve--signal" pathLength="1" style="--d:0.8s" d="M72 278C190 274 300 262 410 232"/>
+          <circle class="plot-dot plot-pt" style="--d:1.6s" cx="410" cy="60" r="5"/>
+          <g class="plot-pt" style="--d:2.1s"><circle class="plot-dot plot-dot--signal" cx="410" cy="232" r="5.5"/></g>
+          <text class="plot-label plot-pt" style="--d:1.6s" x="388" y="52" text-anchor="end">Capabilities</text>
+          <text class="plot-label plot-label--signal plot-pt" style="--d:2.1s" x="410" y="274" text-anchor="end">Safeguards</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PROJECTS. One card per project: a head (a round mark and two short lines), the title, the text,
+       for some a list of steps, then the links.
+       TO ADD A PROJECT, copy one <li> block. The head is a band across the top of the card (project__band,
+       outside project__body), with a line under it and dots at its right end. The class project--winner
+       on the article makes the band blue: that is for the winning project, so keep it for one card at most.
+       From 64em the first card takes 7 of 12 columns and the second 5; with three or more
+       projects, change grid-template-columns of .projects in site.css.
+       ================================================================ -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="projects-title" class="h2">Projects</h2>
+      </div>
+      <ul class="projects" role="list">
+
+        <li data-reveal>
+          <article class="project project--winner">
+            <div class="project__head project__band">
+              <!-- The paper's main result (its Fig. 2) as mini bars: the dashed line is zero drift; each
+                   bar runs from zero to a family mean (no CIs). Top row, grey: the GPT-4 generation follows the
+                   side it argued (+17.9). Lower rows, blue: GPT-6.x (-9.2) and Claude 5.5 (-6.3) move away from it. x = 10 + 0.45 × drift, except the GPT-6.x bar,
+                   which is drawn longer than to scale (to x = 4.6, about -12) by design choice. -->
+              <span class="project__fig" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <g class="fig-old"><rect class="fig-bar" x="10" y="5.700" width="8.060" height="2.600" rx="0.600"/></g>
+                <g class="fig-new">
+                  <rect class="fig-bar" x="4.600" y="10.700" width="5.400" height="2.600" rx="0.600"/>
+                  <rect class="fig-bar" x="7.170" y="15.700" width="2.830" height="2.600" rx="0.600"/>
+                </g>
+                <path class="fig-zero" d="M10 4V20"/>
+              </svg></span>
+              <div>
+                <p class="project__kind">1st place out of 466 projects</p>
+                <p class="project__sub">AI x Epistemics Research Sprint · Apart Research</p>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3 class="project__title"><a href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener">From Self-Persuasion to Self-Dissuasion: Frontier LLMs Doubt the Side They Argue<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <p class="project__text">Self-persuasion, the tendency to adopt a position one was assigned to argue, is well documented in humans and has also been observed in language models. We tested whether it holds for current frontier models: each model argued for and against factual claims and, after each argument, stated its probability that the claim is true. As in earlier work, GPT-4o and GPT-4.1 shift towards the side they argued. GPT-6.x and Claude 5.5 (except Claude Haiku), however, shift away from it: arguing that a claim is true lowers their confidence that it is true. This is the reverse of self-persuasion. Systems in which models argue assigned positions, such as AI debate, should measure this bias for each model they deploy.</p>
+              <div class="project__actions">
+                <a class="text-link" href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener">Sprint results <span class="arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-reveal style="--reveal-delay: 90ms">
+          <article class="project project--data">
+            <div class="project__head project__band">
+              <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 7v5c0 1.700 3.600 3 8 3s8-1.300 8-3V7M4 12v5c0 1.700 3.600 3 8 3s8-1.300 8-3v-5"/></svg></span>
+              <div>
+                <p class="project__kind">Community project</p>
+                <p class="project__sub">Open to new contributors</p>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3 class="project__title"><a href="/?interest=incident-database#register">AI incident database</a></h3>
+              <p class="project__text">A database of reported AI incidents, built by members of the community.</p>
+              <div class="project__block">
+                <p class="project__label">What we do</p>
+                <ol class="weeks project__steps">
+                  <li><span class="weeks__label">01</span><span class="weeks__topic">Compare third-party reports of each incident</span></li>
+                  <li><span class="weeks__label">02</span><span class="weeks__topic">Examine the evidence behind them</span></li>
+                  <li><span class="weeks__label">03</span><span class="weeks__topic">Identify gaps in investigation and reporting</span></li>
+                </ol>
+              </div>
+              <div class="project__actions">
+                <a class="btn btn-primary btn-sm" href="/?interest=incident-database#register">Join the project <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="mailto:hello@safeaimunich.org?subject=Incident%20database">Ask a question</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="join-title">
+    <div class="container">
+      <div class="closing" data-reveal>
+        <div class="closing__main">
+          <h2 id="join-title" class="h2">Do research with us</h2>
+          <p class="lead">Join a project that is already running, and work on it with other members of the community.</p>
+          <a class="btn btn-primary" href="/#register">Register your interest <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="closing__side">
+          <h3 class="h3">Have your own idea?</h3>
+          <p>Tell us what you want to work on and we will help make it happen.</p>
+          <a class="text-link" href="mailto:hello@safeaimunich.org?subject=Research%20idea">hello@safeaimunich.org <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="/" aria-label="Munich AI Safety Initiative, home"><canvas data-mais-logo aria-hidden="true"></canvas><span>Munich AI Safety Initiative</span></a>
+        <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
+        <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
+      </div>
+      <nav class="site-footer__col" aria-label="Fellowships">
+        <p class="site-footer__title">Fellowships</p>
+        <a href="/fellowships/">Overview</a>
+        <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
+        <a href="/fellowships/compute-verification">Compute Verification Fellowship</a>
+        <a href="/#register">Register</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Community">
+        <p class="site-footer__title">Community</p>
+        <a href="/#events">Events</a>
+        <a href="/#reading-group">Reading group</a>
+        <a href="/resources">Resources</a>
+        <a href="/join">WhatsApp</a>
+        <a href="/about">About us</a>
+        <a href="/research">Research</a>
+        <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Legal">
+        <p class="site-footer__title">Legal</p>
+        <a href="/impressum">Impressum</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Munich AI Safety Initiative (MAISI)</p>
+      <p>Munich, Germany</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/mais-net.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

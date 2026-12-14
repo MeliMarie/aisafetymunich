@@ -2,10 +2,11 @@
    No dependencies. Colors come from the element's CSS tokens (--muted for cables, --accent for signals, --text for the logo).
      <div data-mais-net></div>        cable-net roof. It appears from its peaks down, signals run along single cables.
                                       It dents under the cursor, without lighting up
-     <canvas data-mais-logo></canvas> logo mark: tower, arc and net, drawn still. Add data-animate for travelling signals and hover
+     <canvas data-mais-logo></canvas> logo mark: tower, arc and net, drawn still. Add data-animate for travelling signals and hover,
+                                      and data-intro to have it draw itself in once when the page loads (without data-animate it then stays still)
    Options: data-speed (default 0.4), data-ink (0 to 0.5, default 0: stronger lines, for light backgrounds). Pauses out of view; one still frame for prefers-reduced-motion.
    Logo only, for large drawings: data-weight (line weight, default 1), data-nodes (node size, default 1),
-   data-reach (cursor radius as a share of the width, default 0.45), data-push (how far nodes move, default 60). */
+   data-reach (cursor radius as a share of the width, default 0.45), data-push (how far nodes move away from the cursor, default 60; 0 keeps them still, they only light up). */
 (function (global) {
   'use strict';
   var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -231,6 +232,23 @@
     var adj = LN.map(function () { return []; });
     all.forEach(function (e, k) { adj[e[0]].push(k); adj[e[1]].push(k); });
     var glow = LN.map(function () { return 0; }), pulses = [], lastSpawn = 0, lastT = 0, hover = 0;
+    // Intro: the arc sweeps over, the tower rises, cables run down from the masts, then the net fills in left to right.
+    // Each piece gets a start time on a 0..1 timeline (INTRO units of animation time; about 2.3 s at the default speed).
+    var INTRO = 1150, introT0 = 0, introDone = !opts.intro;
+    var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var ease = function (x) { x = clamp(x); return 1 - (1 - x) * (1 - x) * (1 - x); };
+    var pop = function (x) { x = clamp(x) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; };
+    var EDGE_DUR = 0.2;
+    all.forEach(function (e) {
+      var nx = ((LN[e[0]][0] + LN[e[1]][0]) / 2 - 105) / 1043;
+      e[3] = e[2] === 'c' ? 0.3 + 0.22 * nx : e[2] === 's' ? 0.36 + 0.3 * nx : 0.46 + 0.34 * nx;
+    });
+    var nodeAt = LN.map(function (n, i) {
+      if (i < 5) return 0.26 + 0.1 * (n[0] - 105) / 1043;
+      var at = 1;
+      all.forEach(function (e) { if (e[0] === i) at = Math.min(at, e[3]); else if (e[1] === i) at = Math.min(at, e[3] + EDGE_DUR * 0.8); });
+      return at;
+    });
     function ctrl(p, q, kind) {
       if (kind === 's') return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 26];
       if (kind === 'c') return [p[0] * 0.6 + q[0] * 0.4, p[1] * 0.25 + q[1] * 0.75];
@@ -242,6 +260,18 @@
       var W = st.W, H = st.H, ctx = st.ctx, mouse = st.mouse;
       if (!W || !H) return;
       var mo = !opts.still && !reduced(), dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+      var ip = 1;
+      if (!introDone) {
+        if (reduced()) introDone = true;
+        else {
+          if (!introT0) introT0 = t;
+          ip = (t - introT0) / INTRO;
+          if (ip >= 1) { // first light: a burst of signals from the main mast
+            ip = 1; introDone = true;
+            if (mo) { lastSpawn = t; glow[2] = 1; for (var b = 0; b < 3; b++) spawn(2, t, 3); }
+          }
+        }
+      }
       var bx0 = 95, by0 = 170, bw = 1065, bh = 860;
       var s = Math.min(W / bw, H / bh), ox = (W - bw * s) / 2 - bx0 * s, oy = (H - bh * s) / 2 - by0 * s;
       var X = function (x) { return ox + x * s; }, Y = function (y) { return oy + y * s; };
@@ -250,7 +280,6 @@
       ctx.clearRect(0, 0, W, H);
       var P = LN.map(function (n, i) {
         var px = n[0], py = n[1];
-        if (mo && n[2] && i > 4) { px += Math.sin(t * 0.0009 + i * 1.7) * 3; py += Math.cos(t * 0.0011 + i * 2.3) * 3; }
         if (mo && inside) {
           var d = Math.hypot(X(px) - mouse.x, Y(py) - mouse.y), R = Math.max(16, W * reach);
           if (d < R && d > 0.01) { var q = 1 - d / R; px += (X(px) - mouse.x) / d * q * q * push; py += (Y(py) - mouse.y) / d * q * q * push; glow[i] = Math.max(glow[i], q); }
@@ -260,23 +289,38 @@
       for (var g = 0; g < glow.length; g++) glow[g] = Math.max(0, glow[g] - dt * 0.0015);
       ctx.lineCap = 'round';
       ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 36 * s * wt;
-      var a0 = Math.PI - 0.295; ctx.beginPath(); ctx.arc(X(626), Y(686), 496 * s, a0, a0 + Math.PI + 0.59); ctx.stroke();
-      ctx.fillStyle = rgba(c, 1); ctx.lineWidth = 8 * s;
-      ctx.beginPath(); ctx.moveTo(X(388), Y(345)); ctx.lineTo(X(388), Y(475)); ctx.stroke();
-      [[382, 440, 394, 470], [378, 470, 398, 505], [372, 505, 404, 535], [352, 543, 424, 578], [350, 588, 426, 598], [356, 604, 420, 613], [362, 619, 414, 627]].forEach(function (r) { ctx.fillRect(X(r[0]), Y(r[1]), (r[2] - r[0]) * s, (r[3] - r[1]) * s); });
-      ctx.beginPath(); ctx.moveTo(X(374), Y(627)); ctx.lineTo(X(402), Y(627)); ctx.lineTo(X(404), Y(798)); ctx.lineTo(X(372), Y(798)); ctx.closePath(); ctx.fill();
+      var a0 = Math.PI - 0.295, arcP = ease(ip / 0.45);
+      if (arcP > 0.001) { ctx.beginPath(); ctx.arc(X(626), Y(686), 496 * s, a0, a0 + (Math.PI + 0.59) * arcP); ctx.stroke(); }
+      var towerP = ease((ip - 0.08) / 0.4);
+      if (towerP > 0) {
+        ctx.save();
+        if (towerP < 1) { var top = Y(800) - (Y(800) - Y(340)) * towerP; ctx.beginPath(); ctx.rect(0, top, W, H - top); ctx.clip(); }
+        ctx.fillStyle = rgba(c, 1); ctx.lineWidth = 8 * s;
+        ctx.beginPath(); ctx.moveTo(X(388), Y(345)); ctx.lineTo(X(388), Y(475)); ctx.stroke();
+        [[382, 440, 394, 470], [378, 470, 398, 505], [372, 505, 404, 535], [352, 543, 424, 578], [350, 588, 426, 598], [356, 604, 420, 613], [362, 619, 414, 627]].forEach(function (r) { ctx.fillRect(X(r[0]), Y(r[1]), (r[2] - r[0]) * s, (r[3] - r[1]) * s); });
+        ctx.beginPath(); ctx.moveTo(X(374), Y(627)); ctx.lineTo(X(402), Y(627)); ctx.lineTo(X(404), Y(798)); ctx.lineTo(X(372), Y(798)); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = rgba(c, 1);
       [[1, 862, 7, 12], [3, 885, 7, 12], [4, 928, 6, 11]].forEach(function (m) {
+        var mp = clamp((ip - nodeAt[m[0]]) / 0.12); if (mp <= 0) return;
         var x = P[m[0]][0], y = P[m[0]][1], bxm = LN[m[0]][0];
+        ctx.globalAlpha = mp;
         ctx.beginPath(); ctx.moveTo(X(x - m[2]), Y(y)); ctx.lineTo(X(x + m[2]), Y(y)); ctx.lineTo(X(bxm + m[3]), Y(m[1])); ctx.lineTo(X(bxm - m[3]), Y(m[1])); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
       });
       all.forEach(function (e) {
+        var pe = introDone ? 1 : ease((ip - e[3]) / EDGE_DUR); if (pe <= 0) return;
         var p = P[e[0]], q = P[e[1]], cc = ctrl(p, q, e[2]);
         ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = Math.max(1, (e[2] === 's' ? 9 : 7) * s * wt);
         ctx.beginPath(); ctx.moveTo(X(p[0]), Y(p[1]));
-        if (cc) ctx.quadraticCurveTo(X(cc[0]), Y(cc[1]), X(q[0]), Y(q[1])); else ctx.lineTo(X(q[0]), Y(q[1]));
+        if (pe < 1) { // the first part of the curve only: split it at pe
+          var end = bez(p, cc, q, pe);
+          if (cc) ctx.quadraticCurveTo(X(p[0] + (cc[0] - p[0]) * pe), Y(p[1] + (cc[1] - p[1]) * pe), X(end[0]), Y(end[1])); else ctx.lineTo(X(end[0]), Y(end[1]));
+        } else if (cc) ctx.quadraticCurveTo(X(cc[0]), Y(cc[1]), X(q[0]), Y(q[1])); else ctx.lineTo(X(q[0]), Y(q[1]));
         ctx.stroke();
       });
-      if (mo) {
+      if (mo && introDone) {
         var every = 1400 - hover * 1100;
         if (t - lastSpawn > every) { lastSpawn = t; spawn((Math.random() * LN.length) | 0, t, (Math.random() * 3) | 0); }
         for (var i = pulses.length - 1; i >= 0; i--) {
@@ -289,12 +333,13 @@
       }
       P.forEach(function (n, i) {
         if (!n[2]) return;
+        var np = introDone ? 1 : pop((ip - nodeAt[i]) / 0.12); if (np <= 0.01) return;
         var gl = glow[i], r = n[2] * s * 1.7 * ns;
         ctx.fillStyle = gl > 0.05 ? rgba(spark, Math.min(1, 0.4 + gl)) : rgba(c, 1);
-        ctx.beginPath(); ctx.arc(X(n[0]), Y(n[1]), Math.max(1, r * (1 + gl * 0.35)), 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(X(n[0]), Y(n[1]), Math.max(1, r * (1 + gl * 0.35)) * np, 0, 6.283); ctx.fill();
       });
     }
-    return host(canvas, draw, opts.speed, function () { return opts.still || reduced(); });
+    return host(canvas, draw, opts.speed, function () { return reduced() || (opts.still && introDone); });
   }
 
   function init() {
@@ -302,7 +347,7 @@
     for (var i = 0; i < nets.length; i++) if (!nets[i].__maisNet) nets[i].__maisNet = net(nets[i], { speed: parseFloat(nets[i].getAttribute('data-speed')) || 0.4, ink: parseFloat(nets[i].getAttribute('data-ink')) || 0 });
     var logos = document.querySelectorAll('[data-mais-logo]');
     for (var j = 0; j < logos.length; j++) if (!logos[j].__maisNet) logos[j].__maisNet = logo(logos[j], {
-      speed: parseFloat(logos[j].getAttribute('data-speed')) || 0.5, still: !logos[j].hasAttribute('data-animate'),
+      speed: parseFloat(logos[j].getAttribute('data-speed')) || 0.5, still: !logos[j].hasAttribute('data-animate'), intro: logos[j].hasAttribute('data-intro'),
       weight: parseFloat(logos[j].getAttribute('data-weight')) || 1, nodes: parseFloat(logos[j].getAttribute('data-nodes')) || 1,
       reach: parseFloat(logos[j].getAttribute('data-reach')) || 0.45, push: logos[j].hasAttribute('data-push') ? parseFloat(logos[j].getAttribute('data-push')) : 60
     });

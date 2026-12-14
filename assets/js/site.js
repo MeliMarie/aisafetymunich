@@ -93,30 +93,6 @@
     }
   }
 
-  // ---------- Sub-menu (Learning page): mark the chapter in view ----------
-  // Each link points at the start of a chapter. The current chapter is the last one whose start
-  // has scrolled up past the bottom of the sub-menu; above the first chapter, none is marked.
-  var subnav = doc.querySelector('.subnav');
-  if (subnav) {
-    var spyLinks = Array.prototype.slice.call(subnav.querySelectorAll('a[href^="#"]'));
-    var spyTargets = spyLinks.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
-    var spyQueued = false;
-    var spy = function () {
-      spyQueued = false;
-      var line = subnav.getBoundingClientRect().bottom + 40;
-      var current = -1;
-      spyTargets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) current = i; });
-      spyLinks.forEach(function (a, i) {
-        if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      });
-    };
-    window.addEventListener('scroll', function () {
-      if (!spyQueued) { spyQueued = true; window.requestAnimationFrame(spy); }
-    }, { passive: true });
-    window.addEventListener('resize', spy);
-    spy();
-  }
-
   /* ------------------------------------------------------------------
      GOOGLE FORM SETUP
      The registration form on the home page submits straight into the Google

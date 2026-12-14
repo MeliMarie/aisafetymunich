@@ -37,8 +37,9 @@
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Site">
       <a href="/about">About</a>
-      <a href="/student-initiative/">Learning</a>
-      <span class="site-nav__soon" aria-disabled="true">Research<small>Soon</small></span>
+      <a href="/fellowships/">Fellowships</a>
+      <a href="/research">Research</a>
+      <a href="/resources">Resources</a>
     </nav>
     <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
@@ -71,7 +72,7 @@
   <section class="section section--surface section--tight" id="get-involved" aria-labelledby="get-involved-title">
     <div class="container">
       <div class="section-head section-head--split" data-reveal>
-        <h2 id="get-involved-title" class="h2">Get involved</h2>
+        <h2 id="get-involved-title" class="h2">Where to start</h2>
       </div>
       <ol class="steps" data-reveal>
         <li class="step" style="--i:0">
@@ -86,7 +87,7 @@
           <span class="step__num" aria-hidden="true">02</span>
           <h3 class="step__title">Join the reading group</h3>
           <p class="step__text">A public reading group on a different AI safety topic each time. No background needed.</p>
-          <a class="step__cta" href="/student-initiative/#reading-group">About the reading group <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="step__cta" href="#reading-group">About the reading group <span class="arrow" aria-hidden="true">→</span></a>
         </li>
         <li class="step" style="--i:2">
           <span class="step__node" aria-hidden="true"></span>
@@ -100,7 +101,7 @@
           <span class="step__num" aria-hidden="true">04</span>
           <h3 class="step__title">Work on a project</h3>
           <p class="step__text">Research on compute verification and a database of reported AI safety incidents.</p>
-          <a class="step__cta" href="/student-initiative/#projects">See the projects <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="step__cta" href="/research">See the projects <span class="arrow" aria-hidden="true">→</span></a>
         </li>
       </ol>
     </div>
@@ -109,7 +110,7 @@
   <!-- Partners: remove "hidden" once every partner shown has agreed. Logos as inline SVG with fill="currentColor". -->
   <section class="partners" aria-label="Partners" hidden>
     <div class="container partners__inner">
-      <p class="eyebrow partners__label">We work with</p>
+      <p class="partners__label">We work with</p>
       <a class="partners__logo" href="#TODO-LINK-partner-1" target="_blank" rel="noopener" aria-label="[Partner 1]">[Partner 1 logo]</a>
       <a class="partners__logo" href="#TODO-LINK-partner-2" target="_blank" rel="noopener" aria-label="[Partner 2]">[Partner 2 logo]</a>
       <a class="partners__logo" href="#TODO-LINK-partner-3" target="_blank" rel="noopener" aria-label="[Partner 3]">[Partner 3 logo]</a>
@@ -117,117 +118,14 @@
   </section>
 
   <!-- ===================================================================
-       LEARN: the reading group and both fellowships as one row of cards,
-       ordered by commitment. Details live on the Learning page.
-       The old anchors stay so existing links keep working.
-       TODO: add how often and where the reading group meets once that is fixed.
-       ================================================================ -->
-  <span id="paths" aria-hidden="true"></span>
-  <span id="how" aria-hidden="true"></span>
-  <span id="what-we-do" aria-hidden="true"></span>
-  <span id="fellowships" aria-hidden="true"></span>
-  <span id="reading-group" aria-hidden="true"></span>
-  <section class="section" id="learn" aria-labelledby="learn-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Ways to learn</p>
-        <h2 id="learn-title" class="h2">Learn with us</h2>
-      </div>
-
-      <ul class="offers" role="list">
-        <li data-reveal>
-          <article class="offer">
-            <div class="offer__art">
-              <span class="offer__when"><span class="meter" data-level="1" aria-hidden="true"><i></i><i></i><i></i></span>Drop in</span>
-              <svg viewBox="60 8 260 156" role="img" aria-label="An open book with a network drawn across its pages">
-                <path class="art-fill" d="M70 44Q130 30 190 54L190 150Q130 128 70 138ZM310 44Q250 30 190 54L190 150Q250 128 310 138Z"/>
-                <path class="art-line art-line--edge" d="M70 44Q130 30 190 54Q250 30 310 44L310 138Q250 128 190 150Q130 128 70 138ZM190 54V150"/>
-                <path class="art-line" d="M70 138V145Q130 135 190 157Q250 135 310 145V138"/>
-                <path class="art-line art-line--thin" d="M100 72L140 88M140 88L116 114M100 72L116 114M116 114L262 112M240 84L280 70M240 84L262 112M280 70L262 112"/>
-                <path class="art-line art-line--signal" d="M140 88L240 84"/>
-                <circle class="art-node" cx="100" cy="72" r="3.2"/><circle class="art-node" cx="116" cy="114" r="3.2"/><circle class="art-node" cx="280" cy="70" r="3.2"/><circle class="art-node" cx="262" cy="112" r="3.2"/>
-                <circle class="art-node art-node--signal" cx="140" cy="88" r="3.6" style="--i:0"/><circle class="art-node art-node--signal" cx="240" cy="84" r="3.6" style="--i:2"/>
-              </svg>
-            </div>
-            <div class="offer__body">
-              <span class="tag tag--accent">Open to everyone</span>
-              <h3 class="offer__title"><a href="/student-initiative/#reading-group">Reading group</a></h3>
-              <p class="offer__text">A different AI safety topic each session. Nothing to apply for, and no background needed.</p>
-              <div class="offer__actions">
-                <a class="btn btn-primary btn-sm" href="#events">See sessions <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="/student-initiative/#reading-group">Details<span class="visually-hidden"> about the reading group</span></a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li data-reveal style="--reveal-delay: 90ms">
-          <article class="offer">
-            <div class="offer__art">
-              <span class="offer__when"><span class="meter" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span>6 weeks</span>
-              <svg viewBox="60 8 260 156" role="img" aria-label="A neural network inside a shield, with six nodes on the shield's edge, one for each week">
-                <path class="art-fill" d="M190 16L262 36Q262 116 190 160Q118 116 118 36Z"/>
-                <path class="art-line art-line--edge" d="M190 16L262 36Q262 116 190 160Q118 116 118 36Z"/>
-                <path class="art-line art-line--thin" d="M156 64L190 52M156 64L190 82M156 64L190 112M156 100L190 52M156 100L190 82M156 100L190 112M190 52L224 64M190 52L224 100M190 82L224 64M190 82L224 100M190 112L224 64M190 112L224 100"/>
-                <circle class="art-node" cx="156" cy="64" r="3"/><circle class="art-node" cx="156" cy="100" r="3"/><circle class="art-node" cx="190" cy="52" r="3"/><circle class="art-node" cx="190" cy="82" r="3"/><circle class="art-node" cx="190" cy="112" r="3"/><circle class="art-node" cx="224" cy="64" r="3"/><circle class="art-node" cx="224" cy="100" r="3"/>
-                <circle class="art-node art-node--signal" cx="190" cy="16" r="3.4" style="--i:0"/><circle class="art-node art-node--signal" cx="262" cy="36" r="3.4" style="--i:1"/><circle class="art-node art-node--signal" cx="244" cy="107" r="3.4" style="--i:2"/><circle class="art-node art-node--signal" cx="190" cy="160" r="3.4" style="--i:3"/><circle class="art-node art-node--signal" cx="136" cy="107" r="3.4" style="--i:4"/><circle class="art-node art-node--signal" cx="118" cy="36" r="3.4" style="--i:5"/>
-              </svg>
-            </div>
-            <div class="offer__body">
-              <span class="tag tag--accent">Introductory</span>
-              <h3 class="offer__title"><a href="/student-initiative/#ai-safety">AI Safety Fellowship</a></h3>
-              <p class="offer__text">Six weeks of reading and discussion on what could go wrong with advanced AI, and what can be done about it.</p>
-              <div class="offer__actions">
-                <a class="btn btn-primary btn-sm" href="https://forms.gle/bB5veM4RntUCavif7" target="_blank" rel="noopener noreferrer">Apply <span aria-hidden="true">↗</span><span class="visually-hidden"> for the AI Safety Fellowship (opens in a new tab)</span></a>
-                <a class="text-link" href="/student-initiative/#ai-safety">Details<span class="visually-hidden"> about the AI Safety Fellowship</span></a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li data-reveal style="--reveal-delay: 180ms">
-          <article class="offer">
-            <div class="offer__art">
-              <span class="offer__when"><span class="meter" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span>Ongoing</span>
-              <svg viewBox="60 8 260 156" role="img" aria-label="A computer chip with a verified badge">
-                <rect class="art-fill" x="140" y="36" width="100" height="100" rx="10"/>
-                <path class="art-line art-line--pin" d="M152 22V36M152 136V150M171 22V36M171 136V150M190 22V36M190 136V150M209 22V36M209 136V150M228 22V36M228 136V150M126 48H140M240 48H254M126 67H140M240 67H254M126 86H140M240 86H254M126 105H140M240 105H254M126 124H140M240 124H254"/>
-                <rect class="art-line art-line--edge" x="140" y="36" width="100" height="100" rx="10"/>
-                <rect class="art-line art-line--thin" x="162" y="58" width="56" height="56" rx="5"/>
-                <circle class="art-ring art-ring--pulse" cx="240" cy="36" r="19"/>
-                <circle class="art-badge" cx="240" cy="36" r="12"/><path class="art-check" d="M234.5 36.5l3.8 3.8 7-7.6"/>
-              </svg>
-            </div>
-            <div class="offer__body">
-              <span class="tag tag--accent">Technical</span>
-              <h3 class="offer__title"><a href="/student-initiative/#compute-verification">Compute Verification Fellowship</a></h3>
-              <p class="offer__text">Countries can't yet check that others keep to international agreements on AI. Learn the field, then help build the technology.</p>
-              <div class="offer__actions">
-                <a class="btn btn-primary btn-sm" href="#register" data-interest="Compute Verification Branch">Register <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> for the Compute Verification Fellowship</span></a>
-                <a class="text-link" href="/student-initiative/#compute-verification">Details<span class="visually-hidden"> about the Compute Verification Fellowship</span></a>
-              </div>
-            </div>
-          </article>
-        </li>
-      </ul>
-
-      <p class="offers__more" id="fundamentals" data-reveal>
-        <span>New to AI safety?</span>
-        <a class="text-link" href="/student-initiative/#resources">Start with the self-guided reading list <span class="arrow" aria-hidden="true">→</span></a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ===================================================================
        EVENTS. Two Luma calendars behind one set of tabs: speaker events (luma.com/maissi) and community events (luma.com/munich-ai-safety).
        The embeds need each calendar's internal ID, not its handle.
        ================================================================ -->
-  <section class="section section--surface section--tight" id="events" aria-labelledby="events-title">
+  <section class="section section--tight" id="events" aria-labelledby="events-title">
     <div class="container" data-tabs>
       <!-- Heading and calendar tabs share one row -->
       <div class="events-head" data-reveal>
         <div class="events-head__title">
-          <p class="eyebrow">Events</p>
           <h2 id="events-title" class="h2">Come to an event</h2>
         </div>
         <div class="tabs__list" role="tablist" aria-label="Event calendars" hidden>
@@ -259,26 +157,127 @@
   </section>
 
   <!-- ===================================================================
+       LEARN: the reading group and both fellowships as one row of cards,
+       ordered by commitment. Reading group sessions are on the Luma calendar
+       in the Events section above; fellowship details live on the Fellowships pages.
+       The old anchors stay so existing links keep working.
+       TODO: add how often and where the reading group meets once that is fixed.
+       ================================================================ -->
+  <span id="paths" aria-hidden="true"></span>
+  <span id="how" aria-hidden="true"></span>
+  <span id="what-we-do" aria-hidden="true"></span>
+  <span id="fellowships" aria-hidden="true"></span>
+  <span id="reading-group" aria-hidden="true"></span>
+  <section class="section section--surface" id="learn" aria-labelledby="learn-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="learn-title" class="h2">Learn with us</h2>
+      </div>
+
+      <ul class="offers" role="list">
+        <li data-reveal>
+          <article class="offer">
+            <div class="offer__art">
+              <span class="offer__when"><span class="meter" data-level="1" aria-hidden="true"><i></i><i></i><i></i></span>Drop in</span>
+              <svg viewBox="60 8 260 156" role="img" aria-label="An open book with a network drawn across its pages">
+                <path class="art-fill" d="M70 44Q130 30 190 54L190 150Q130 128 70 138ZM310 44Q250 30 190 54L190 150Q250 128 310 138Z"/>
+                <path class="art-line art-line--edge" d="M70 44Q130 30 190 54Q250 30 310 44L310 138Q250 128 190 150Q130 128 70 138ZM190 54V150"/>
+                <path class="art-line" d="M70 138V145Q130 135 190 157Q250 135 310 145V138"/>
+                <path class="art-line art-line--thin" d="M100 72L140 88M140 88L116 114M100 72L116 114M116 114L262 112M240 84L280 70M240 84L262 112M280 70L262 112"/>
+                <path class="art-line art-line--signal" d="M140 88L240 84"/>
+                <circle class="art-node" cx="100" cy="72" r="3.2"/><circle class="art-node" cx="116" cy="114" r="3.2"/><circle class="art-node" cx="280" cy="70" r="3.2"/><circle class="art-node" cx="262" cy="112" r="3.2"/>
+                <circle class="art-node art-node--signal" cx="140" cy="88" r="3.6" style="--i:0"/><circle class="art-node art-node--signal" cx="240" cy="84" r="3.6" style="--i:2"/>
+              </svg>
+            </div>
+            <div class="offer__body">
+              <span class="tag tag--accent">Open to everyone</span>
+              <h3 class="offer__title"><a href="#events">Reading group</a></h3>
+              <p class="offer__text">A different AI safety topic each session. Nothing to apply for, and no background needed. Sessions are listed on Luma, where you sign up.</p>
+              <div class="offer__actions">
+                <a class="btn btn-primary btn-sm" href="#events">See sessions <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="https://luma.com/maissi" target="_blank" rel="noopener">Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> calendar for the reading group (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-reveal style="--reveal-delay: 90ms">
+          <article class="offer">
+            <div class="offer__art">
+              <span class="offer__when"><span class="meter" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span>6 weeks</span>
+              <svg viewBox="60 8 260 156" role="img" aria-label="A neural network inside a shield, with six nodes on the shield's edge, one for each week">
+                <path class="art-fill" d="M190 16L262 36Q262 116 190 160Q118 116 118 36Z"/>
+                <path class="art-line art-line--edge" d="M190 16L262 36Q262 116 190 160Q118 116 118 36Z"/>
+                <path class="art-line art-line--thin" d="M156 64L190 52M156 64L190 82M156 64L190 112M156 100L190 52M156 100L190 82M156 100L190 112M190 52L224 64M190 52L224 100M190 82L224 64M190 82L224 100M190 112L224 64M190 112L224 100"/>
+                <circle class="art-node" cx="156" cy="64" r="3"/><circle class="art-node" cx="156" cy="100" r="3"/><circle class="art-node" cx="190" cy="52" r="3"/><circle class="art-node" cx="190" cy="82" r="3"/><circle class="art-node" cx="190" cy="112" r="3"/><circle class="art-node" cx="224" cy="64" r="3"/><circle class="art-node" cx="224" cy="100" r="3"/>
+                <circle class="art-node art-node--signal" cx="190" cy="16" r="3.4" style="--i:0"/><circle class="art-node art-node--signal" cx="262" cy="36" r="3.4" style="--i:1"/><circle class="art-node art-node--signal" cx="244" cy="107" r="3.4" style="--i:2"/><circle class="art-node art-node--signal" cx="190" cy="160" r="3.4" style="--i:3"/><circle class="art-node art-node--signal" cx="136" cy="107" r="3.4" style="--i:4"/><circle class="art-node art-node--signal" cx="118" cy="36" r="3.4" style="--i:5"/>
+              </svg>
+            </div>
+            <div class="offer__body">
+              <span class="tag tag--accent">Introductory</span>
+              <h3 class="offer__title"><a href="/fellowships/ai-safety">AI Safety Fellowship</a></h3>
+              <p class="offer__text">Six weeks of reading and discussion on what could go wrong with advanced AI, and what can be done about it.</p>
+              <div class="offer__actions">
+                <a class="btn btn-primary btn-sm" href="https://forms.gle/bB5veM4RntUCavif7" target="_blank" rel="noopener noreferrer">Apply <span aria-hidden="true">↗</span><span class="visually-hidden"> for the AI Safety Fellowship (opens in a new tab)</span></a>
+                <a class="text-link" href="/fellowships/ai-safety">Details<span class="visually-hidden"> about the AI Safety Fellowship</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-reveal style="--reveal-delay: 180ms">
+          <article class="offer">
+            <div class="offer__art">
+              <span class="offer__when"><span class="meter" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span>Ongoing</span>
+              <svg viewBox="60 8 260 156" role="img" aria-label="A computer chip with a verified badge">
+                <rect class="art-fill" x="140" y="36" width="100" height="100" rx="10"/>
+                <path class="art-line art-line--pin" d="M152 22V36M152 136V150M171 22V36M171 136V150M190 22V36M190 136V150M209 22V36M209 136V150M228 22V36M228 136V150M126 48H140M240 48H254M126 67H140M240 67H254M126 86H140M240 86H254M126 105H140M240 105H254M126 124H140M240 124H254"/>
+                <rect class="art-line art-line--edge" x="140" y="36" width="100" height="100" rx="10"/>
+                <rect class="art-line art-line--thin" x="162" y="58" width="56" height="56" rx="5"/>
+                <circle class="art-ring art-ring--pulse" cx="240" cy="36" r="19"/>
+                <circle class="art-badge" cx="240" cy="36" r="12"/><path class="art-check" d="M234.5 36.5l3.8 3.8 7-7.6"/>
+              </svg>
+            </div>
+            <div class="offer__body">
+              <span class="tag tag--accent">Technical</span>
+              <h3 class="offer__title"><a href="/fellowships/compute-verification">Compute Verification Fellowship</a></h3>
+              <p class="offer__text">Countries can't yet check that others keep to international agreements on AI. Learn the field, then help build the technology.</p>
+              <div class="offer__actions">
+                <a class="btn btn-primary btn-sm" href="#register" data-interest="Compute Verification Branch">Register <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> for the Compute Verification Fellowship</span></a>
+                <a class="text-link" href="/fellowships/compute-verification">Details<span class="visually-hidden"> about the Compute Verification Fellowship</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <p class="offers__more" id="fundamentals" data-reveal>
+        <span>New to AI safety?</span>
+        <a class="text-link" href="/resources">Start with the self-guided reading list <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
        WHY AI SAFETY. The roof net behind it is mais-net.js.
        ================================================================ -->
   <span id="why-ai-safety" aria-hidden="true"></span>
   <section class="section has-rings" id="why" data-theme="dark" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Why AI safety?</p>
         <h2 id="why-title" class="h2">Powerful AI needs safeguards that don't exist yet</h2>
-        <p class="lead">Without adequate safeguards, powerful AI could autonomously escape our control, help bad actors build weapons, or slowly take important decisions out of human hands. We research these problems and help students start working on them.</p>
+        <p class="lead">Without safeguards, powerful AI could escape our control, help bad actors build weapons, or gradually take decisions out of human hands. We research these risks and help students get started.</p>
       </div>
       <div class="stats">
         <div class="stat-block" data-reveal>
-          <p class="stat-block__value">100+</p>
-          <p class="stat-block__desc">experts contributed to the 2026 International AI Safety Report, chaired by Turing Award winner Yoshua Bengio, with advisers nominated by more than 30 countries and international organisations.</p>
-          <p class="small stat-block__source">Source: <a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" target="_blank" rel="noopener">International AI Safety Report 2026 <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> (February 2026)</p>
+          <p class="stat-block__value">10%</p>
+          <p class="stat-block__desc">is the median chance that 1,580 AI researchers give to AI causing human extinction or a similarly permanent loss of control. In the previous survey it was 5%.</p>
+          <p class="small stat-block__source">Source: <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf" target="_blank" rel="noopener">AI Impacts, Expert Survey on Progress in AI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> (Sep 2026)</p>
         </div>
         <div class="stat-block" data-reveal style="--reveal-delay: 90ms">
-          <p class="stat-block__value">5%</p>
-          <p class="stat-block__desc">is the median probability that nearly 2,800 AI researchers gave to advanced AI causing human extinction or a similarly severe, permanent loss of human control.</p>
-          <p class="small stat-block__source">Source: <a href="https://spectrum.ieee.org/ai-existential-risk-survey" target="_blank" rel="noopener">AI Impacts, 2023 Expert Survey on Progress in AI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> (published January 2024)</p>
+          <p class="stat-block__value">15</p>
+          <p class="stat-block__desc">Nobel Prize and Turing Award winners, along with 11 former heads of state and ministers, are calling for binding international red lines on AI.</p>
+          <p class="small stat-block__source">Source: <a href="https://red-lines.ai/" target="_blank" rel="noopener">Global Call for AI Red Lines <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> (launched at the UN General Assembly, Sep 2025)</p>
         </div>
         <div class="stat-block" data-reveal style="--reveal-delay: 180ms">
           <p class="stat-block__value">&lt;10 years</p>
@@ -317,7 +316,7 @@
   </section>
 
   <!-- ===================================================================
-       COMMUNITY AND CONTACT: WhatsApp first, then who to ask about what.
+       CONTACT
        Personal email addresses and phone numbers of the leads are
        deliberately NOT published here. If role-based addresses are created
        (e.g. compute@safeaimunich.org), add them below.
@@ -326,42 +325,44 @@
   <span id="volunteer" aria-hidden="true"></span>
   <section class="section section--surface" id="contact" aria-labelledby="contact-title">
     <div class="container">
-      <div class="section-head section-head--split" data-reveal>
-        <p class="eyebrow">Community</p>
-        <h2 id="contact-title" class="h2">Join the community and talk to us</h2>
-        <div class="lead">
-          <p>Event announcements, reading group dates and day-to-day conversation happen in our WhatsApp community. It's also the fastest way to reach any of us.</p>
-          <div class="programme__actions">
-            <a class="btn btn-primary" href="/join" data-goatcounter-click="footer-whatsapp">Join the WhatsApp community <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
+      <div class="resource-group">
+        <div class="resource-group__head" data-reveal>
+          <h2 id="contact-title" class="h2">Talk to us</h2>
+          <p>The WhatsApp community is the fastest way to reach anyone. For anything that needs a longer reply, email works too.</p>
         </div>
-      </div>
-      <div class="three-up">
-        <article class="card person" data-reveal>
-          <p class="person__role">Programme Lead</p>
-          <h3 class="h3">Begüm Balat</h3>
-          <p>Questions about the AI Safety Fellowship, the workshops or the incident database.</p>
-          <div class="person__actions">
-            <a class="btn btn-secondary btn-sm" href="mailto:hello@safeaimunich.org?subject=AI%20Safety%20Fellowship">Email the team</a>
-          </div>
-        </article>
-        <article class="card person" data-reveal style="--reveal-delay: 90ms">
-          <p class="person__role">Compute Verification Lead</p>
-          <h3 class="h3">Diego Müller</h3>
-          <p>Questions about the Compute Verification Fellowship, its reading group or research projects.</p>
-          <div class="person__actions">
-            <a class="btn btn-secondary btn-sm" href="mailto:hello@safeaimunich.org?subject=Compute%20Verification">Email the team</a>
-          </div>
-        </article>
-        <article class="card person" data-reveal style="--reveal-delay: 180ms">
-          <p class="person__role">Everything else</p>
-          <h3 class="h3">Help run MAISI</h3>
-          <p>MAISI is volunteer-run. Write to us if you'd like to help with events or outreach, give a talk, or ask about anything else.</p>
-          <div class="person__actions">
-            <!-- TODO: add the LinkedIn page URL once it exists -->
-            <a class="btn btn-secondary btn-sm" href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
-          </div>
-        </article>
+        <ul class="contacts" role="list">
+          <li class="contact" data-reveal>
+            <div class="contact__who">
+              <p class="person__role">Programme Lead</p>
+              <h3 class="h3">Begüm Balat</h3>
+              <p>Questions about the AI Safety Fellowship, the workshops or the incident database.</p>
+            </div>
+            <div class="contact__actions">
+              <a class="btn btn-secondary btn-sm" href="mailto:hello@safeaimunich.org?subject=AI%20Safety%20Fellowship">Email the team</a>
+            </div>
+          </li>
+          <li class="contact" data-reveal>
+            <div class="contact__who">
+              <p class="person__role">Compute Verification Lead</p>
+              <h3 class="h3">Diego Müller</h3>
+              <p>Questions about the Compute Verification Fellowship, its reading group or research projects.</p>
+            </div>
+            <div class="contact__actions">
+              <a class="btn btn-secondary btn-sm" href="mailto:hello@safeaimunich.org?subject=Compute%20Verification">Email the team</a>
+            </div>
+          </li>
+          <li class="contact" data-reveal>
+            <div class="contact__who">
+              <p class="person__role">Everything else</p>
+              <h3 class="h3">Find us online</h3>
+              <p>Members and organisers talk day to day in our WhatsApp community. It's the quickest place to ask a question, find people to work with, or just say hello.</p>
+            </div>
+            <div class="contact__actions">
+              <a class="btn btn-primary btn-sm" href="/join" data-goatcounter-click="footer-whatsapp">Join on WhatsApp</a>
+              <!-- TODO: add the LinkedIn page URL once it exists -->
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -378,7 +379,6 @@
       <div class="reg-layout">
         <div class="reg-aside" data-reveal>
           <div class="section-head">
-            <p class="eyebrow">Register</p>
             <h2 id="register-title" class="h2">Register your interest</h2>
             <p class="lead">Tell us a bit about yourself and which activity interests you most. We will get in touch with next steps.</p>
           </div>
@@ -424,8 +424,14 @@
             <legend>What are you interested in?</legend>
             <p class="hint" id="reg-branches-hint">Pick the one you are most interested in.</p>
             <div class="checks">
-              <!-- The value is what Google Forms receives. It must stay "Compute Verification Branch"
-                   until the option is renamed in the Google Form itself. -->
+              <!-- The value is what Google Forms receives and must match an option in the Google Form
+                   exactly. "Compute Verification Branch" must stay until the option is renamed there.
+                   "AI Safety Fellowship" and "Other projects" are disabled (greyed out) until they are added
+                   as options in the Google Form; then remove their disabled attribute. -->
+              <label class="check">
+                <input type="radio" name="entry.1621966894" value="AI Safety Fellowship" disabled>
+                <span>AI Safety Fellowship<small>Six weeks of reading and discussion on the risks of advanced AI. Applications use a separate form.</small></span>
+              </label>
               <label class="check">
                 <input type="radio" name="entry.1621966894" value="Compute Verification Branch">
                 <span>Compute Verification Fellowship<small>Structured introduction, reading group and research on verification mechanisms</small></span>
@@ -433,6 +439,10 @@
               <label class="check">
                 <input type="radio" name="entry.1621966894" value="The Incident Database Project">
                 <span>The Incident Database Project<small>Building a database of reported AI safety incidents</small></span>
+              </label>
+              <label class="check">
+                <input type="radio" name="entry.1621966894" value="Other projects" disabled>
+                <span>Other projects<small>Other research projects, or an idea of your own</small></span>
               </label>
             </div>
             <p class="field-error" id="reg-branches-err" aria-live="polite"></p>
@@ -472,21 +482,21 @@
         <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
         <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
       </div>
-      <nav class="site-footer__col" aria-label="Learning">
-        <p class="site-footer__title">Learning</p>
-        <a href="/student-initiative/">Overview</a>
-        <a href="/student-initiative/#ai-safety">AI Safety Fellowship</a>
-        <a href="/student-initiative/#compute-verification">Compute Verification Fellowship</a>
-        <a href="/student-initiative/#reading-group">Reading group</a>
-        <a href="/student-initiative/#resources">Resources</a>
-        <a href="/student-initiative/#projects">Projects</a>
+      <nav class="site-footer__col" aria-label="Fellowships">
+        <p class="site-footer__title">Fellowships</p>
+        <a href="/fellowships/">Overview</a>
+        <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
+        <a href="/fellowships/compute-verification">Compute Verification Fellowship</a>
         <a href="/#register">Register</a>
       </nav>
       <nav class="site-footer__col" aria-label="Community">
         <p class="site-footer__title">Community</p>
         <a href="/#events">Events</a>
+        <a href="/#reading-group">Reading group</a>
+        <a href="/resources">Resources</a>
         <a href="/join">WhatsApp</a>
         <a href="/about">About us</a>
+        <a href="/research">Research</a>
         <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
       </nav>
       <nav class="site-footer__col" aria-label="Legal">

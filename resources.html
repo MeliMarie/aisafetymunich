@@ -2,15 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- The resources now live at the bottom of the Learning page. This page only forwards old links,
-     keeping their #section (start-here, courses, research, careers) where there is one. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resources | Munich AI Safety Initiative (MAISI)</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://munichaisafety.com/student-initiative/#resources">
-<meta http-equiv="refresh" content="0; url=/student-initiative/#resources">
-<script>window.location.replace('/student-initiative/' + (window.location.hash || '#resources'));</script>
+<meta name="description" content="A curated starting point for getting into AI safety, from first introductions to courses, research and career guidance.">
+<link rel="canonical" href="https://munichaisafety.com/resources">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
+<meta property="og:title" content="Resources | Munich AI Safety Initiative (MAISI)">
+<meta property="og:description" content="A curated starting point for getting into AI safety, from first introductions to courses, research and career guidance.">
+<meta property="og:url" content="https://munichaisafety.com/resources">
+<meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/img/maissi-emblem.png">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<!-- Analytics: paste the GoatCounter snippet here once the account exists (see README.md). -->
 </head>
 <body>
-<p>The resources have moved to the <a href="/student-initiative/#resources">Learning page</a>.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-theme="dark">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Munich AI Safety Initiative, home">
+      <canvas class="brand__mark" data-mais-logo aria-hidden="true"></canvas>
+      <span class="brand__name">MAISI</span>
+      <span class="brand__full">Munich AI Safety<br>Initiative</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/about">About</a>
+      <a href="/fellowships/">Fellowships</a>
+      <a href="/research">Research</a>
+      <a href="/resources" aria-current="page">Resources</a>
+    </nav>
+    <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- RESOURCES. TO ADD A RESOURCE, copy one <li class="reading"> block into the right list. -->
+  <section class="page-hero page-hero--compact" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="page-hero__inner">
+        <h1 id="hero-title" class="h1">Resources</h1>
+        <p class="lead">A curated starting point for getting into AI safety, from first introductions to courses and career guidance.</p>
+        <nav class="jump" aria-label="Resources">
+          <a href="#start-here">Start here</a>
+          <a href="#courses">Courses &amp; programmes</a>
+          <a href="#research">Research &amp; reading</a>
+          <a href="#careers">Careers</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Resources">
+    <div class="container">
+        <section class="resource-group" id="start-here" aria-labelledby="start-here-title">
+          <div class="resource-group__head">
+            <h3 id="start-here-title" class="h2">Start here</h3>
+            <p>Accessible introductions if you're new to the field.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.aisafety.com" target="_blank" rel="noopener">AISafety.com<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A map of the AI safety ecosystem: communities, orgs, funders, courses, and events.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://safetyapprentice.com/" target="_blank" rel="noopener">The Safety Apprentice<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A guide for people new to the field, covering everything we wish someone had told us when we started.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafety.info" target="_blank" rel="noopener">AISafety.info<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A large, beginner-friendly FAQ answering common questions about AI safety and alignment.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://80000hours.org/problem-profiles/artificial-intelligence/" target="_blank" rel="noopener">80,000 Hours: Risks from AI<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">An in-depth problem profile explaining why advanced AI might pose serious risks and what can be done.</p>
+            </li>
+          </ul>
+        </section>
+<section class="resource-group" id="courses" aria-labelledby="courses-title">
+          <div class="resource-group__head">
+            <h3 id="courses-title" class="h2">Courses &amp; programmes</h3>
+            <p>Structured ways to build up knowledge and skills.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafetyfundamentals.com" target="_blank" rel="noopener">BlueDot Impact<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Free cohort-based courses on AI alignment and AI governance, a common entry point into the field.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafety.com/training" target="_blank" rel="noopener">AI safety trainings<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">An overview of technical, governance and general upskilling programmes.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://safeaigermany.org/" target="_blank" rel="noopener">SAIGE<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A fellowship at Germany's first national AI safety org - coming soon!</p>
+            </li>
+          </ul>
+        </section>
+<section class="resource-group" id="research" aria-labelledby="research-title">
+          <div class="resource-group__head">
+            <h3 id="research-title" class="h2">Research &amp; reading</h3>
+            <p>Where current research and discussion happen.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.alignmentforum.org" target="_blank" rel="noopener">Alignment Forum<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">The main online hub for technical AI alignment research and discussion.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">AI Safety Report<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A review of the latest science on capabilities and risks of general-purpose AI systems written by over 100 independent experts.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.un.org/independent-international-scientific-panel-ai/en/preliminary-report" target="_blank" rel="noopener">UN Report of the Independent International Scientific Panel on AI<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A preliminary evidence-based assessment of AI's opportunities, risks and impacts from the UN's newly convened scientific panel, written for a global policy audience.</p>
+            </li>
+            <li class="reading">
+              <span class="tag tag--accent reading__kind">From our fellowship</span>
+              <h4 class="h3 reading__title"><a href="/fellowships/compute-verification#reading">Compute verification reading list</a></h4>
+              <p class="reading__meta">The texts our Compute Verification Fellowship works through, in order.</p>
+            </li>
+          </ul>
+        </section>
+<section class="resource-group" id="careers" aria-labelledby="careers-title">
+          <div class="resource-group__head">
+            <h3 id="careers-title" class="h2">Careers</h3>
+            <p>Turning interest into impact.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://80000hours.org/career-reviews/" target="_blank" rel="noopener">80,000 Hours: AI safety career reviews<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Detailed guidance on research, engineering, and governance career paths in AI safety.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.successif.org/" target="_blank" rel="noopener">Successif<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Free, expert-guided career development for experienced professionals.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://jobs.80000hours.org" target="_blank" rel="noopener">80,000 Hours Job Board<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Regularly updated listings of AI safety and related roles worldwide.</p>
+            </li>
+          </ul>
+        </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="/" aria-label="Munich AI Safety Initiative, home"><canvas data-mais-logo aria-hidden="true"></canvas><span>Munich AI Safety Initiative</span></a>
+        <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
+        <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
+      </div>
+      <nav class="site-footer__col" aria-label="Fellowships">
+        <p class="site-footer__title">Fellowships</p>
+        <a href="/fellowships/">Overview</a>
+        <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
+        <a href="/fellowships/compute-verification">Compute Verification Fellowship</a>
+        <a href="/#register">Register</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Community">
+        <p class="site-footer__title">Community</p>
+        <a href="/#events">Events</a>
+        <a href="/#reading-group">Reading group</a>
+        <a href="/resources">Resources</a>
+        <a href="/join">WhatsApp</a>
+        <a href="/about">About us</a>
+        <a href="/research">Research</a>
+        <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Legal">
+        <p class="site-footer__title">Legal</p>
+        <a href="/impressum">Impressum</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Munich AI Safety Initiative (MAISI)</p>
+      <p>Munich, Germany</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/mais-net.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>
