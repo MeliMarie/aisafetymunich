@@ -150,7 +150,10 @@ body:has(main > .hero:first-child) .site-header:not(.is-scrolled):not(.is-open) 
 .brand__full { display: none; padding-left: 12px; border-left: 1px solid var(--border-strong); color: var(--muted); font-size: 0.875rem; line-height: 1.15; font-weight: 500; }
 @media (min-width: 72em) { .brand__full { display: block; } }
 
-.site-nav a { position: relative; text-decoration: none; font-weight: 500; color: var(--text); }
+.site-nav :is(a, .site-nav__soon) { position: relative; text-decoration: none; font-weight: 500; color: var(--text); }
+/* A tab that is announced but not open yet: muted, not a link, with a small Soon tag */
+.site-nav .site-nav__soon { color: var(--muted); cursor: default; }
+.site-nav__soon small { margin-left: 6px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: var(--radius-full); font-family: var(--font-text); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 2px; }
 .nav-toggle {
   display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -8px;
   border: 0; border-radius: 50%; background: transparent; cursor: pointer;
@@ -172,14 +175,14 @@ body:has(main > .hero:first-child) .site-header:not(.is-scrolled):not(.is-open) 
     max-height: calc(100dvh - var(--header-height)); overflow-y: auto;
   }
   .site-header.is-open .site-nav { display: flex; }
-  .site-nav a { padding: 16px 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .site-nav :is(a, .site-nav__soon) { padding: 16px 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
   .site-nav a[aria-current] { color: var(--accent); }
   .site-header__cta .label-long { display: none; }
 }
 @media (min-width: 60em) {
   .nav-toggle { display: none; }
   .site-nav { display: flex; align-items: center; gap: 2px; margin-right: var(--space-1); }
-  .site-nav a { padding: 9px 14px; border-radius: var(--radius-full); font-size: 0.9688rem; transition: background-color var(--duration-fast) ease; }
+  .site-nav :is(a, .site-nav__soon) { padding: 9px 14px; border-radius: var(--radius-full); font-size: 0.9688rem; transition: background-color var(--duration-fast) ease; }
   .site-nav a:hover { background: var(--surface); }
   /* The current page gets a node under its label */
   .site-nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent); }
@@ -195,7 +198,11 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .hero { position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
 /* The Olympiapark roof net, drawn live (assets/js/mais-net.js). It follows the cursor through the copy. */
 .hero__net { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; }
-.hero__inner { position: relative; z-index: 1; display: grid; align-items: center; padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px); }
+/* The hero fills the first screen (the header sits on top of it) except a thin strip of the light band below,
+   a hint that there is more. The strip stays smaller than that band's top padding (.section--tight, at least 50px),
+   so only empty band shows, never its heading. */
+.hero { --hero-peek: clamp(24px, 2.5vw, 40px); }
+.hero__inner { position: relative; z-index: 1; display: grid; align-items: center; min-height: calc(100svh - var(--header-height) - var(--hero-peek)); padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px); }
 .hero__copy { display: grid; justify-items: start; gap: var(--space-3); }
 .hero__sub { max-width: 42rem; font-size: var(--fs-body); line-height: var(--lh-body); }
 .hero__actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); width: 100%; margin-top: var(--space-1); }
@@ -206,7 +213,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .hero__actions .text-link { align-self: auto; }
 }
 @media (min-width: 64em) {
-  .hero__inner { min-height: min(660px, calc(84svh - var(--header-height))); }
   .hero__copy { max-width: 68%; }
   .hero__net {
     left: auto; width: 80%;
@@ -302,6 +308,8 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .strip__text { display: grid; gap: 6px; }
 .strip__text p { color: var(--muted); max-width: 60ch; }
 @media (min-width: 56em) { .strip { grid-template-columns: minmax(0, 1fr) auto; } }
+.strip--solid { border-style: solid; box-shadow: var(--shadow-1); }
+.strip__text > .tag { justify-self: start; margin-bottom: 4px; }
 
 /* ---------- Dark band with the emblem's rings ---------- */
 .has-rings { position: relative; overflow: hidden; }
@@ -349,6 +357,8 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 /* ---------- Steps: what we do, as one path. One cable runs through a node per step;
    on reveal it draws from 01 to 03 and each node lights up as the line reaches it.
    Vertical on small screens (like .weeks), horizontal from 56em. Each whole step is its link. ---------- */
+/* A bit more air between a heading and the steps line than other sections get */
+.section-head:has(+ .steps) { margin-bottom: clamp(48px, 6vw, 88px); }
 .steps { --node: 14px; --gap: var(--space-4); list-style: none; display: grid; gap: var(--gap); }
 .step { --at: calc(200ms + var(--i, 0) * 450ms); position: relative; display: grid; align-content: start; gap: 6px; padding-left: calc(var(--node) + var(--space-3)); }
 /* The cable: a quiet track, and the accent line that draws over it */
@@ -359,7 +369,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .step:not(:last-child)::after { background: var(--accent); }
 .step__node {
   position: absolute; z-index: 1; left: 0; top: 2px; width: var(--node); height: var(--node); border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 0 5px var(--surface);
+  background: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 0 5px var(--step-ring, var(--surface));
   transition: background var(--duration-base) ease, border-color var(--duration-base) ease, transform var(--duration-base) var(--ease), box-shadow var(--duration-base) ease;
 }
 .step__num { color: var(--accent); font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
@@ -370,11 +380,12 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .step__cta::after { content: ""; position: absolute; inset: -12px -12px -12px -12px; border-radius: var(--radius-md); }
 .step__cta:focus-visible { outline: 0; }
 .step__cta:focus-visible::after { outline: var(--focus-width) solid var(--accent); outline-offset: 0; }
-.step:hover .step__node, .step:focus-within .step__node { transform: scale(1.3); box-shadow: 0 0 0 5px var(--surface), 0 0 0 9px var(--accent-soft); }
+.step:hover .step__node, .step:focus-within .step__node { transform: scale(1.3); box-shadow: 0 0 0 5px var(--step-ring, var(--surface)), 0 0 0 9px var(--accent-soft); }
 .step:hover .step__title { color: var(--accent); }
 .step:hover .arrow { transform: translateX(3px); }
 @media (min-width: 56em) {
-  .steps { --gap: var(--space-6); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* One column per step, however many there are */
+  .steps { --gap: var(--space-4); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   /* The text row takes the slack, so the three links line up even when a title wraps */
   .step { grid-template-rows: auto auto 1fr auto; padding-left: 0; padding-top: calc(var(--node) + var(--space-3)); }
   .step:not(:last-child)::before, .step:not(:last-child)::after {
@@ -389,7 +400,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .step:last-child::after { background: linear-gradient(90deg, var(--accent) 10%, transparent); }
   .step__node { top: 0; }
 }
-/* Before the reveal: nodes hollow, accent line undrawn. Only with JS, so the end state is the default. */
+/* Before the reveal: nodes hollow, accent line undrawn. Only with JS, so the end state is the default.
+   The steps themselves never fade: they peek out under the hero, so they must be readable at once. */
+.js .steps[data-reveal] { opacity: 1; transform: none; }
 .js .steps[data-reveal] .step__node { background: var(--surface); border-color: var(--border-strong); }
 .js .steps[data-reveal] .step::after { transform: scale(1, 0); transition: transform 450ms cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at) + 120ms); }
 @media (min-width: 56em) { .js .steps[data-reveal] .step::after { transform: scale(0, 1); } }
@@ -500,7 +513,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .readings-note { color: var(--muted); margin-top: var(--space-3); }
 
 .resource-group { display: grid; gap: var(--space-3); align-items: start; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--border-strong); }
-.resource-group:first-child { border-top: 0; padding-top: 0; }
+.resource-group:first-child, .section-head + .resource-group { border-top: 0; padding-top: 0; }
 .resource-group:last-child { padding-bottom: 0; }
 .resource-group__head { display: grid; gap: 10px; justify-items: start; }
 .resource-group__head p { color: var(--muted); }

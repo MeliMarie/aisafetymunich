@@ -36,9 +36,9 @@
       <span class="brand__full">Munich AI Safety<br>Initiative</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Site">
-      <a href="/student-initiative/">Fellowships</a>
+      <a href="/student-initiative/">Learning</a>
+      <span class="site-nav__soon" aria-disabled="true">Research<small>Soon</small></span>
       <a href="/#events">Events</a>
-      <a href="/resources">Resources</a>
     </nav>
     <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
@@ -55,12 +55,55 @@
     <div class="container hero__inner">
       <div class="hero__copy">
         <h1 id="hero-title" class="display">Munich's community for making AI safe</h1>
-        <p class="lead hero__sub">We learn about the risks of advanced AI and work on them together.</p>
+        <p class="lead hero__sub">Students, academics and experts across Munich, learning about the risks of advanced AI and working on them together.</p>
         <div class="hero__actions">
-          <a class="btn btn-primary" href="/student-initiative/">Explore the fellowships <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#get-involved">Get involved <span class="arrow" aria-hidden="true">→</span></a>
           <a class="text-link" href="#events">See upcoming events</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       GET INVOLVED: four ways in, from least to most commitment.
+       The hero's "Get involved" button leads here.
+       ================================================================ -->
+  <section class="section section--surface section--tight" id="get-involved" aria-labelledby="get-involved-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <h2 id="get-involved-title" class="h2">Get involved</h2>
+        <p class="lead">Four ways in, from a single talk to a research project of your own. None of them expects a background in AI safety.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step" style="--i:0">
+          <span class="step__node" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3 class="step__title">Come to a talk</h3>
+          <p class="step__text">Talks and workshops with people working in AI safety, open to everyone.</p>
+          <a class="step__cta" href="#events">See upcoming events <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="step" style="--i:1">
+          <span class="step__node" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3 class="step__title">Join the reading group</h3>
+          <p class="step__text">A public reading group on a different AI safety topic each time. No background needed.</p>
+          <a class="step__cta" href="/student-initiative/#reading-group">About the reading group <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="step" style="--i:2">
+          <span class="step__node" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3 class="step__title">Apply for a fellowship</h3>
+          <p class="step__text">Six weeks of guided reading and discussion, or a technical track on compute verification.</p>
+          <a class="step__cta" href="#fellowships">Find a fellowship <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="step" style="--i:3">
+          <span class="step__node" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">04</span>
+          <h3 class="step__title">Work on a project</h3>
+          <p class="step__text">Research on compute verification and a database of reported AI safety incidents.</p>
+          <a class="step__cta" href="/student-initiative/#projects">See the projects <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -75,37 +118,6 @@
   </section>
 
   <!-- ===================================================================
-       ABOUT: what we do, in three lines.
-       ================================================================ -->
-  <section class="section section--surface section--tight" id="about" aria-label="What we do">
-    <div class="container">
-      <ol class="steps" data-reveal>
-        <li class="step" style="--i:0">
-          <span class="step__node" aria-hidden="true"></span>
-          <span class="step__num" aria-hidden="true">01</span>
-          <h3 class="step__title">We learn together</h3>
-          <p class="step__text">Structured introductions and regular reading groups you can join without prior knowledge.</p>
-          <a class="step__cta" href="#fellowships">Find a fellowship <span class="arrow" aria-hidden="true">→</span></a>
-        </li>
-        <li class="step" style="--i:1">
-          <span class="step__node" aria-hidden="true"></span>
-          <span class="step__num" aria-hidden="true">02</span>
-          <h3 class="step__title">We work on real projects</h3>
-          <p class="step__text">From research on compute verification to a database of reported AI safety incidents.</p>
-          <a class="step__cta" href="/student-initiative/#projects">See the projects <span class="arrow" aria-hidden="true">→</span></a>
-        </li>
-        <li class="step" style="--i:2">
-          <span class="step__node" aria-hidden="true"></span>
-          <span class="step__num" aria-hidden="true">03</span>
-          <h3 class="step__title">We connect Munich to the wider field</h3>
-          <p class="step__text">Workshops, talks and introductions to people already working in AI safety.</p>
-          <a class="step__cta" href="#events">Come to an event <span class="arrow" aria-hidden="true">→</span></a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===================================================================
        FELLOWSHIPS: the core of MAISI, so they come first.
        ================================================================ -->
   <span id="paths" aria-hidden="true"></span>
@@ -115,7 +127,7 @@
     <div class="container">
       <div class="section-head section-head--split" data-reveal>
         <p class="eyebrow">For students</p>
-        <h2 id="fellowships-title" class="h2">Start with a fellowship</h2>
+        <h2 id="fellowships-title" class="h2">Our fellowships</h2>
         <p class="lead">Both fellowships are open to students from all Munich universities, and neither expects a background in AI safety.</p>
       </div>
 
@@ -179,18 +191,28 @@
         </article>
       </div>
 
+      <!-- Reading group: public, separate from the fellowships. TODO: add how often and where it meets once that is fixed. -->
+      <div class="strip strip--solid" id="reading-group" data-reveal>
+        <div class="strip__text">
+          <span class="tag tag--accent">Open to everyone</span>
+          <h3 class="h3">Reading group</h3>
+          <p>A public reading group on a different AI safety topic each time. There is nothing to apply for and no background needed. Sessions are listed in the events calendar.</p>
+        </div>
+        <a class="btn btn-primary" href="#events">See upcoming sessions <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
       <div class="strip" id="fundamentals" data-reveal>
         <div class="strip__text">
           <h3 class="h3">New to AI safety? Start with the fundamentals</h3>
           <p>A self-guided introduction to the core questions: why advanced AI could cause serious harm, what researchers are doing about it, and where you might fit in. Read and watch at your own pace, then bring your questions to an event.</p>
         </div>
-        <a class="btn btn-secondary" href="/resources">Open the reading list <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/student-initiative/#resources">Open the reading list <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================
-       EVENTS. Two Luma calendars behind one set of tabs: MAISSI (the student initiative) and MAIS.
+       EVENTS. Two Luma calendars behind one set of tabs: speaker events (luma.com/maissi) and community events (luma.com/munich-ai-safety).
        The embeds need each calendar's internal ID, not its handle.
        ================================================================ -->
   <section class="section section--surface" id="events" aria-labelledby="events-title">
@@ -198,33 +220,33 @@
       <div class="section-head section-head--split" data-reveal>
         <p class="eyebrow">Events</p>
         <h2 id="events-title" class="h2">Come to an event</h2>
-        <p class="lead">Talks, reading groups and workshops run by MAISSI, and meetups run by MAIS. Everyone is welcome at both.</p>
+        <p class="lead">Talks, workshops and reading groups with speakers from the field, and meetups for the whole community. Everyone is welcome at both.</p>
       </div>
 
       <div class="tabs__bar">
         <div class="tabs__list" role="tablist" aria-label="Event calendars" hidden>
-          <button type="button" role="tab" id="tab-mais" aria-controls="panel-mais" aria-selected="false">MAIS events</button>
-          <button type="button" role="tab" id="tab-maissi" aria-controls="panel-maissi" aria-selected="true">MAISSI events</button>
+          <button type="button" role="tab" id="tab-mais" aria-controls="panel-mais" aria-selected="false">Community events</button>
+          <button type="button" role="tab" id="tab-maissi" aria-controls="panel-maissi" aria-selected="true">Speaker events</button>
         </div>
       </div>
 
       <div class="tabs__panel" role="tabpanel" id="panel-maissi" aria-labelledby="tab-maissi">
         <div class="embed">
-          <iframe src="https://luma.com/embed/calendar/cal-CJBJyoa9DMwgyxQ/events?lt=light" title="MAISSI events on Luma" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://luma.com/embed/calendar/cal-CJBJyoa9DMwgyxQ/events?lt=light" title="Speaker events on Luma" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="tabs__note">
-          <p>Fellowship sessions, reading groups, workshops and talks, run by MAISSI, our student initiative. Subscribe on Luma to get new events automatically.</p>
-          <a class="text-link" href="https://luma.com/maissi" target="_blank" rel="noopener">MAISSI calendar on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <p>Talks, workshops, reading groups and fellowship sessions. Subscribe on Luma to get new events automatically.</p>
+          <a class="text-link" href="https://luma.com/maissi" target="_blank" rel="noopener">Speaker events on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
 
       <div class="tabs__panel" role="tabpanel" id="panel-mais" aria-labelledby="tab-mais">
         <div class="embed">
-          <iframe src="https://luma.com/embed/calendar/cal-iQKye42k20Y8pAv/events?lt=light" title="MAIS events on Luma" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://luma.com/embed/calendar/cal-iQKye42k20Y8pAv/events?lt=light" title="Community events on Luma" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="tabs__note">
           <p>Meetups and socials for the whole community. Show up, bring a friend, and connect with people working on AI safety in Munich.</p>
-          <a class="text-link" href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-calendar">MAIS calendar on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="text-link" href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-calendar">Community events on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
     </div>
@@ -289,14 +311,14 @@
   </section>
 
   <!-- ===================================================================
-       GET INVOLVED
+       COMMUNITY: WhatsApp and helping run MAISI
        ================================================================ -->
   <span id="volunteer" aria-hidden="true"></span>
-  <section class="section" id="get-involved" aria-labelledby="involved-title">
+  <section class="section" id="community" aria-labelledby="involved-title">
     <div class="container">
       <div class="closing" data-reveal>
         <div class="closing__main">
-          <p class="eyebrow">Get involved</p>
+          <p class="eyebrow">Community</p>
           <h2 id="involved-title" class="h2">Join the community</h2>
           <p class="lead">Event announcements, reading group dates and day-to-day conversation happen in our WhatsApp community.</p>
           <a class="btn btn-primary" href="/join" data-goatcounter-click="footer-whatsapp">Join the WhatsApp community <span class="arrow" aria-hidden="true">→</span></a>
@@ -320,18 +342,19 @@
         <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
         <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
       </div>
-      <nav class="site-footer__col" aria-label="Fellowships">
-        <p class="site-footer__title">Fellowships</p>
+      <nav class="site-footer__col" aria-label="Learning">
+        <p class="site-footer__title">Learning</p>
         <a href="/student-initiative/">Overview</a>
         <a href="/student-initiative/#ai-safety">AI Safety Fellowship</a>
         <a href="/student-initiative/#compute-verification">Compute Verification Fellowship</a>
+        <a href="/student-initiative/#reading-group">Reading group</a>
+        <a href="/student-initiative/#resources">Resources</a>
         <a href="/student-initiative/#projects">Projects</a>
         <a href="/student-initiative/#register">Register</a>
       </nav>
       <nav class="site-footer__col" aria-label="Community">
         <p class="site-footer__title">Community</p>
         <a href="/#events">Events</a>
-        <a href="/resources">Resources</a>
         <a href="/join">WhatsApp</a>
         <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
       </nav>

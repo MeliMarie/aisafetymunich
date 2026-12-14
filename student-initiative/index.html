@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fellowships | Munich AI Safety Initiative (MAISI)</title>
-<meta name="description" content="The Munich AI Safety Initiative runs the AI Safety Fellowship, a six-week introduction for students from every discipline, and the Compute Verification Fellowship, a technical track with a reading group and research projects.">
+<title>Learning | Munich AI Safety Initiative (MAISI)</title>
+<meta name="description" content="Learn about AI safety with the Munich AI Safety Initiative: the AI Safety Fellowship, a six-week introduction for students from every discipline, the Compute Verification Fellowship, a technical track with research projects, and a public reading group open to everyone.">
 <link rel="canonical" href="https://munichaisafety.com/student-initiative/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
-<meta property="og:title" content="Fellowships | Munich AI Safety Initiative (MAISI)">
-<meta property="og:description" content="Two fellowships, a reading group and research projects for students in Munich.">
+<meta property="og:title" content="Learning | Munich AI Safety Initiative (MAISI)">
+<meta property="og:description" content="Two fellowships for students and a public reading group on AI safety in Munich.">
 <meta property="og:url" content="https://munichaisafety.com/student-initiative/">
 <meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -40,9 +40,9 @@
       <span class="brand__full">Munich AI Safety<br>Initiative</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Site">
-      <a href="/student-initiative/" aria-current="page">Fellowships</a>
+      <a href="/student-initiative/" aria-current="page">Learning</a>
+      <span class="site-nav__soon" aria-disabled="true">Research<small>Soon</small></span>
       <a href="/#events">Events</a>
-      <a href="/resources">Resources</a>
     </nav>
     <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
@@ -58,11 +58,12 @@
     <div class="container">
       <div class="page-hero__inner">
         <div class="page-hero__copy">
-          <p class="eyebrow">Fellowships</p>
-          <h1 id="hero-title" class="h1">Start with a <br><em>fellowship</em></h1>
-          <p class="lead">Two fellowships for students from all Munich universities: an introduction to AI safety, and a technical track on compute verification. Neither expects a background in AI safety.</p>
+          <p class="eyebrow">Learning</p>
+          <h1 id="hero-title" class="h1">Learn about <br><em>AI safety</em></h1>
+          <p class="lead">Two fellowships for students from all Munich universities, and a public reading group open to everyone. None of them expects a background in AI safety.</p>
           <div class="page-hero__actions">
             <a class="btn btn-primary" href="#register">Register your interest <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="text-link" href="#reading-group">Reading group <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -225,6 +226,42 @@
               <h4 class="h3 reading__title"><a href="https://intelligence.org/briefing/" target="_blank" rel="noopener">The Briefing<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
               <p class="reading__meta">MIRI's short case for why advanced AI calls for a globally coordinated "off-switch", and why that depends on being able to track and verify AI hardware. Useful shared context for both fellowships.</p>
             </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       READING GROUP: public, open to everyone, separate from the fellowships.
+       TODO: add how often and where it meets once that is fixed.
+       ================================================================ -->
+  <section class="section" id="reading-group" aria-labelledby="rg-title">
+    <div class="container programme">
+      <header class="programme__head" data-reveal>
+        <p class="eyebrow">Open to everyone</p>
+        <h2 id="rg-title" class="h2">Reading group</h2>
+        <p class="lead">A public reading group on a different AI safety topic each time.</p>
+        <dl class="facts">
+          <div><dt>Open to</dt><dd>Everyone, not only students</dd></div>
+          <div><dt>Topics</dt><dd>A different AI safety topic each time</dd></div>
+          <div><dt>Apply</dt><dd>No application needed</dd></div>
+        </dl>
+        <div class="programme__actions">
+          <a class="btn btn-primary" href="/#events">See upcoming sessions <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </header>
+      <div class="programme__main">
+        <p class="lead" data-reveal>Unlike the fellowships, the reading group has no cohort and no application. Come to the sessions whose topics interest you.</p>
+        <p data-reveal>Each session takes one topic in AI safety: we read up on it and discuss it together. You do not need a background in AI safety to join.</p>
+        <div class="panel" data-reveal>
+          <div class="panel__title">
+            <h3 class="h3">How to join</h3>
+          </div>
+          <ol class="weeks">
+            <li><span class="weeks__label">Find</span><span class="weeks__topic">Pick a session in the events calendar</span></li>
+            <li><span class="weeks__label">Sign up</span><span class="weeks__topic">Register for it on Luma; there is nothing to apply for</span></li>
+            <li><span class="weeks__label">Stay</span><span class="weeks__topic">New dates are shared in the <a class="inline-link" href="/join">WhatsApp community</a></span></li>
           </ol>
         </div>
       </div>
@@ -405,6 +442,125 @@
     </div>
   </section>
 
+
+  <!-- ===================================================================
+       RESOURCES (moved here from /resources, which now redirects to this section)
+       TO ADD A RESOURCE, copy one <li class="reading"> block into the right list.
+       ================================================================ -->
+  <section class="section" id="resources" aria-labelledby="resources-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <p class="eyebrow">Fundamentals</p>
+        <h2 id="resources-title" class="h2">Resources</h2>
+        <div class="lead">
+          <p>A curated starting point for getting into AI safety, from first introductions to courses and career guidance.</p>
+          <nav class="jump" aria-label="Resources">
+            <a href="#start-here">Start here</a>
+            <a href="#courses">Courses &amp; programmes</a>
+            <a href="#research">Research &amp; reading</a>
+            <a href="#careers">Careers</a>
+          </nav>
+        </div>
+      </div>
+        <section class="resource-group" id="start-here" aria-labelledby="start-here-title">
+          <div class="resource-group__head">
+            <p class="eyebrow">01</p>
+            <h3 id="start-here-title" class="h2">Start here</h3>
+            <p>Accessible introductions if you're new to the field.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.aisafety.com" target="_blank" rel="noopener">AISafety.com<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A map of the AI safety ecosystem: communities, orgs, funders, courses, and events.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://safetyapprentice.com/" target="_blank" rel="noopener">The Safety Apprentice<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A guide for people new to the field, covering everything we wish someone had told us when we started.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafety.info" target="_blank" rel="noopener">AISafety.info<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A large, beginner-friendly FAQ answering common questions about AI safety and alignment.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://80000hours.org/problem-profiles/artificial-intelligence/" target="_blank" rel="noopener">80,000 Hours: Risks from AI<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">An in-depth problem profile explaining why advanced AI might pose serious risks and what can be done.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="resource-group" id="courses" aria-labelledby="courses-title">
+          <div class="resource-group__head">
+            <p class="eyebrow">02</p>
+            <h3 id="courses-title" class="h2">Courses &amp; programmes</h3>
+            <p>Structured ways to build up knowledge and skills.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafetyfundamentals.com" target="_blank" rel="noopener">BlueDot Impact<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Free cohort-based courses on AI alignment and AI governance, a common entry point into the field.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://aisafety.com/training" target="_blank" rel="noopener">AI safety trainings<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">An overview of technical, governance and general upskilling programmes.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://safeaigermany.org/" target="_blank" rel="noopener">SAIGE<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A fellowship at Germany's first national AI safety org - coming soon!</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="resource-group" id="research" aria-labelledby="research-title">
+          <div class="resource-group__head">
+            <p class="eyebrow">03</p>
+            <h3 id="research-title" class="h2">Research &amp; reading</h3>
+            <p>Where current research and discussion happen.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.alignmentforum.org" target="_blank" rel="noopener">Alignment Forum<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">The main online hub for technical AI alignment research and discussion.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">AI Safety Report<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A review of the latest science on capabilities and risks of general-purpose AI systems written by over 100 independent experts.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.un.org/independent-international-scientific-panel-ai/en/preliminary-report" target="_blank" rel="noopener">UN Report of the Independent International Scientific Panel on AI<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">A preliminary evidence-based assessment of AI's opportunities, risks and impacts from the UN's newly convened scientific panel, written for a global policy audience.</p>
+            </li>
+            <li class="reading">
+              <span class="tag tag--accent reading__kind">From our fellowship</span>
+              <h4 class="h3 reading__title"><a href="#reading">Compute verification reading list</a></h4>
+              <p class="reading__meta">The texts our Compute Verification Fellowship works through, in order.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="resource-group" id="careers" aria-labelledby="careers-title">
+          <div class="resource-group__head">
+            <p class="eyebrow">04</p>
+            <h3 id="careers-title" class="h2">Careers</h3>
+            <p>Turning interest into impact.</p>
+          </div>
+          <ul class="readings">
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://80000hours.org/career-reviews/" target="_blank" rel="noopener">80,000 Hours: AI safety career reviews<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Detailed guidance on research, engineering, and governance career paths in AI safety.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://www.successif.org/" target="_blank" rel="noopener">Successif<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Free, expert-guided career development for experienced professionals.</p>
+            </li>
+            <li class="reading">
+              <h4 class="h3 reading__title"><a href="https://jobs.80000hours.org" target="_blank" rel="noopener">80,000 Hours Job Board<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h4>
+              <p class="reading__meta">Regularly updated listings of AI safety and related roles worldwide.</p>
+            </li>
+          </ul>
+        </section>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer" data-theme="dark">
@@ -415,18 +571,19 @@
         <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
         <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
       </div>
-      <nav class="site-footer__col" aria-label="Fellowships">
-        <p class="site-footer__title">Fellowships</p>
+      <nav class="site-footer__col" aria-label="Learning">
+        <p class="site-footer__title">Learning</p>
         <a href="/student-initiative/">Overview</a>
         <a href="/student-initiative/#ai-safety">AI Safety Fellowship</a>
         <a href="/student-initiative/#compute-verification">Compute Verification Fellowship</a>
+        <a href="/student-initiative/#reading-group">Reading group</a>
+        <a href="/student-initiative/#resources">Resources</a>
         <a href="/student-initiative/#projects">Projects</a>
         <a href="/student-initiative/#register">Register</a>
       </nav>
       <nav class="site-footer__col" aria-label="Community">
         <p class="site-footer__title">Community</p>
         <a href="/#events">Events</a>
-        <a href="/resources">Resources</a>
         <a href="/join">WhatsApp</a>
         <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
       </nav>
