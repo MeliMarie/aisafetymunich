@@ -164,12 +164,14 @@ body:has(main > .hero:first-child) .site-header:not(.is-scrolled):not(.is-open) 
   .site-nav {
     position: absolute; left: 0; right: 0; top: 100%;
     display: none; flex-direction: column;
-    padding: 8px var(--margin) 28px;
+    padding: 8px var(--margin);
     background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-2);
     max-height: calc(100dvh - var(--header-height)); overflow-y: auto;
   }
   .site-header.is-open .site-nav { display: flex; }
   .site-nav :is(a, .site-nav__soon) { padding: 16px 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  /* The panel's own bottom border closes the list, so the last item needs no divider */
+  .site-nav > :last-child { border-bottom: 0; }
   .site-nav a[aria-current] { color: var(--accent); }
   .site-header__cta .label-long { display: none; }
 }
