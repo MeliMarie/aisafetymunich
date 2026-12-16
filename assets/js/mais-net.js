@@ -135,7 +135,8 @@
       for (var li = 0; li < lit.length; li++) lit[li].c = 0;
       lit.length = 0;
       if (mo) {
-        if (rp >= 1 && now > nextSignal && signals.length < (narrow ? 2 : 4)) {
+        // The first signal starts at 40% of the entrance (about 1 s), when the eased roof has just fully appeared
+        if (rp >= 0.4 && now > nextSignal && signals.length < (narrow ? 2 : 4)) {
           signals.push({ ids: runs[(Math.random() * runs.length) | 0], pos: 0, v: 15 + Math.random() * 9, rev: Math.random() < 0.5 });
           nextSignal = now + 700 + Math.random() * 1500;
         }
