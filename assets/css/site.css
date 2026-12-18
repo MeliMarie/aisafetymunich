@@ -158,6 +158,15 @@ body:has(main > .hero:first-child) .site-header:not(.is-scrolled):not(.is-open) 
 .nav-toggle span:last-child { transform: translateY(4px); }
 .site-header.is-open .nav-toggle span:first-child { transform: rotate(45deg); }
 .site-header.is-open .nav-toggle span:last-child { transform: rotate(-45deg); }
+/* A visible word beside the bars, so the menu isn't missed. The button's aria-label already names it for screen readers */
+.nav-toggle::after { content: "Menu"; grid-area: 1 / 2; color: var(--text); font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; line-height: 1; }
+.site-header.is-open .nav-toggle::after { content: "Close"; }
+.nav-toggle { grid-template-columns: 20px auto; column-gap: 8px; width: auto; padding: 0 12px; margin-right: -12px; border-radius: var(--radius-full); }
+/* Under 360px the word no longer fits beside the logo and Join: back to the bars alone */
+@media (max-width: 22.49em) {
+  .nav-toggle { grid-template-columns: none; column-gap: 0; width: 44px; padding: 0; margin-right: -8px; }
+  .nav-toggle::after { display: none; }
+}
 
 /* Below 60em the nav is a panel under the header */
 @media (max-width: 59.99em) {
@@ -284,7 +293,12 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); border-bottom: 1px solid var(--border);
 }
 .offer__art svg { width: 100%; max-width: 280px; height: auto; overflow: visible; }
-@media (max-width: 39.99em) { .offer__art { padding-top: 48px; } .offer__art svg { max-width: 220px; } }
+/* Phones: no drawing, the art keeps only the duration label as a short band */
+@media (max-width: 39.99em) {
+  .offer__art { display: flex; align-items: center; padding: var(--space-2) var(--space-3); }
+  .offer__art .offer__when { position: static; }
+  .offer__art svg { display: none; }
+}
 .offer .art-fill { transition: opacity var(--duration-base) ease; }
 .offer:hover .art-fill { opacity: 0.11; }
 .offer__when {
@@ -676,6 +690,12 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .site-footer a { color: var(--muted); text-decoration: none; border-radius: var(--radius-sm); transition: color var(--duration-fast) ease; }
 .site-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.22em; }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px var(--space-3); margin-top: var(--space-8); padding-top: var(--space-3); border-top: 1px solid var(--border); font-size: 0.875rem; }
+/* Phones: two columns under the brand. Community (the long list) fills the right column; Fellowships and Legal stack on the left */
+@media (max-width: 39.99em) {
+  .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; row-gap: var(--space-4); }
+  .site-footer__brand { grid-column: 1 / -1; }
+  .site-footer__col[aria-label="Community"] { grid-column: 2; grid-row: span 2; }
+}
 @media (min-width: 40em) { .site-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .site-footer__brand { grid-column: 1 / -1; } }
 @media (min-width: 64em) { .site-footer__grid { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); } .site-footer__brand { grid-column: auto; } }
 
