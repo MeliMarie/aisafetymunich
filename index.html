@@ -112,28 +112,28 @@
           <span class="step__node" aria-hidden="true"></span>
           <span class="step__num" aria-hidden="true">01</span>
           <h3 class="step__title">Come to an event</h3>
-          <p class="step__text">Community meetups and socials, and talks and workshops with people working in AI safety. Open to everyone.</p>
+          <p class="step__text">Community meetups, talks and workshops with people working in AI safety. Open to everyone.</p>
           <a class="step__cta" href="#events">See upcoming events <span class="arrow" aria-hidden="true">→</span></a>
         </li>
         <li class="step" id="reading-group" style="--i:1">
           <span class="step__node" aria-hidden="true"></span>
           <span class="step__num" aria-hidden="true">02</span>
           <h3 class="step__title">Join the reading group</h3>
-          <p class="step__text">A public reading group on a different AI safety topic each time. No background needed. Sessions are listed on Luma, where you sign up.</p>
-          <a class="step__cta" href="https://luma.com/maissi" target="_blank" rel="noopener">See sessions on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <p class="step__text">A public reading group on AI safety topics. Sessions are listed on Luma.</p>
+          <a class="step__cta" href="#events">See upcoming sessions <span class="arrow" aria-hidden="true">→</span></a>
         </li>
         <li class="step" style="--i:2">
           <span class="step__node" aria-hidden="true"></span>
           <span class="step__num" aria-hidden="true">03</span>
           <h3 class="step__title">Join a fellowship</h3>
-          <p class="step__text">Six weeks of guided reading and discussion, or a technical track on compute verification.</p>
+          <p class="step__text">Guided research sprints, either on AI safety broadly or on compute verification.</p>
           <a class="step__cta" href="#fellowships">Find a fellowship <span class="arrow" aria-hidden="true">→</span></a>
         </li>
         <li class="step" style="--i:3">
           <span class="step__node" aria-hidden="true"></span>
           <span class="step__num" aria-hidden="true">04</span>
           <h3 class="step__title">Work on a project</h3>
-          <p class="step__text">Research projects across AI safety, compute verification, and a database of reported AI incidents.</p>
+          <p class="step__text">Research projects across AI safety and compute verification.</p>
           <a class="step__cta" href="/research">See the projects <span class="arrow" aria-hidden="true">→</span></a>
         </li>
       </ol>
@@ -151,39 +151,24 @@
   </section>
 
   <!-- ===================================================================
-       EVENTS. Two Luma calendars behind one set of tabs: community events (luma.com/munich-ai-safety, shown first) and
-       speaker events (luma.com/maissi). The embeds need each calendar's internal ID, not its handle.
+       EVENTS. One Luma calendar (luma.com/maissi) for all events: community events, talks and reading group sessions.
+       The embed needs the calendar's internal ID, not its handle.
        ================================================================ -->
   <section class="section section--tight" id="events" aria-labelledby="events-title">
-    <div class="container" data-tabs>
-      <!-- Heading and calendar tabs share one row -->
+    <div class="container">
       <div class="events-head" data-reveal>
         <div class="events-head__title">
           <h2 id="events-title" class="h2">Come to a community event or a talk</h2>
         </div>
-        <div class="tabs__list" role="tablist" aria-label="Event calendars" hidden>
-          <button type="button" role="tab" id="tab-mais" aria-controls="panel-mais" aria-selected="true">Community events</button>
-          <button type="button" role="tab" id="tab-maissi" aria-controls="panel-maissi" aria-selected="false">Speaker events</button>
-        </div>
       </div>
 
-      <div class="tabs__panel" role="tabpanel" id="panel-mais" aria-labelledby="tab-mais">
+      <div class="tabs__panel">
         <div class="embed">
-          <iframe src="https://luma.com/embed/calendar/cal-iQKye42k20Y8pAv/events?lt=light" title="Community events on Luma" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="tabs__note">
-          <p>Meetups and socials for the whole community. Show up, bring a friend, and connect with people working on AI safety in Munich.</p>
-          <a class="text-link" href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-calendar">Community events on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-
-      <div class="tabs__panel" role="tabpanel" id="panel-maissi" aria-labelledby="tab-maissi">
-        <div class="embed">
-          <iframe src="https://luma.com/embed/calendar/cal-CJBJyoa9DMwgyxQ/events?lt=light" title="Speaker events on Luma" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://luma.com/embed/calendar/cal-CJBJyoa9DMwgyxQ/events?lt=light" title="Upcoming events on Luma" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="tabs__note">
           <p>Subscribe on Luma to get new events automatically.</p>
-          <a class="text-link" href="https://luma.com/maissi" target="_blank" rel="noopener">Speaker events on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="text-link" href="https://luma.com/maissi" target="_blank" rel="noopener" data-goatcounter-click="luma-calendar">All events on Luma <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
     </div>
@@ -220,7 +205,7 @@
             </div>
             <div class="offer__body">
               <h3 class="offer__title"><a href="/fellowships/ai-safety">AI Safety Fellowship</a></h3>
-              <p class="offer__text">Six weeks of reading and discussion on what could go wrong with advanced AI, and what can be done about it. One topic a week, from AI failures and jobs to alignment and governance, ending with projects and next steps. Open to students from every discipline.</p>
+              <p class="offer__text">AI is advancing faster than our understanding of how to make it safe. Work on your own AI safety research project, with guidance and alongside other fellows. Open to students from every discipline.</p>
               <div class="offer__actions">
                 <!-- Applications are closed until the next cohort. To reopen them, put back the Apply button:
                      <a class="btn btn-primary btn-sm" href="https://forms.gle/bB5veM4RntUCavif7" target="_blank" rel="noopener noreferrer">Apply <span aria-hidden="true">↗</span><span class="visually-hidden"> for the AI Safety Fellowship (opens in a new tab)</span></a> -->
@@ -233,7 +218,7 @@
         <li data-reveal style="--reveal-delay: 90ms">
           <article class="offer">
             <div class="offer__art">
-              <span class="offer__when"><span class="meter" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span>Ongoing</span>
+              <span class="offer__when"><span class="meter" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span>6 weeks</span>
               <svg viewBox="60 8 260 156" role="img" aria-label="A computer chip with a verified badge">
                 <rect class="art-fill" x="140" y="36" width="100" height="100" rx="10"/>
                 <path class="art-line art-line--pin" d="M152 22V36M152 136V150M171 22V36M171 136V150M190 22V36M190 136V150M209 22V36M209 136V150M228 22V36M228 136V150M126 48H140M240 48H254M126 67H140M240 67H254M126 86H140M240 86H254M126 105H140M240 105H254M126 124H140M240 124H254"/>
@@ -245,7 +230,7 @@
             </div>
             <div class="offer__body">
               <h3 class="offer__title"><a href="/fellowships/compute-verification">Compute Verification Fellowship</a></h3>
-              <p class="offer__text">Countries can't yet check that others keep to international agreements on AI. Start with a structured introduction to compute verification, keep going in a regular reading group, then help build the technology in research projects on open problems. For students who want to dig into the technical side of AI governance.</p>
+              <p class="offer__text">Countries can't yet check that others keep to international agreements on AI. Work on your own research project on an open problem in compute verification, with guidance and alongside other fellows. For students who want to dig into the technical side of AI governance.</p>
               <div class="offer__actions">
                 <p class="status">Next cohort: summer semester 2027</p>
               </div>
@@ -336,7 +321,7 @@
         <ul class="contacts" role="list">
           <li class="contact" data-reveal>
             <div class="contact__who">
-              <p class="person__role">Programme Lead</p>
+              <p class="person__role">Co-founder</p>
               <h3 class="h3">Begüm Balat</h3>
               <p>Questions about the AI Safety Fellowship, events or the incident database.</p>
             </div>
@@ -346,7 +331,7 @@
           </li>
           <li class="contact" data-reveal>
             <div class="contact__who">
-              <p class="person__role">Compute Verification Lead</p>
+              <p class="person__role">Co-founder</p>
               <h3 class="h3">Diego Müller</h3>
               <p>General questions, and questions about the Compute Verification Fellowship.</p>
             </div>
@@ -393,7 +378,7 @@
         <a href="/join">WhatsApp</a>
         <a href="/about">About us</a>
         <a href="/research">Research</a>
-        <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
+        <a href="https://luma.com/maissi" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
       </nav>
       <nav class="site-footer__col" aria-label="Legal">
         <p class="site-footer__title">Legal</p>
