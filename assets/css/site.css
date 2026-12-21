@@ -274,8 +274,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .jump a { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease; }
 .jump a:hover { border-color: var(--text); background: var(--bg); }
 
-/* ---------- Ways to learn: the reading group and the fellowships as one row of cards ----------
-   Ordered by commitment; the meter in each card's corner shows it (one, two, three nodes lit).
+/* ---------- Ways to learn: the fellowships as one row of cards; each card's corner shows its length ----------
    Stacked on phones, art beside the text on tablets, three columns from 64em.
    data-reveal sits on the <li>, so the card's own hover lift isn't overridden by the reveal. */
 .offers { list-style: none; display: grid; gap: var(--gutter); }
@@ -313,12 +312,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .offer__text { color: var(--muted); font-size: 0.9688rem; line-height: 1.55; text-wrap: pretty; }
 .offer__actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .offer__actions a { position: relative; z-index: 1; }
-
-/* Commitment meter: three nodes on a cable, the first --level of them lit */
-.meter { position: relative; display: inline-flex; align-items: center; gap: 5px; }
-.meter::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; margin-top: -0.75px; background: var(--border-strong); }
-.meter i { position: relative; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--surface); }
-.meter[data-level="1"] i:nth-child(-n+1), .meter[data-level="2"] i:nth-child(-n+2), .meter[data-level="3"] i { border-color: var(--accent); background: var(--accent); }
 
 /* A one-line pointer under the cards */
 .offers__more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--space-4); color: var(--muted); }
