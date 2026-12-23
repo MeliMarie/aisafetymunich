@@ -1,5 +1,5 @@
 /* MAIS interactive net: the Olympiapark roof as a live network, plus the animated logo mark.
-   No dependencies. Colors come from the element's CSS tokens (--muted for cables, --accent for signals, --text for the logo).
+   No dependencies. Colors come from the element's CSS tokens (--bg behind the net, --muted for cables, --accent for signals, --text for the logo).
      <div data-mais-net></div>        cable-net roof. It appears from its peaks down, signals run along single cables.
                                       It dents under the cursor, without lighting up
      <canvas data-mais-logo></canvas> logo mark: tower, arc and net, drawn still. Add data-animate for travelling signals and hover,
@@ -60,12 +60,17 @@
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
     el.appendChild(canvas);
     var o = { x0: -2.8, x1: 2.8, z0: -1.35, z1: 1.35, nx: 96, nz: 46, th: 0.025, yaw: -0.82, pitch: 0.62, peaks: PEAKS };
-    var line = token(el, '--muted', [157, 176, 200]), acc = token(el, '--accent', [255, 145, 80]), txt = token(el, '--text', [230, 237, 246]);
+    var bg = token(el, '--bg', [13, 26, 44]), line = token(el, '--muted', [157, 176, 200]), acc = token(el, '--accent', [255, 145, 80]), txt = token(el, '--text', [230, 237, 246]);
     var mix = function (a, b, u) { return [Math.round(a[0] + (b[0] - a[0]) * u), Math.round(a[1] + (b[1] - a[1]) * u), Math.round(a[2] + (b[2] - a[2]) * u)]; };
     var glint = mix(acc, [255, 255, 255], 0.55);
+    // Peaks move to the nearest crossing of two cables, so their tops are drawn whole and even
+    var snap = function (v, a, b, n) { return a + Math.round((v - a) / (b - a) * n) * (b - a) / n; };
+    o.peaks = o.peaks.map(function (p) { return { x: snap(p.x, o.x0, o.x1, o.nx), z: snap(p.z, o.z0, o.z1, o.nz), h: p.h, r: p.r }; });
+    // round() blunts the tip of a peak: 0 is a sharp point, larger is rounder
+    var TIP = 0.15, round = function (d) { return (Math.hypot(d, TIP) - TIP) / (Math.hypot(1, TIP) - TIP); };
     var height = function (x, z) {
       var s = 0;
-      for (var i = 0; i < o.peaks.length; i++) { var p = o.peaks[i], d = Math.hypot(x - p.x, (z - p.z) * 1.15) / p.r; if (d < 1) s += Math.pow(p.h * Math.pow(1 - d, 1.7), 4); }
+      for (var i = 0; i < o.peaks.length; i++) { var p = o.peaks[i], d = Math.hypot(x - p.x, (z - p.z) * 1.15) / p.r; if (d < 1) s += Math.pow(p.h * Math.pow(1 - round(d), 2), 4); }
       return Math.pow(s, 0.25);
     };
     var pts = [], nx = o.nx, nz = o.nz, cols = nx + 1;
@@ -81,14 +86,18 @@
       var e = 0.02, dx = (height(p.x + e, p.z) - height(p.x - e, p.z)) / (2 * e), dz = (height(p.x, p.z + e) - height(p.x, p.z - e)) / (2 * e);
       var nl = Math.hypot(dx, 1, dz), lam = Math.max(0, (-dx * L[0] + L[1] - dz * L[2]) / nl);
       p.lum = Math.max(0, Math.min(1, 0.6 * Math.pow(p.h / hMax, 0.8) + 0.5 * lam - 0.12));
+      p.foot = Math.min(1, (p.h - o.th) / 0.11); p.foot *= p.foot * (3 - 2 * p.foot); // cables fade out towards the ground, so the net has no cut edge
       p.order = 1 - Math.pow(p.h / hMax, 0.5); // the roof appears from its peaks down to the hem
     });
-    // Every cable segment once, as pairs of points
-    var E = [];
-    for (var ej = 0; ej <= nz; ej++) for (var ei = 0; ei <= nx; ei++) {
-      var ep = pts[ej * cols + ei]; if (!ep.m) continue;
-      if (ei < nx && pts[ej * cols + ei + 1].m) E.push(ep, pts[ej * cols + ei + 1]);
-      if (ej < nz && pts[(ej + 1) * cols + ei].m) E.push(ep, pts[(ej + 1) * cols + ei]);
+    // The cells of the net from back to front (this order holds because the view only sways a little), each with its
+    // four corners. The first two sides are the cables it shares with cells before it. After the corners come the
+    // crossings before and after those two cables (or the cable's own end at the edge), so they can be drawn as curves.
+    var cells = [];
+    for (var ei = nx - 1; ei >= 0; ei--) for (var ej = 0; ej < nz; ej++) {
+      var ia = ej * cols + ei, cell0 = [pts[ia], pts[ia + 1], pts[ia + cols + 1], pts[ia + cols]];
+      if (!cell0.every(function (p) { return p.m; })) continue;
+      var on = function (i, j, own) { var p = i >= 0 && i <= nx && j >= 0 && j <= nz && pts[j * cols + i]; return p && p.m ? p : own; };
+      cells.push(cell0.concat(on(ei - 1, ej, cell0[0]), on(ei + 2, ej, cell0[1]), on(ei + 1, ej - 1, cell0[1]), on(ei + 1, ej + 2, cell0[2])));
     }
     // Unbroken stretches of cable, lengthwise and crosswise: the tracks the signals travel on
     var runs = [];
@@ -105,9 +114,13 @@
     scan(nz + 1, cols, function (r, c) { return r * cols + c; }, 30);
     scan(cols, nz + 1, function (c, r) { return r * cols + c; }, 18);
 
-    var NB = 14, NA = 8, TAIL = 18, base = [], over = [];
-    for (var b0 = 0; b0 < NB; b0++) base.push([]);
-    for (var a0 = 0; a0 < NA; a0++) over.push([]);
+    var NB = 28, NA = 16, TAIL = 18, base = [], over = [];
+    // Line colours and widths in steps, from faint to bright, so none are built while drawing
+    for (var b0 = 0; b0 < NB; b0++) {
+      var al = (b0 + 0.5) / NB * 0.7, lv = Math.sqrt(Math.max(0, al - 0.07) / 0.62);
+      base.push([rgba(mix(line, txt, lv), al), 0.55 + ink * 0.5 + lv * 0.5]);
+    }
+    for (var a0 = 0; a0 < NA; a0++) { var ou = (a0 + 0.5) / NA; over.push([rgba(acc, 0.06 + ou * 0.8), 0.9 + ou * 0.45]); }
     var signals = [], lit = [], nextSignal = 0, start = 0, lastNow = 0;
     // Exponential smoothing, independent of frame rate: tau is the time (ms) to cover about two thirds of the way.
     var ease = function (cur, to, dt, tau) { return cur + (to - cur) * (1 - Math.exp(-dt / tau)); };
@@ -137,7 +150,7 @@
       if (mo) {
         // The first signal starts at 40% of the entrance (about 1 s), when the eased roof has just fully appeared
         if (rp >= 0.4 && now > nextSignal && signals.length < (narrow ? 2 : 4)) {
-          signals.push({ ids: runs[(Math.random() * runs.length) | 0], pos: 0, v: 15 + Math.random() * 9, rev: Math.random() < 0.5 });
+          signals.push({ ids: runs[(Math.random() * runs.length) | 0], pos: 0, v: 15 + Math.random() * 9, rev: Math.random() < 0.5, seen: 1 });
           nextSignal = now + 700 + Math.random() * 1500;
         }
         for (var si = signals.length - 1; si >= 0; si--) {
@@ -173,39 +186,41 @@
         var rv = Math.max(0, Math.min(1, (re - p.order) / 0.3)); rv = rv * rv * (3 - 2 * rv);
         if (mi > 0.01) { var dxm = p.sx - mx, dym = p.sy - my; p.sy += mi * Math.exp(-2.2 * (dxm * dxm + dym * dym) / RR) * 8; }
         var u = Math.min(1, p.lum * (0.62 + 0.38 * near));
-        p.A = Math.min(1, 0.07 + ink * 0.5 + u * u * (0.62 + ink)) * rv; // far cables are fainter: depth without fog
-        p.a = p.c * rv;
+        p.A = Math.min(1, 0.09 + ink * 0.5 + u * u * (0.9 + ink)) * rv * p.foot; // far cables are fainter: depth without fog
+        p.a = p.c * rv * p.foot;
       }
 
-      // The net itself, drawn in a few batches from faint to bright
-      var e, bi;
-      for (bi = 0; bi < NB; bi++) base[bi].length = 0;
-      for (bi = 0; bi < NA; bi++) over[bi].length = 0;
-      for (e = 0; e < E.length; e += 2) {
-        var A = (E[e].A + E[e + 1].A) / 2, a = (E[e].a + E[e + 1].a) / 2;
-        if (A > 0.012) base[Math.min(NB - 1, (A / 0.7 * NB) | 0)].push(e);
-        if (a > 0.035) over[Math.min(NA - 1, (a * NA) | 0)].push(e);
-      }
-      for (bi = 0; bi < NB; bi++) {
-        var bb = base[bi]; if (!bb.length) continue;
-        var al = (bi + 0.5) / NB * 0.7, lv = Math.sqrt(Math.max(0, al - 0.07) / 0.62);
-        ctx.strokeStyle = rgba(mix(line, txt, lv), al); ctx.lineWidth = 0.5 + ink * 0.5 + lv * 0.6; ctx.beginPath();
-        for (e = 0; e < bb.length; e++) { ctx.moveTo(E[bb[e]].sx, E[bb[e]].sy); ctx.lineTo(E[bb[e] + 1].sx, E[bb[e] + 1].sy); }
-        ctx.stroke();
-      }
-      for (bi = 0; bi < NA; bi++) {
-        var ob = over[bi]; if (!ob.length) continue;
-        var ou = (bi + 0.5) / NA;
-        ctx.strokeStyle = rgba(acc, 0.06 + ou * 0.8); ctx.lineWidth = 0.9 + ou * 0.45; ctx.beginPath();
-        for (e = 0; e < ob.length; e++) { ctx.moveTo(E[ob[e]].sx, E[ob[e]].sy); ctx.lineTo(E[ob[e] + 1].sx, E[ob[e] + 1].sy); }
-        ctx.stroke();
+      // The net itself, cell by cell from back to front. A cell first covers what lies behind it, then draws its cables,
+      // so hills hide what is behind them instead of showing two layers of lines at once.
+      ctx.fillStyle = rgba(bg, 1);
+      var stroke = function (p, q, prev, next) {
+        var A = (p.A + q.A) / 2, a = (p.a + q.a) / 2;
+        for (var pass = 0; pass < 2; pass++) {
+          var sty = pass ? (a > 0.035 && over[Math.min(NA - 1, (a * NA) | 0)]) : (A > 0.012 && base[Math.min(NB - 1, (A / 0.7 * NB) | 0)]);
+          if (!sty) continue;
+          ctx.strokeStyle = sty[0]; ctx.lineWidth = sty[1];
+          ctx.beginPath(); ctx.moveTo(p.sx, p.sy);
+          ctx.bezierCurveTo(p.sx + (q.sx - prev.sx) / 6, p.sy + (q.sy - prev.sy) / 6, q.sx - (next.sx - p.sx) / 6, q.sy - (next.sy - p.sy) / 6, q.sx, q.sy); ctx.stroke();
+        }
+      };
+      for (n = 0; n < cells.length; n++) {
+        var cell = cells[n], r0 = cell[0];
+        if (r0.sx < -60 || r0.sx > W + 60 || r0.sy < -60 || r0.sy > H + 60) continue;
+        if (r0.A > 0.004) {
+          ctx.beginPath(); ctx.moveTo(r0.sx, r0.sy); ctx.lineTo(cell[1].sx, cell[1].sy); ctx.lineTo(cell[2].sx, cell[2].sy); ctx.lineTo(cell[3].sx, cell[3].sy); ctx.fill();
+        }
+        stroke(cell[0], cell[1], cell[4], cell[5]); stroke(cell[1], cell[2], cell[6], cell[7]);
       }
       // Signal heads
       for (var hi = 0; hi < signals.length; hi++) {
         var hs = signals[hi], hn = hs.ids.length; if (hs.pos > hn - 1) continue;
         var i0 = Math.floor(hs.pos), fr = hs.pos - i0, i1 = Math.min(hn - 1, i0 + 1);
         var pa = pts[hs.ids[hs.rev ? hn - 1 - i0 : i0]], pb = pts[hs.ids[hs.rev ? hn - 1 - i1 : i1]];
-        var hx = pa.sx + (pb.sx - pa.sx) * fr, hy = pa.sy + (pb.sy - pa.sy) * fr, ha = Math.min(1, hs.pos / 5, (hn - 1 - hs.pos) / 4);
+        var hx = pa.sx + (pb.sx - pa.sx) * fr, hy = pa.sy + (pb.sy - pa.sy) * fr, hidden = false;
+        // Behind a hill the head fades out: look from it towards the viewer for a higher part of the roof
+        for (var far = 0.08; far < 1.4 && !hidden; far += 0.08) hidden = height(pa.x + far * syw * cp, pa.z + far * cyw * cp) > pa.h + far * sp + 0.03;
+        hs.seen = ease(hs.seen, hidden ? 0 : 1, dt, 90);
+        var ha = Math.min(1, hs.pos / 5, (hn - 1 - hs.pos) / 4) * hs.seen * pa.foot;
         var hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 9);
         hg.addColorStop(0, rgba(acc, 0.3 * ha)); hg.addColorStop(1, rgba(acc, 0));
         ctx.fillStyle = hg; ctx.fillRect(hx - 9, hy - 9, 18, 18);
