@@ -63,7 +63,7 @@
   --measure: 62ch;
   --intro-max: 680px;
   --embed-h: clamp(440px, 54vh, 540px);
-  --margin: clamp(20px, 4vw, 40px);
+  --margin: clamp(20px, 7.5vw - 16px, 80px);
   --gutter: clamp(16px, 2.2vw, 28px);
   --header-height: 68px;
   --touch-min: 48px;
