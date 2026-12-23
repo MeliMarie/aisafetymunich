@@ -66,7 +66,6 @@ button { font: inherit; color: inherit; }
 
 .section-head { display: grid; gap: var(--space-2); justify-items: start; max-width: var(--intro-max); margin-bottom: clamp(36px, 5vw, 64px); }
 .section-head:last-child { margin-bottom: 0; }
-.section-head .lead > .programme__actions { margin-top: var(--space-3); }
 @media (min-width: 64em) {
   .section-head--split { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); align-items: end; }
   .section-head--split > .lead { justify-self: end; }
@@ -269,6 +268,28 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .page-hero__logo { max-width: 500px; }
 }
 
+/* Fellowship page: the map from the home page's fellowship card, in blue on the light hero (.fmap__* below).
+   From 56em it fills the height of the hero at its right end; smaller screens don't show it and keep the plain hero. */
+.page-hero__note { color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+.page-hero__map { display: none; }
+.page-hero__map svg { flex: none; width: auto; max-width: none; height: 100%; aspect-ratio: 540 / 330; fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+.page-hero__map .fmap__dot { fill: var(--accent); }
+/* The route draws itself from week 1 to week 6: a mask uncovers the dotted line, and each dot appears as the line
+   reaches it (--d). It waits until the map is in view. The end state is the default, so with reduced motion
+   (animations off) the finished map is shown. */
+.js .page-hero__map[data-reveal] { opacity: 1; transform: none; }
+.fmap__draw { stroke: #fff; stroke-width: 8; stroke-dasharray: 1 2; animation: plot-draw 2.4s linear 0.4s both; }
+.page-hero__map :is(.fmap__dot, .fmap__goal, text) { transform-box: fill-box; transform-origin: center; animation: fmap-pop 0.45s var(--ease) var(--d, 0s) both; }
+.js .page-hero__map:not(.is-visible) :is(.fmap__draw, .fmap__dot, .fmap__goal, text) { animation-play-state: paused; }
+@keyframes fmap-pop { from { opacity: 0; transform: scale(0.3); } }
+.page-hero__map text { fill: var(--text); stroke: none; font-family: var(--font-text); font-size: 12px; font-weight: 500; text-anchor: middle; }
+@media (min-width: 56em) {
+  .page-hero--map::before { display: none; }
+  .page-hero--map .page-hero__inner { max-width: none; justify-items: stretch; min-height: 380px; align-content: center; }
+  .page-hero--map .page-hero__copy { position: relative; z-index: 1; max-width: min(39rem, 56%); }
+  .page-hero__map { display: flex; justify-content: flex-end; position: absolute; inset: 0; overflow: hidden; }
+}
+
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-1); }
 .jump__label { color: var(--muted); font-size: 0.875rem; font-weight: 500; margin-right: 6px; }
 .jump a { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease; }
@@ -312,6 +333,45 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .offer__text { color: var(--muted); font-size: 0.9688rem; line-height: 1.55; text-wrap: pretty; }
 .offer__actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .offer__actions a { position: relative; z-index: 1; }
+
+/* ---------- Our fellowship (home page): one blue card on a contour map ----------
+   The map is as tall as the card and sticks to its right edge, so the route never runs under the text.
+   On phones it sits below the text instead. */
+.fellowship {
+  position: relative; display: flex; flex-direction: column-reverse; overflow: hidden;
+  background: var(--accent); color: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-1);
+  transition: transform var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease);
+}
+.fellowship:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+.fellowship__map { display: flex; justify-content: flex-end; height: 300px; overflow: hidden; }
+.fellowship__map svg { flex: none; width: auto; max-width: none; height: 100%; aspect-ratio: 632 / 330; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.fmap__line { opacity: 0.36; stroke-width: 1.1; }
+/* The drawing fades out towards the text; on phones there is no text beside it */
+@media (max-width: 39.99em) { .fellowship__map .fmap__land { mask: none; } }
+.fmap__route { stroke-width: 2.6; stroke-dasharray: 1 7; }
+.fmap__dot { fill: #fff; stroke: none; }
+.fmap__goal { stroke-width: 1.5; opacity: 0.6; }
+.fellowship__map text { fill: #fff; stroke: none; font-family: var(--font-text); font-size: 14px; font-weight: 500; text-anchor: middle; }
+/* z-index works here without position, because the card is a flex container. Keep it that way: the link's
+   ::after below has to measure against the whole card, not this half. */
+.fellowship__body { z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: 28px var(--space-3) var(--space-1); }
+.fellowship__name { color: color-mix(in srgb, #fff 80%, var(--accent)); font-weight: 600; }
+.fellowship__title { font-family: var(--font-display); font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.fellowship__text { max-width: 46ch; color: color-mix(in srgb, #fff 88%, var(--accent)); text-wrap: pretty; }
+.fellowship__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: var(--space-1); }
+.fellowship__btn { background: #fff; color: var(--accent-strong); }
+.fellowship__btn:hover { background: var(--accent-soft); }
+.fellowship__btn:focus-visible { outline-color: #fff; }
+/* The whole card is the link; any other button in it stays on top */
+.fellowship__cover::after { content: ""; position: absolute; inset: 0; }
+.fellowship__btn:not(.fellowship__cover) { position: relative; z-index: 1; }
+.fellowship__when { font-size: 0.9375rem; font-weight: 500; }
+@media (min-width: 40em) {
+  .fellowship__map { position: absolute; inset: 0; height: auto; }
+  .fellowship__map text { font-size: 12px; }
+  .fellowship__body { width: 54%; min-height: 340px; padding: 28px; }
+}
+@media (min-width: 64em) { .fellowship__body { min-height: 420px; padding: 44px; } }
 
 /* A one-line pointer under the cards */
 .offers__more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--space-4); color: var(--muted); }
@@ -430,13 +490,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .art-label { fill: var(--muted); font-family: var(--font-text); font-size: 10px; font-weight: 500; text-anchor: middle; opacity: 0.85; }
 @keyframes node-pulse { 0%, 70%, 100% { transform: scale(1); } 35% { transform: scale(1.45); } }
 
-/* Facts list */
-.facts { display: grid; border-top: 1px solid var(--border); }
-.facts > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-2); padding: 11px 0; border-bottom: 1px solid var(--border); }
-.facts dt { color: var(--muted); font-size: 0.875rem; line-height: 1.7; font-weight: 500; }
-.facts dd { font-weight: 500; }
-
-
 /* ---------- Dark band with the emblem's rings ---------- */
 .has-rings { position: relative; overflow: hidden; }
 .has-rings > .container { position: relative; z-index: 1; }
@@ -447,6 +500,17 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   mask-image: radial-gradient(circle closest-side, transparent 30%, #000 60%, transparent 100%);
   pointer-events: none;
 }
+
+/* A quieter background: a field of dots in the top right corner that fades out before it reaches the text */
+.has-dots > .container { position: relative; z-index: 1; }
+.has-dots::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--border-strong) 1.3px, transparent 1.9px) 100% 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 100% 0, #000 10%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 80% at 100% 0, #000 10%, transparent 100%);
+}
+/* On phones the text takes the full width, so the dots step back */
+@media (max-width: 39.99em) { .has-dots::before { opacity: 0.5; } }
 
 /* Stats */
 .stats { display: grid; gap: var(--space-6); }
@@ -511,9 +575,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
    on reveal it draws from 01 to 03 and each node lights up as the line reaches it.
    Vertical on small screens (like .weeks), horizontal from 56em. Each whole step is its link. ---------- */
 /* A bit more air between a heading and the steps line than other sections get */
-.section-head:has(+ .steps) { margin-bottom: clamp(64px, 8vw, 120px); }
+.section-head:has(+ .steps, + .rise) { margin-bottom: clamp(64px, 8vw, 120px); }
 .steps { --node: 14px; --gap: var(--space-4); list-style: none; display: grid; gap: var(--gap); }
-.step { --at: calc(200ms + var(--i, 0) * 450ms); position: relative; display: grid; align-content: start; gap: 6px; padding-left: calc(var(--node) + var(--space-3)); }
+.step { --at: calc(200ms + var(--i, 0) * var(--pace, 450ms)); position: relative; display: grid; align-content: start; gap: 6px; padding-left: calc(var(--node) + var(--space-3)); }
 /* The cable: a quiet track, and the accent line that draws over it */
 .step:not(:last-child)::before, .step:not(:last-child)::after {
   content: ""; position: absolute; left: calc(var(--node) / 2 - 0.5px); top: calc(var(--node) / 2 + 2px);
@@ -557,13 +621,96 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
    The steps themselves never fade: they peek out under the hero, so they must be readable at once. */
 .js .steps[data-reveal] { opacity: 1; transform: none; }
 .js .steps[data-reveal] .step__node { background: var(--surface); border-color: var(--border-strong); }
-.js .steps[data-reveal] .step::after { transform: scale(1, 0); transition: transform 450ms cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at) + 120ms); }
+.js .steps[data-reveal] .step::after { transform: scale(1, 0); transition: transform var(--pace, 450ms) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at) + 120ms); }
 @media (min-width: 56em) { .js .steps[data-reveal] .step::after { transform: scale(0, 1); } }
 .js .steps[data-reveal].is-visible .step__node { background: var(--accent); border-color: var(--accent); transition-delay: var(--at), var(--at), 0s, 0s; }
 .js .steps[data-reveal].is-visible .step::after { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .steps[data-reveal] .step__node { background: var(--accent); border-color: var(--accent); }
   .js .steps[data-reveal] .step::after { transform: none; }
+}
+
+/* Steps that are not links: no hover effect */
+.steps--plain .step:hover .step__node { transform: none; box-shadow: 0 0 0 5px var(--step-ring, var(--surface)); }
+.steps--plain .step:hover .step__title { color: inherit; }
+
+/* Rising steps (home page): from 56em the straight cable becomes a curve that stays almost flat and climbs steeply
+   after the last step, and the nodes grow from step to step. .rise__path is drawn behind the steps; each node moves up by its share
+   of the climb (--up) to sit on the curve, while the text of all steps stays on one level. --pace is the time the blue line takes from one step to the next. On small screens the steps keep the vertical cable. */
+.rise { --pace: 200ms; }
+.rise__path { display: none; }
+@media (min-width: 56em) {
+  .rise { --climb: clamp(120px, 14vw, 190px); position: relative; }
+  .steps--rise { position: relative; z-index: 1; }
+  .steps--rise .step { --node: calc(12px + 2.5px * var(--i)); padding-top: 32px; }
+  .steps--rise .step::before, .steps--rise .step::after { display: none; }
+  /* The middle of every node is 7px in from the left of its column, which is where the curve starts */
+  .steps--rise .step__node { left: calc(7px - var(--node) / 2); top: calc(var(--node) / -2 - var(--climb) * var(--up)); box-shadow: none; }
+  .steps--rise .step:hover .step__node, .steps--rise .step:focus-within .step__node { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent); }
+  /* One column gap wider than the steps, so each column is exactly a quarter of the curve */
+  .rise__path { display: block; position: absolute; left: 7px; top: calc(-1 * var(--climb)); width: calc(100% + var(--space-4)); max-width: none; height: var(--climb); overflow: visible; pointer-events: none; }
+  .rise__line { fill: none; stroke: var(--accent); stroke-width: 2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .rise__path--quiet .rise__line { stroke: var(--border-strong); }
+  .rise__tint { stop-color: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+  /* The grey curve is there from the start. On reveal the blue one is uncovered over it, in time with the nodes (--at) */
+  .js .rise__path--blue { clip-path: inset(-20px 100% -200% -20px); }
+  .js .steps.is-visible ~ .rise__path--blue { clip-path: inset(-20px -20px -200% -20px); transition: clip-path calc(4 * var(--pace)) linear 200ms; }
+}
+@media (min-width: 56em) and (prefers-reduced-motion: reduce) { .js .steps.is-visible ~ .rise__path--blue, .js .rise__path--blue { clip-path: none; } }
+
+/* ---------- Tracks of the fellowship (fellowship page) ----------
+   One card: a blue panel with the heading (the blue of the home page's fellowship card), and the tracks as rows beside
+   it. On phones and small tablets the panel sits on top. */
+.tracks { display: grid; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+.tracks__panel { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); padding: 28px var(--space-3); background: var(--accent); color: #fff; }
+/* The drawing stretches to fill the panel. Its strokes keep their width, and the nodes are round line caps, so they
+   stay round. The margin leaves room for the nodes, which sit on the edge of the drawing. */
+.tracks__fork { width: calc(100% - 24px); max-width: 260px; height: 130px; margin: 12px; overflow: visible; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.tracks__fork path { vector-effect: non-scaling-stroke; }
+.tracks__node { stroke-width: 20; }
+.tracks__node--open { stroke: var(--accent); stroke-width: 14; }
+/* Same dots as the route on the home page's fellowship card */
+.tracks__later { stroke-dasharray: 1 8; }
+.tracks__body { padding: 0 var(--space-3); }
+.tracks__list { list-style: none; }
+.track { display: flex; flex-direction: column; gap: var(--space-2); padding-block: 28px; scroll-margin-top: var(--space-3); }
+.track + .track, .track--later { border-top: 1px solid var(--border); }
+.track__art { flex: none; width: 56px; height: 56px; overflow: visible; }
+.track__text { display: grid; gap: 8px; }
+.track__text p { color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+.track__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-3); font-size: 1rem; line-height: 1.6; }
+.track__foot .track__lead { color: var(--text); font-weight: 500; }
+/* Governance does not run yet: same row, in grey */
+.track--later .h3 { color: var(--muted); }
+.track--later .art-line { stroke: var(--muted); }
+@media (min-width: 40em) {
+  .tracks__panel { flex-direction: row; align-items: center; padding: 36px; }
+  .tracks__body { padding-inline: 36px; }
+  .track { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 28px; }
+  .track__art { grid-row: span 2; }
+  .track__foot { grid-column: 2; }
+  .track--later .track__art { grid-row: auto; }
+}
+@media (min-width: 56em) {
+  /* Kept low, so that the whole card fits on a laptop screen */
+  .tracks { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+  .tracks__panel { flex-direction: column; align-items: stretch; padding: 32px 36px; }
+  .tracks__panel .h2 { font-size: 2rem; line-height: 1.2; }
+  .tracks__fork { flex: 1 1 0; min-height: 160px; max-width: none; height: auto; }
+  .tracks__body { padding: 8px 40px; }
+  .track { padding-block: 20px; }
+}
+/* On wide screens the card reaches past the page column by --bleed, at most 120px on each side. The panel's padding grows
+   with it, so the heading stays in line with the other headings. The width goes to a column for the track lead. */
+@media (min-width: 72em) {
+  .tracks { --bleed: clamp(16px, (100vw - var(--content-max)) / 2 - 32px, 120px); margin-inline: calc(-1 * var(--bleed)); }
+  .tracks__panel { padding-left: max(36px, var(--bleed)); }
+  .tracks__body { padding-inline: 48px max(40px, var(--bleed) / 2); }
+  .track { grid-template-columns: 56px minmax(0, 1fr) 132px; column-gap: 32px; }
+  .track__art { grid-row: auto; }
+  .track__foot { grid-column: auto; flex-direction: column; padding-top: 2px; }
+  .track__lead span { display: block; color: var(--muted); font-weight: 400; }
+  .track--later .track__text { grid-column: 2 / -1; }
 }
 
 /* ---------- Closing: join, and a smaller ask beside it ---------- */
@@ -599,24 +746,10 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .three-up { display: grid; gap: var(--gutter); }
 @media (min-width: 56em) { .three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* ---------- Programme detail (fellowships page) ---------- */
-.programme { display: grid; gap: var(--space-6); align-items: start; }
-.programme__head { display: grid; justify-items: start; gap: var(--space-2); }
-.programme__head .facts { width: 100%; margin-top: var(--space-1); }
-.programme__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--space-3); margin-top: var(--space-1); }
-.programme__main { display: grid; gap: var(--space-3); }
-.programme__main > p { max-width: var(--measure); }
-.programme__main > .lead { color: var(--text); font-weight: 500; }
-.programme__note { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
-.programme__note a { color: var(--accent); }
-@media (min-width: 64em) {
-  .programme { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); }
-  .programme__head { position: sticky; top: calc(var(--header-height) + var(--subnav-h, 0px) + 32px); }
-}
-
-.panel { padding: clamp(20px, 3vw, 36px); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.section--surface .panel { box-shadow: var(--shadow-1); }
-.panel__title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px var(--space-2); margin-bottom: var(--space-3); }
+/* Questions: a quiet strip that closes the fellowship page */
+.questions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--gutter); padding: clamp(24px, 3vw, 36px); background: var(--surface); border-radius: var(--radius-lg); }
+.questions p { margin-top: 6px; color: var(--muted); }
+.questions__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--space-3); }
 
 /* Weeks: nodes on a cable */
 .weeks { list-style: none; display: grid; }
@@ -683,7 +816,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .site-footer a { color: var(--muted); text-decoration: none; border-radius: var(--radius-sm); transition: color var(--duration-fast) ease; }
 .site-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.22em; }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px var(--space-3); margin-top: var(--space-8); padding-top: var(--space-3); border-top: 1px solid var(--border); font-size: 0.875rem; }
-/* Phones: two columns under the brand. Community (the long list) fills the right column; Fellowships and Legal stack on the left */
+/* Phones: two columns under the brand. Community (the long list) fills the right column; Fellowship and Legal stack on the left */
 @media (max-width: 39.99em) {
   .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; row-gap: var(--space-4); }
   .site-footer__brand { grid-column: 1 / -1; }
