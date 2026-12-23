@@ -81,48 +81,19 @@
 
   <!-- ===================================================================
        PROJECTS. One card per project: a head (a round mark and two short lines), the title, the text,
-       for some a list of steps, then the links.
+       for some a list of tasks, then the links.
        TO ADD A PROJECT, copy one <li> block. The head is a band across the top of the card (project__band,
        outside project__body), with a line under it and dots at its right end. The class project--winner
        on the article makes the band blue: that is for the winning project, so keep it for one card at most.
        From 64em the first card takes 7 of 12 columns and the second 5; any card after them spans
-       the full width (layout of .projects in site.css).
+       the full width (layout of .projects in site.css). project--slim makes a card one slim row, without the head.
        ================================================================ -->
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <h2 id="projects-title" class="h2">Projects</h2>
-      </div>
+      <h2 id="projects-title" class="visually-hidden">Projects</h2>
       <ul class="projects" role="list">
 
         <li data-reveal>
-          <article class="project project--data">
-            <div class="project__head project__band">
-              <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 7v5c0 1.700 3.600 3 8 3s8-1.300 8-3V7M4 12v5c0 1.700 3.600 3 8 3s8-1.300 8-3v-5"/></svg></span>
-              <div>
-                <p class="project__kind">Community project</p>
-                <p class="project__sub">Open to new contributors</p>
-              </div>
-            </div>
-            <div class="project__body">
-              <h3 class="project__title">AI incident database</h3>
-              <p class="project__text">A database of reported AI incidents, built by members of the community.</p>
-              <div class="project__block">
-                <p class="project__label">What we do</p>
-                <ol class="weeks project__steps">
-                  <li><span class="weeks__label">01</span><span class="weeks__topic">Compare third-party reports of each incident</span></li>
-                  <li><span class="weeks__label">02</span><span class="weeks__topic">Examine the evidence behind them</span></li>
-                  <li><span class="weeks__label">03</span><span class="weeks__topic">Identify gaps in investigation and reporting</span></li>
-                </ol>
-              </div>
-              <div class="project__actions">
-                <a class="btn btn-primary btn-sm" href="mailto:hello@safeaimunich.org?subject=Joining%20the%20incident%20database">Help build it <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li data-reveal style="--reveal-delay: 90ms">
           <article class="project project--winner">
             <div class="project__head project__band">
               <!-- The paper's main result (its Fig. 2) as mini bars: the dashed line is zero drift; each
@@ -152,24 +123,43 @@
           </article>
         </li>
 
-        <!-- Placeholder for the fellowship projects that are still running. Replace it with one card per
-             project once they are finished. -->
-        <li data-reveal style="--reveal-delay: 180ms">
-          <article class="project">
+        <li data-reveal style="--reveal-delay: 90ms">
+          <article class="project project--data">
             <div class="project__head project__band">
-              <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></span>
+              <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 7v5c0 1.700 3.600 3 8 3s8-1.300 8-3V7M4 12v5c0 1.700 3.600 3 8 3s8-1.300 8-3v-5"/></svg></span>
               <div>
-                <p class="project__kind">Fellowship projects</p>
-                <p class="project__sub">In progress</p>
+                <p class="project__kind">Community project</p>
+                <p class="project__sub">Open to new contributors</p>
               </div>
             </div>
             <div class="project__body">
-              <h3 class="project__title"><a href="/fellowships/ai-safety">Projects from our fellowship</a></h3>
-              <p class="project__text">Our fellows are working on research projects right now. We will add them here once they are finished.</p>
+              <h3 class="project__title">AI incident database</h3>
+              <p class="project__text">A database of reported AI incidents, built by members of the community.</p>
+              <div class="project__block">
+                <p class="project__label">What we do</p>
+                <ul class="project__list">
+                  <li>Compare third-party reports of each incident</li>
+                  <li>Examine the evidence behind them</li>
+                  <li>Identify gaps in investigation and reporting</li>
+                </ul>
+              </div>
               <div class="project__actions">
-                <a class="text-link" href="/fellowships/ai-safety">See the fellowship <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-primary btn-sm" href="mailto:hello@safeaimunich.org?subject=Joining%20the%20incident%20database">Help build it <span class="arrow" aria-hidden="true">→</span></a>
               </div>
             </div>
+          </article>
+        </li>
+
+        <!-- Placeholder for the fellowship projects that are still running, as one slim row. Replace it with one card per
+             project once they are finished. -->
+        <li data-reveal style="--reveal-delay: 180ms">
+          <article class="project project--slim">
+            <span class="card__icon project__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></span>
+            <div class="project__slim-text">
+              <h3 class="project__title"><a href="/fellowships/ai-safety">Projects from our fellowship</a></h3>
+              <p class="project__text">Our fellows are working on research projects right now. We will add them here once they are finished.</p>
+            </div>
+            <a class="text-link" href="/fellowships/ai-safety">See the fellowship <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </li>
 

@@ -131,94 +131,65 @@
     </div>
   </section>
 
-  <!-- TRACKS. A blue panel with the heading, and one row per track that runs in the next cohort. The drawing on the
-       panel has one branch per row: solid for a track that runs, dashed for governance, which may come later. Keep
-       the two in step. The old Compute Verification Fellowship page forwards to #compute-verification, so keep that id. -->
+  <!-- TRACKS. One row per track that runs in the next cohort, and a grey row for governance, which may come later.
+       The old Compute Verification Fellowship page forwards to #compute-verification, so keep that id. -->
   <section class="section section--surface" id="tracks" aria-labelledby="tracks-title">
     <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="tracks-title" class="h2">Tracks in summer semester 2027</h2>
+      </div>
       <div class="tracks" data-reveal>
-        <div class="tracks__panel">
-          <h2 id="tracks-title" class="h2">Tracks in summer semester 2027</h2>
-          <svg class="tracks__fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 50C42 50 50 0 100 0M0 50H100"/>
-            <path class="tracks__later" d="M0 50C42 50 50 100 100 100"/>
-            <path class="tracks__node" d="M0 50h.01M100 0h.01M100 50h.01M100 100h.01"/>
-            <path class="tracks__node tracks__node--open" d="M100 100h.01"/>
-          </svg>
-        </div>
-        <div class="tracks__body">
-          <ul class="tracks__list" role="list">
-            <li class="track" id="alignment-and-interpretability">
-              <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
-                <path class="art-line" d="M20 2L35 7.5V19C35 28 29 34.5 20 38C11 34.5 5 28 5 19V7.5Z"/>
-                <path class="art-line art-line--thin" d="M12.5 13.5L20 10M12.5 13.5L20 18.5M12.5 13.5L20 27M12.5 23.5L20 10M12.5 23.5L20 18.5M12.5 23.5L20 27M20 10L27.5 18.5M20 18.5L27.5 18.5M20 27L27.5 18.5"/>
-                <circle class="art-node" cx="12.5" cy="13.5" r="1.8"/><circle class="art-node" cx="12.5" cy="23.5" r="1.8"/><circle class="art-node" cx="20" cy="10" r="1.8"/><circle class="art-node" cx="20" cy="18.5" r="1.8"/><circle class="art-node" cx="20" cy="27" r="1.8"/>
-                <circle class="art-badge" cx="27.5" cy="18.5" r="3"/>
-              </svg>
-              <div class="track__text">
-                <h3 class="h3">Alignment and interpretability</h3>
-                <p>How do we find out what AI models have learned, and notice when they act against our intentions? This includes work on evaluations and oversight.</p>
-              </div>
-              <div class="track__foot">
-                <p class="track__lead"><span>Track lead:</span> Begüm Balat</p>
-              </div>
-            </li>
-            <li class="track" id="compute-verification">
-              <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
-                <rect class="art-line" x="9" y="11" width="20" height="20" rx="3"/>
-                <path class="art-line" d="M14 6V11M19 6V11M14 31V36M19 31V36M24 31V36M4 16H9M4 21H9M4 26H9M29 21H34M29 26H34"/>
-                <circle class="art-badge" cx="29" cy="11" r="6"/><path class="art-check" d="M26.5 11l2 2 3.3-3.6"/>
-              </svg>
-              <div class="track__text">
-                <h3 class="h3">Compute verification</h3>
-                <p>Countries can't yet check that others keep to international agreements on AI. How do you prove what a cluster was used for without exposing the model or the data?</p>
-              </div>
-              <div class="track__foot">
-                <p class="track__lead"><span>Track lead:</span> Diego Müller</p>
-                <a class="text-link" href="/resources#compute-verification">Reading list <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-            </li>
-          </ul>
-          <div class="track track--later">
+        <ul class="tracks__list" role="list">
+          <li class="track" id="alignment-and-interpretability">
             <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
-              <path class="art-line" d="M19 7V33M12 33H26M7 12H31M7 12L2.5 23H11.5ZM31 12L26.5 23H35.5Z"/>
-              <path class="art-line" d="M2.5 23a4.5 4 0 0 0 9 0M26.5 23a4.5 4 0 0 0 9 0"/>
+              <path class="art-line" d="M20 2L35 7.5V19C35 28 29 34.5 20 38C11 34.5 5 28 5 19V7.5Z"/>
+              <path class="art-line art-line--thin" d="M12.5 13.5L20 10M12.5 13.5L20 18.5M12.5 13.5L20 27M12.5 23.5L20 10M12.5 23.5L20 18.5M12.5 23.5L20 27M20 10L27.5 18.5M20 18.5L27.5 18.5M20 27L27.5 18.5"/>
+              <circle class="art-node" cx="12.5" cy="13.5" r="1.8"/><circle class="art-node" cx="12.5" cy="23.5" r="1.8"/><circle class="art-node" cx="20" cy="10" r="1.8"/><circle class="art-node" cx="20" cy="18.5" r="1.8"/><circle class="art-node" cx="20" cy="27" r="1.8"/>
+              <circle class="art-badge" cx="27.5" cy="18.5" r="3"/>
             </svg>
             <div class="track__text">
-              <h3 class="h3">Governance</h3>
-              <p>This may become a third track in the future. It is not planned for summer semester 2027.</p>
+              <h3 class="h3">Alignment and interpretability</h3>
+              <p>How do we find out what AI models have learned, and notice when they act against our intentions? This includes work on evaluations and oversight.</p>
             </div>
+            <div class="track__foot">
+              <p class="track__lead"><span>Track lead:</span> Begüm Balat</p>
+            </div>
+          </li>
+          <li class="track" id="compute-verification">
+            <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
+              <rect class="art-line" x="9" y="11" width="20" height="20" rx="3"/>
+              <path class="art-line" d="M14 6V11M19 6V11M14 31V36M19 31V36M24 31V36M4 16H9M4 21H9M4 26H9M29 21H34M29 26H34"/>
+              <circle class="art-badge" cx="29" cy="11" r="6"/><path class="art-check" d="M26.5 11l2 2 3.3-3.6"/>
+            </svg>
+            <div class="track__text">
+              <h3 class="h3">Compute verification</h3>
+              <p>Countries can't yet check that others keep to international agreements on AI. How do you prove what a cluster was used for without exposing the model or the data?</p>
+            </div>
+            <div class="track__foot">
+              <p class="track__lead"><span>Track lead:</span> Diego Müller</p>
+              <a class="text-link" href="/resources#compute-verification">Reading list <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        </ul>
+        <div class="track track--later">
+          <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
+            <path class="art-line" d="M19 7V33M12 33H26M7 12H31M7 12L2.5 23H11.5ZM31 12L26.5 23H35.5Z"/>
+            <path class="art-line" d="M2.5 23a4.5 4 0 0 0 9 0M26.5 23a4.5 4 0 0 0 9 0"/>
+          </svg>
+          <div class="track__text">
+            <h3 class="h3">Governance</h3>
+            <p>This may become a third track in the future. It is not planned for summer semester 2027.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--flush" aria-labelledby="more-title">
+  <section class="section section--tight" aria-labelledby="questions-title">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <h2 id="more-title" class="h2">Other ways to learn</h2>
-      </div>
-      <div class="three-up">
-        <article class="card card--link" data-reveal>
-          <h3 class="h3">Reading group</h3>
-          <p>A different AI safety topic each session. Nothing to apply for, and no background needed.</p>
-          <p class="card__link"><a class="text-link" href="/#reading-group">Learn more<span class="visually-hidden"> about the Reading group</span> <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-        <article class="card card--link" data-reveal style="--reveal-delay: 90ms">
-          <h3 class="h3">Events</h3>
-          <p>Community meetups, talks and workshops with people working in AI safety. Open to everyone.</p>
-          <p class="card__link"><a class="text-link" href="/#events">See upcoming events <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-        <article class="card card--link" data-reveal style="--reveal-delay: 180ms">
-          <h3 class="h3">Resources</h3>
-          <p>A curated starting point for getting into AI safety, from first introductions to courses and career guidance.</p>
-          <p class="card__link"><a class="text-link" href="/resources">Browse resources<span class="visually-hidden"> about the Resources</span> <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-      </div>
       <div class="questions" data-reveal>
         <div>
-          <h2 class="h3">Questions?</h2>
+          <h2 id="questions-title" class="h3">Questions?</h2>
           <p>Begüm Balat leads the fellowship, and Diego Müller leads the compute verification track. Write to us with any questions.</p>
         </div>
         <div class="questions__actions">

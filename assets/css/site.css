@@ -355,8 +355,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 /* z-index works here without position, because the card is a flex container. Keep it that way: the link's
    ::after below has to measure against the whole card, not this half. */
 .fellowship__body { z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: 28px var(--space-3) var(--space-1); }
-.fellowship__name { color: color-mix(in srgb, #fff 80%, var(--accent)); font-weight: 600; }
-.fellowship__title { font-family: var(--font-display); font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.fellowship__title { font-family: var(--font-display); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .fellowship__text { max-width: 46ch; color: color-mix(in srgb, #fff 88%, var(--accent)); text-wrap: pretty; }
 .fellowship__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: var(--space-1); }
 .fellowship__btn { background: #fff; color: var(--accent-strong); }
@@ -365,16 +364,15 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 /* The whole card is the link; any other button in it stays on top */
 .fellowship__cover::after { content: ""; position: absolute; inset: 0; }
 .fellowship__btn:not(.fellowship__cover) { position: relative; z-index: 1; }
-.fellowship__when { font-size: 0.9375rem; font-weight: 500; }
 @media (min-width: 40em) {
   .fellowship__map { position: absolute; inset: 0; height: auto; }
   .fellowship__map text { font-size: 12px; }
-  .fellowship__body { width: 54%; min-height: 340px; padding: 28px; }
+  .fellowship__body { width: 58%; min-height: 340px; padding: 28px; }
 }
-@media (min-width: 64em) { .fellowship__body { min-height: 420px; padding: 44px; } }
+@media (min-width: 64em) { .fellowship__body { min-height: 380px; padding: 40px; } }
 
-/* A one-line pointer under the cards */
-.offers__more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--space-4); color: var(--muted); }
+/* A one-line pointer to the reading list, under the steps */
+.offers__more { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--space-4); color: var(--muted); }
 .offers__more > span { font-weight: 500; color: var(--text); }
 
 @media (min-width: 40em) and (max-width: 63.99em) {
@@ -460,14 +458,19 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .compare__table tfoot td:not(:first-child) { padding-top: var(--space-3); }
 }
 
-/* ---------- Contacts: who to ask, as a list beside the heading ---------- */
-.contacts { list-style: none; border-top: 1px solid var(--border-strong); }
-.contact { display: grid; gap: var(--space-2) var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--border); }
-.contact__who { display: grid; gap: 4px; justify-items: start; }
-.contact__who > p:last-child { max-width: 46ch; color: var(--muted); font-size: 0.9688rem; line-height: 1.55; text-wrap: pretty; }
-.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-@media (min-width: 40em) {
-  .contact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+/* ---------- Contact (home page): WhatsApp under the heading, two people beside it ----------
+   The two sit side by side from 40em, one below the other on phones. */
+.contact__join { margin-top: var(--space-1); }
+.contacts { list-style: none; display: grid; gap: var(--space-2) var(--gutter); }
+.contact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--space-3); background: var(--surface); border-radius: var(--radius-lg); }
+.contact .text-link { margin-top: auto; padding-top: var(--space-2); }
+.contact__name { font-family: var(--font-display); font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; letter-spacing: -0.01em; }
+.contact p { color: var(--muted); line-height: 1.55; text-wrap: balance; }
+@media (min-width: 40em) { .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Beside the heading, the panels are as tall as the text and button on the left */
+@media (min-width: 72em) {
+  .contacts { align-self: stretch; }
+  .contact { padding: 28px var(--space-4); }
 }
 
 /* Line drawings in the emblem's style */
@@ -501,81 +504,46 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   pointer-events: none;
 }
 
-/* A quieter background: a field of dots in the top right corner that fades out before it reaches the text */
-.has-dots > .container { position: relative; z-index: 1; }
-.has-dots::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle, var(--border-strong) 1.3px, transparent 1.9px) 100% 0 / 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 100% 0, #000 10%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 80% at 100% 0, #000 10%, transparent 100%);
+/* ---------- Split (home page: why, events, fellowship) ----------
+   The heading in the left third, its content in the other two, stacked on small screens. Side by side, the top of the
+   heading's capitals meets the top of the content. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-8); align-items: start; }
+.split__copy { display: grid; justify-items: start; gap: var(--space-2); }
+@media (min-width: 72em) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .split__copy { margin-top: -0.55rem; }
 }
-/* On phones the text takes the full width, so the dots step back */
-@media (max-width: 39.99em) { .has-dots::before { opacity: 0.5; } }
 
-/* Stats */
-.stats { display: grid; gap: var(--space-6); }
-.stat-block { position: relative; display: grid; align-content: start; gap: 10px; padding-top: 28px; border-top: 1px solid var(--border-strong); }
-.stat-block::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.stat-block__value { font-family: var(--font-display); font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: 600; letter-spacing: -0.02em; color: var(--accent); }
-.stat-block__desc { color: var(--text); }
-.stat-block__source { color: var(--muted); }
-.stat-block__source a { color: var(--text); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-.stat-block__source a:hover { color: var(--accent); }
-@media (min-width: 56em) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
+/* ---------- Why AI safety (home page) ----------
+   Two facts, one per row. From 40em the numbers share one column and the texts another. */
+.why { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); }
+.why__fact { display: grid; gap: var(--space-3) var(--space-6); align-items: start; }
+.why__fact + .why__fact { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.why__value { color: var(--accent); font-family: var(--font-display); font-size: var(--fs-display); line-height: 0.75; font-weight: 600; letter-spacing: -0.025em; }
+.why__text { display: grid; gap: var(--space-1); }
+.why__text > p:first-child { font-size: 1.25rem; line-height: 1.5; text-wrap: balance; }
+.why__source { color: var(--muted); }
+/* Like the other text links, underlined only on hover. The arrow is inline-block so the line stops before it. */
+.why__source a { color: var(--text); text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.why__source a > [aria-hidden] { display: inline-block; }
+.why__source a:hover { color: var(--accent); text-decoration-line: underline; }
+@media (min-width: 40em) {
+  .why { grid-template-columns: max-content minmax(0, 1fr); }
+  .why__fact { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  /* The first line of the text starts level with the number */
+  .why__text { margin-top: -0.45rem; }
+}
 
-/* ---------- Events: tabs and embed ---------- */
-.tabs__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
-.tabs__list { display: inline-flex; max-width: 100%; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: var(--bg); }
-.tabs__list button {
-  min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--muted);
-  font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer;
-  transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
-}
-.tabs__list button:hover { color: var(--text); }
-.tabs__list button[aria-selected="true"] { background: var(--text); color: var(--bg); }
-@media (max-width: 34em) {
-  .tabs__list { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .tabs__list button { padding: 8px 10px; }
-}
-.tabs__panel { display: grid; gap: var(--space-2); }
-.tabs__panel + .tabs__panel { margin-top: var(--space-6); }
-.tabs__note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px var(--space-3); color: var(--muted); }
-.tabs__note p { max-width: 60ch; }
-/* Home: the heading and the calendar tabs on one row, tabs aligned with the heading's baseline */
-.events-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
-.events-head__title { display: grid; justify-items: start; gap: var(--space-2); }
-#events { --embed-h: clamp(460px, 56vh, 580px); }
-#events .tabs__panel { gap: 12px; }
-.embed { height: var(--embed-h); overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
-.embed iframe { display: block; width: 100%; height: 100%; border: 0; }
-
-/* Events page: the calendar and the reading group card side by side from 64em.
-   Below that the card comes first, so the reading group isn't buried under the calendar;
-   on phones it drops its artwork to stay short. The card is .offer from the home page,
-   without the hover lift because the card itself is not a link. */
-.events-split { display: grid; gap: var(--space-6); }
-.events-split__main { min-width: 0; }
-.events-split__side { order: -1; display: grid; min-width: 0; }
-.offer--static:hover { transform: none; box-shadow: var(--shadow-1); border-color: var(--border); }
-.offer--static:hover .art-fill { opacity: 0.05; }
-.offer--static .weeks { align-self: stretch; font-size: 0.9688rem; }
-@media (max-width: 39.99em) { .events-split .offer__art { display: none; } }
-@media (min-width: 64em) {
-  .events-split { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
-  .events-split__side { order: 0; }
-  .events-split .tabs__list button { padding-inline: 14px; }
-  /* The calendar grows to the card's height, so both columns end on the same line */
-  .events-split__main { display: grid; grid-template-rows: auto 1fr; }
-  .events-split__main .tabs__panel { grid-template-rows: 1fr auto; }
-  .events-split__main .embed { position: relative; height: auto; min-height: var(--embed-h); }
-  .events-split__main .embed iframe { position: absolute; inset: 0; }
-}
+/* ---------- Event calendar (home page): the Luma embed in a frame ---------- */
+.calendar { height: var(--embed-h); overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+.calendar iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Steps: what we do, as one path. One cable runs through a node per step;
    on reveal it draws from 01 to 03 and each node lights up as the line reaches it.
-   Vertical on small screens (like .weeks), horizontal from 56em. Each whole step is its link. ---------- */
-/* A bit more air between a heading and the steps line than other sections get */
-.section-head:has(+ .steps, + .rise) { margin-bottom: clamp(64px, 8vw, 120px); }
+   Vertical on small screens, horizontal from 56em. Each whole step is its link. ---------- */
+/* Home: more air under the heading, because the curve climbs into it. Straight steps sit close to their heading. */
+.section-head:has(+ .rise) { margin-bottom: clamp(64px, 8vw, 120px); }
+.section-head:has(+ :is(.steps, .tracks)) { margin-bottom: clamp(32px, 3.5vw, 48px); }
 .steps { --node: 14px; --gap: var(--space-4); list-style: none; display: grid; gap: var(--gap); }
 .step { --at: calc(200ms + var(--i, 0) * var(--pace, 450ms)); position: relative; display: grid; align-content: start; gap: 6px; padding-left: calc(var(--node) + var(--space-3)); }
 /* The cable: a quiet track, and the accent line that draws over it */
@@ -659,54 +627,32 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 @media (min-width: 56em) and (prefers-reduced-motion: reduce) { .js .steps.is-visible ~ .rise__path--blue, .js .rise__path--blue { clip-path: none; } }
 
 /* ---------- Tracks of the fellowship (fellowship page) ----------
-   One card: a blue panel with the heading (the blue of the home page's fellowship card), and the tracks as rows beside
-   it. On phones and small tablets the panel sits on top. */
-.tracks { display: grid; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
-.tracks__panel { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); padding: 28px var(--space-3); background: var(--accent); color: #fff; }
-/* The drawing stretches to fill the panel. Its strokes keep their width, and the nodes are round line caps, so they
-   stay round. The margin leaves room for the nodes, which sit on the edge of the drawing. */
-.tracks__fork { width: calc(100% - 24px); max-width: 260px; height: 130px; margin: 12px; overflow: visible; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
-.tracks__fork path { vector-effect: non-scaling-stroke; }
-.tracks__node { stroke-width: 20; }
-.tracks__node--open { stroke: var(--accent); stroke-width: 14; }
-/* Same dots as the route on the home page's fellowship card */
-.tracks__later { stroke-dasharray: 1 8; }
-.tracks__body { padding: 0 var(--space-3); }
+   One white card with a row per track, under the section's heading. */
+.tracks { padding: 0 var(--space-3); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
 .tracks__list { list-style: none; }
 .track { display: flex; flex-direction: column; gap: var(--space-2); padding-block: 28px; scroll-margin-top: var(--space-3); }
 .track + .track, .track--later { border-top: 1px solid var(--border); }
 .track__art { flex: none; width: 56px; height: 56px; overflow: visible; }
 .track__text { display: grid; gap: 8px; }
-.track__text p { color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+.track__text p { max-width: 74ch; color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
 .track__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-3); font-size: 1rem; line-height: 1.6; }
 .track__foot .track__lead { color: var(--text); font-weight: 500; }
 /* Governance does not run yet: same row, in grey */
 .track--later .h3 { color: var(--muted); }
 .track--later .art-line { stroke: var(--muted); }
 @media (min-width: 40em) {
-  .tracks__panel { flex-direction: row; align-items: center; padding: 36px; }
-  .tracks__body { padding-inline: 36px; }
+  .tracks { padding-inline: 36px; }
   .track { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 28px; }
   .track__art { grid-row: span 2; }
   .track__foot { grid-column: 2; }
   .track--later .track__art { grid-row: auto; }
 }
 @media (min-width: 56em) {
-  /* Kept low, so that the whole card fits on a laptop screen */
-  .tracks { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
-  .tracks__panel { flex-direction: column; align-items: stretch; padding: 32px 36px; }
-  .tracks__panel .h2 { font-size: 2rem; line-height: 1.2; }
-  .tracks__fork { flex: 1 1 0; min-height: 160px; max-width: none; height: auto; }
-  .tracks__body { padding: 8px 40px; }
-  .track { padding-block: 20px; }
+  .tracks { padding: 8px 40px; }
 }
-/* On wide screens the card reaches past the page column by --bleed, at most 120px on each side. The panel's padding grows
-   with it, so the heading stays in line with the other headings. The width goes to a column for the track lead. */
+/* On wide screens the track lead gets a column of its own */
 @media (min-width: 72em) {
-  .tracks { --bleed: clamp(16px, (100vw - var(--content-max)) / 2 - 32px, 120px); margin-inline: calc(-1 * var(--bleed)); }
-  .tracks__panel { padding-left: max(36px, var(--bleed)); }
-  .tracks__body { padding-inline: 48px max(40px, var(--bleed) / 2); }
-  .track { grid-template-columns: 56px minmax(0, 1fr) 132px; column-gap: 32px; }
+  .track { grid-template-columns: 56px minmax(0, 1fr) 160px; column-gap: 28px; }
   .track__art { grid-row: auto; }
   .track__foot { grid-column: auto; flex-direction: column; padding-top: 2px; }
   .track__lead span { display: block; color: var(--muted); font-weight: 400; }
@@ -747,19 +693,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 @media (min-width: 56em) { .three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Questions: a quiet strip that closes the fellowship page */
-.questions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--gutter); padding: clamp(24px, 3vw, 36px); background: var(--surface); border-radius: var(--radius-lg); }
+.questions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: clamp(24px, 3vw, 36px); background: var(--surface); border-radius: var(--radius-lg); }
 .questions p { margin-top: 6px; color: var(--muted); }
 .questions__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--space-3); }
-
-/* Weeks: nodes on a cable */
-.weeks { list-style: none; display: grid; }
-.weeks li { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--space-2); align-items: baseline; padding: 12px 0 12px 30px; }
-.weeks li::before { content: ""; position: absolute; left: 4.25px; top: 0; bottom: 0; width: 1.5px; background: var(--border-strong); }
-.weeks li:first-child::before { top: 22px; }
-.weeks li:last-child::before { bottom: calc(100% - 22px); }
-.weeks li::after { content: ""; position: absolute; left: 0; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--bg); }
-.weeks__label { color: var(--muted); font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.weeks__topic { font-weight: 500; }
 
 /* ---------- Reading list ---------- */
 .readings { list-style: none; border-top: 1px solid var(--border); counter-reset: reading; }
@@ -833,23 +769,21 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .partners__logo svg, .partners__logo img { height: 28px; width: auto; }
 .team-card__role { color: var(--muted); }
 
-/* ---------- Team grid (About page) ----------
-   Portrait 4:5. Until a photo exists, the tile shows rings
-   that echo the arc of the logo, each tile from a slightly different point.
+/* ---------- Team (About page) ----------
+   One grid of equal portrait tiles, 4:5. Until a photo exists, a tile shows rings that echo the arc of the logo, each
+   tile from a slightly different point.
    With a photo (<img> inside the tile), a navy tint makes all photos match; hover shows the original colours. */
-.team-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
-@media (min-width: 40em) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 64em) { .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.member { display: grid; align-content: start; gap: 4px; }
+.team-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
+@media (min-width: 40em) { .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .team-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.member { display: grid; align-content: start; gap: 10px; }
 .member__photo {
-  --ring-x: 50%;
-  position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center;
-  width: 100%; aspect-ratio: 4 / 5; margin-bottom: 12px;
-  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  --ring-x: 50%; --ring: 14px;
+  position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 4 / 5;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
   background:
-    repeating-radial-gradient(circle at var(--ring-x) 118%, transparent 0 21px, rgba(23, 71, 194, 0.11) 21px 22px),
+    repeating-radial-gradient(circle at var(--ring-x) 118%, transparent 0 calc(var(--ring) - 1px), rgba(23, 71, 194, 0.13) calc(var(--ring) - 1px) var(--ring)),
     linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-  transition: transform var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease), border-color var(--duration-base) var(--ease);
 }
 .member:nth-child(4n+1) .member__photo { --ring-x: 18%; }
 .member:nth-child(4n+2) .member__photo { --ring-x: 72%; }
@@ -861,12 +795,8 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: color; opacity: 0.85;
   transition: opacity var(--duration-base) var(--ease);
 }
-.member:hover .member__photo { border-color: var(--border-strong); box-shadow: var(--shadow-1); }
 .member:hover .member__photo::after { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .member:hover .member__photo { transform: translateY(-3px); }
-}
-.member__name { font-family: var(--font-display); font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; letter-spacing: -0.015em; }
+.member__name { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
 .member__role { color: var(--muted); font-size: 0.9375rem; }
 
 /* ---------- Research page ----------
@@ -898,7 +828,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 @keyframes plot-draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
 
 /* Project cards. Each has two parts: a head band (a round mark and two short lines), a line, then the body
-   (title, text, for some a list of steps, and the links). Both bands have a field of dots at their right end;
+   (title, text, for some a list of tasks, and the links). Both bands have a field of dots at their right end;
    the winning project's band is pale blue, with a mini figure of its result, and the database card's band is white.
    data-reveal sits on the <li>, so the card's own hover lift isn't overridden by the reveal. */
 .projects { list-style: none; display: grid; gap: var(--gutter); }
@@ -949,14 +879,16 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .project__text { max-width: var(--measure); color: var(--muted); font-size: 0.9688rem; line-height: 1.6; text-wrap: pretty; }
 .project__block { display: grid; gap: var(--space-2); width: 100%; margin-top: var(--space-1); }
 .project__label { color: var(--muted); font-family: var(--font-display); font-size: 0.8125rem; line-height: 1.35; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-/* Steps: the nodes on a cable from the fellowship pages, with a narrow number column */
-.project__steps { font-size: 0.9688rem; line-height: 1.5; }
-.project__steps li { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 12px; padding-block: 9px; }
-.project__steps li::after { top: 16px; }
-.project__steps li:first-child::before { top: 21px; }
-.project__steps li:last-child::before { bottom: calc(100% - 21px); }
+/* A plain list: these are tasks, not steps, so no numbers and no dots */
+.project__list { list-style: none; border-top: 1px solid var(--border); font-size: 0.9688rem; line-height: 1.5; font-weight: 500; }
+.project__list li { padding-block: 10px; border-bottom: 1px solid var(--border); }
 .project__actions { margin-top: auto; padding-top: var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .project__actions a { position: relative; z-index: 1; }
+/* A slim row instead of a full card, for something that has little to show yet */
+.project--slim { grid-template-rows: none; justify-items: start; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--pad); }
+.project__slim-text { display: grid; gap: 4px; }
+.project--slim .text-link { position: relative; z-index: 1; }
+@media (min-width: 56em) { .project--slim { grid-template-columns: auto minmax(0, 1fr) auto; } }
 @media (min-width: 40em) {
   .project { --pad: var(--space-4); }
 }

@@ -52,8 +52,6 @@
   --fs-h1: clamp(2.125rem, 1.475rem + 2.7735vw, 3.25rem);
   --fs-h2: clamp(1.75rem, 1.3166rem + 1.849vw, 2.5rem);
   --lh-h2: clamp(2.25rem, 1.8166rem + 1.849vw, 3rem);
-  --fs-stat: clamp(2.25rem, 1.8166rem + 1.849vw, 3rem);
-  --lh-stat: clamp(2.5rem, 2.0666rem + 1.849vw, 3.25rem);
   --fs-h3: clamp(1.25rem, 1.1778rem + 0.3082vw, 1.375rem);
   --lh-h3: clamp(1.75rem, 1.6778rem + 0.3082vw, 1.875rem);
   --fs-lead: clamp(1.0625rem, 0.9903rem + 0.3082vw, 1.1875rem);
@@ -64,7 +62,7 @@
   --content-max: 1200px;
   --measure: 62ch;
   --intro-max: 680px;
-  --embed-h: clamp(520px, 62vh, 640px);
+  --embed-h: clamp(440px, 54vh, 540px);
   --margin: clamp(20px, 4vw, 40px);
   --gutter: clamp(16px, 2.2vw, 28px);
   --header-height: 68px;
