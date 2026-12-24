@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Impressum | Munich AI Safety (MAIS)</title>
+<title>Impressum | Munich AI Safety Initiative (MAISI)</title>
 <meta name="description" content="Legal notice for munichaisafety.com.">
 <link rel="canonical" href="https://munichaisafety.com/impressum">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Munich AI Safety (MAIS)">
-<meta property="og:title" content="Impressum | Munich AI Safety (MAIS)">
+<meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
+<meta property="og:title" content="Impressum | Munich AI Safety Initiative (MAISI)">
 <meta property="og:description" content="Legal notice for munichaisafety.com.">
 <meta property="og:url" content="https://munichaisafety.com/impressum">
 <meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
@@ -16,10 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
 <!-- Analytics: paste the GoatCounter snippet here once the account exists (see README.md). -->
 </head>
 <body>
@@ -27,34 +30,38 @@
 
 <header class="site-header" data-theme="dark">
   <div class="container site-header__inner">
-    <a class="site-header__logo" href="/" aria-label="Munich AI Safety, home"><canvas class="site-header__mark" data-mais-logo aria-hidden="true"></canvas><span>MAIS</span></a>
-    <nav class="site-header__nav" aria-label="Site">
-      <a href="/#paths">Start here</a>
-      <a href="/#events">Events</a>
-      <a href="/#volunteer">Get involved</a>
+    <a class="brand" href="/" aria-label="Munich AI Safety Initiative, home">
+      <canvas class="brand__mark" data-mais-logo aria-hidden="true"></canvas>
+      <span class="brand__name">MAISI</span>
+      <span class="brand__full">Munich AI Safety<br>Initiative</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/about">About</a>
+      <a href="/research">Research</a>
+      <a href="/resources">Resources</a>
     </nav>
-    <a class="btn btn-secondary" href="/student-initiative/">Students</a>
-    <a class="btn btn-primary" href="/join"><span class="label-long">Join the WhatsApp community</span><span class="label-short">Join us</span></a>
+    <a class="btn btn-primary btn-sm site-header__cta" href="/join"><span class="label-long">Join the community</span><span class="label-short">Join</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="page-hero" data-theme="dark" aria-labelledby="hero-title">
+  <section class="page-hero page-hero--compact" aria-labelledby="hero-title">
     <div class="container">
       <div class="page-hero__inner">
-        <p class="eyebrow page-hero__eyebrow">Legal notice</p>
-        <h1 id="hero-title" class="display">Impressum</h1>
+        <h1 id="hero-title" class="h1">Impressum</h1>
       </div>
     </div>
   </section>
-  <section class="section">
+
+  <section class="section section--flush">
     <div class="container">
-      <div class="prose body">
+      <div class="prose">
         
         <h2>Information according to § 5 DDG</h2>
         <address>
-          Munich AI Safety (MAIS)<br>
+          Munich AI Safety Initiative (MAISI)<br>
           Munich, Germany
         </address>
         <h2>Contact</h2>
@@ -62,7 +69,7 @@
         <h2>Responsible for content according to § 18 (2) MStV</h2>
         <!-- TODO before launch: German law requires a real name and a postal
              address where you can be reached (no PO box), both here and in the
-             § 5 DDG block above. If MAIS is a registered association (e.V.),
+             § 5 DDG block above. If MAISI is a registered association (e.V.),
              add the board members who represent it and the register court and
              number (e.g. Amtsgericht München, VR 12345). -->
         <p>[Full name]<br>[Street and number], [Postcode] München</p>
@@ -72,8 +79,8 @@
         <p>This website links to external websites whose content we have no control over. The respective provider or operator is always responsible for the content of linked pages. If we become aware of a legal violation, we will remove the link promptly.</p>
         <h2>Copyright</h2>
         <p>Content created by us on this website is subject to German copyright law. If you notice a copyright infringement, please let us know and we will remove the content concerned promptly.</p>
-        <h2>About MAIS</h2>
-        <p>Munich AI Safety (MAIS) is a volunteer-run learning community for students and professionals in Munich.</p>
+        <h2>About MAISI</h2>
+        <p>Munich AI Safety Initiative (MAISI) is a volunteer-run community of students and professionals in Munich.</p>
       </div>
     </div>
   </section>
@@ -81,22 +88,41 @@
 </main>
 
 <footer class="site-footer" data-theme="dark">
-  <div class="container site-footer__grid">
-    <div class="site-footer__col">
-      <p class="site-footer__name">Munich AI Safety (MAIS)</p>
-      <p>Munich, Germany</p>
-      <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="/" aria-label="Munich AI Safety Initiative, home"><canvas data-mais-logo aria-hidden="true"></canvas><span>Munich AI Safety Initiative</span></a>
+        <p>A community of students and professionals in Munich, learning about AI safety and working on it together.</p>
+        <a href="mailto:hello@safeaimunich.org">hello@safeaimunich.org</a>
+      </div>
+      <nav class="site-footer__col" aria-label="Fellowship">
+        <p class="site-footer__title">Fellowship</p>
+        <a href="/fellowships/ai-safety">AI Safety Fellowship</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Community">
+        <p class="site-footer__title">Community</p>
+        <a href="/#events">Events</a>
+        <a href="/#reading-group">Reading group</a>
+        <a href="/resources">Resources</a>
+        <a href="/join">WhatsApp</a>
+        <a href="/about">About us</a>
+        <a href="/research">Research</a>
+        <a href="https://luma.com/maissi" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Legal">
+        <p class="site-footer__title">Legal</p>
+        <a href="/impressum">Impressum</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
     </div>
-    <nav class="site-footer__col" aria-label="Legal">
-      <a href="/impressum">Impressum</a>
-      <a href="/privacy">Privacy policy</a>
-    </nav>
-    <nav class="site-footer__col" aria-label="Elsewhere">
-      <a href="/join">WhatsApp</a>
-      <a href="https://luma.com/munich-ai-safety" target="_blank" rel="noopener" data-goatcounter-click="luma-footer">Luma</a>
-    </nav>
+    <div class="site-footer__bottom">
+      <p>© 2026 Munich AI Safety Initiative (MAISI)</p>
+      <p>Munich, Germany</p>
+    </div>
   </div>
 </footer>
+
 <script src="assets/js/mais-net.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
