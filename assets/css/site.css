@@ -865,6 +865,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .project__fig .fig-old { color: var(--border-strong); }
 .project__fig .fig-new { color: var(--accent); }
 .project__icon { flex: none; margin-bottom: 0; background: var(--bg); }
+.project__logo { flex: none; width: 56px; height: 56px; }   /* a project's own logo in place of the round icon */
 .project__kind { color: var(--accent); font-family: var(--font-display); font-size: 0.8125rem; line-height: 1.35; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .project__sub { margin-top: 2px; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
 .project--winner .project__kind { color: #fff; }
