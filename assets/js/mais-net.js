@@ -168,9 +168,10 @@
       }
 
       ctx.clearRect(0, 0, W, H);
-      var yaw = o.yaw + (mo ? Math.sin(tt * 0.00006) * 0.16 : 0), pitch = o.pitch;
+      // On phones the net has its own area below the copy: seen more from the front, its peaks span the full width, and it stands on the lower edge
+      var yaw = (narrow ? -0.55 : o.yaw) + (mo ? Math.sin(tt * 0.00006) * 0.16 : 0), pitch = o.pitch;
       var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      var S = Math.min(W * (narrow ? 0.3 : 0.25), H * (narrow ? 0.42 : 0.5)), cx = W * (narrow ? 0.62 : 0.7), cy = H * 0.5, f = 4.2;
+      var S = Math.min(W * (narrow ? 0.46 : 0.25), H * (narrow ? 0.52 : 0.5)), cx = W * (narrow ? 0.44 : 0.7), cy = narrow ? H - 0.73 * S : H * 0.5, f = 4.2;
       var kMin = 1e9, kMax = -1e9, n, p;
       for (n = 0; n < live.length; n++) {
         p = live[n];
