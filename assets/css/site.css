@@ -211,11 +211,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .hero__sub { max-width: 42rem; font-size: var(--fs-body); line-height: var(--lh-body); }
 .hero__actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); width: 100%; margin-top: var(--space-1); }
 .hero__actions .text-link { align-self: center; padding-block: var(--space-1); }
-/* Phones: the copy sits at the top and the net has the rest of the screen below the buttons to itself, instead of lying faintly behind the text */
+/* Phones: the net lies behind the copy and runs down to the lower edge: faint behind the text, stronger below the buttons */
 @media (max-width: 39.99em) {
-  .hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--hero-peek)); }
-  .hero__inner { width: 100%; min-height: 0; padding-block: clamp(32px, 100svh * 0.2 - 112px, 80px) 0; }   /* more room above on tall phones */
-  .hero__net { order: 1; position: relative; inset: auto; flex: 1 0 200px; margin-top: -16px; opacity: 1; }
+  .hero__net { opacity: 1; -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.45) 55%, #000 80%); mask-image: linear-gradient(rgb(0 0 0 / 0.45) 55%, #000 80%); }
 }
 @media (min-width: 40em) {
   .hero__net { opacity: 1; }
