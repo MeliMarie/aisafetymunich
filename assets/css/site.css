@@ -268,15 +268,17 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
   .page-hero__logo { max-width: 500px; }
 }
 
-/* Fellowship page: a map like the one on the home page, smaller and with a route that draws itself (.fmap__* below).
+/* Fellowship page: navy, with a map like the one on the home page, smaller and with a route that draws itself (.fmap__* below).
    From 56em it fills the height of the hero at its right end; smaller screens don't show it and keep the plain hero. */
+.page-hero--map { background: var(--bg); border-bottom: 0; }
+.page-hero--map::before { display: none; }
 /* Phones don't show the map, so there the lower edge is a soft shore instead */
-@media (max-width: 55.99em) { .page-hero--map { border-bottom: 0; } .page-hero--map .page-hero__inner { padding-bottom: 88px; } }
+@media (max-width: 55.99em) { .page-hero--map .page-hero__inner { padding-bottom: 88px; } }
 @media (min-width: 56em) { .page-hero__coast { display: none; } }
 .page-hero__coast { position: absolute; z-index: 2; left: 0; bottom: -1px; width: 900px; max-width: none; height: 60px; fill: none; stroke: var(--accent); pointer-events: none; }
-.page-hero__coast .fmap__shore { fill: var(--bg); stroke: none; }
+.page-hero__coast .fmap__shore { fill: #fff; stroke: none; }
 .page-hero__map { display: none; }
-.page-hero__map svg { flex: none; width: auto; max-width: none; height: 100%; aspect-ratio: 540 / 330; }
+.page-hero__map svg { flex: none; width: auto; max-width: none; height: 82%; aspect-ratio: 540 / 330; overflow: visible; }   /* small enough that the outer line fits into the hero */
 /* The route draws itself from week 1 to week 6: a mask uncovers the dotted line, and each dot appears as the line
    reaches it (--d). It waits until the map is in view. The end state is the default, so with reduced motion
    (animations off) the finished map is shown. */
@@ -285,12 +287,13 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .page-hero__map :is(.fmap__dot, text) { transform-box: fill-box; transform-origin: center; animation: fmap-pop 0.45s var(--ease) var(--d, 0s) both; }
 .js .page-hero__map:not(.is-visible) :is(.fmap__draw, .fmap__dot, text) { animation-play-state: paused; }
 @keyframes fmap-pop { from { opacity: 0; transform: scale(0.3); } }
-.page-hero__map text { font-size: 12px; }
+.page-hero__map text { font-size: 14px; }
 @media (min-width: 56em) {
-  .page-hero--map::before { display: none; }
   .page-hero--map .page-hero__inner { max-width: none; justify-items: stretch; min-height: 380px; align-content: center; }
-  .page-hero--map .page-hero__copy { position: relative; z-index: 1; max-width: min(39rem, 56%); }
-  .page-hero__map { display: flex; justify-content: flex-end; position: absolute; inset: 0; overflow: hidden; }
+  .page-hero--map { --copy: min(39rem, 56%); }
+  .page-hero--map .page-hero__copy { position: relative; z-index: 1; max-width: var(--copy); }
+  /* The lines fade out before the text */
+  .page-hero__map { -webkit-mask-image: linear-gradient(90deg, transparent var(--copy), #000 calc(var(--copy) + 40px)); mask-image: linear-gradient(90deg, transparent var(--copy), #000 calc(var(--copy) + 40px)); display: flex; justify-content: flex-end; align-items: center; position: absolute; inset: 0; overflow: hidden; }
 }
 
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-1); }
@@ -337,48 +340,46 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .offer__actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .offer__actions a { position: relative; z-index: 1; }
 
-/* ---------- Our fellowship (home page): the text, and a contour map that runs off the edges of the section ----------
-   The map is scaled by its height and starts at the left, so wider screens see more land on the right. On small screens
-   it is a band below the text.
-   The text sits in a navy box that comes in from the left edge of the screen, with round corners on the right. The text lines up
-   with the headings of the other sections. */
-/* --water: the box here, in the navy of the header.
-   --glow: the light blue of the header's button */
-.section--map { --water: #0d1a2c; --glow: #63b3ff; }
-.section--map { overflow: hidden; background: var(--surface); }
-.fellowship__copy { --pad: min(20px, var(--margin) - 8px); margin-inline: calc(-1 * var(--pad)); padding: 32px var(--pad); position: relative; background: var(--water); --round: 20px; border-radius: 0 var(--round) var(--round) 0; --text: #fff; --muted: #b4c4d8; --border: rgba(255, 255, 255, 0.2); display: grid; justify-items: start; gap: var(--space-3); color: var(--text); }
-.fellowship__copy::before { content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 -100vw; background: inherit; }   /* the box up to the edge of the screen; the section cuts it off */
-.fellowship__copy .btn-primary { background: var(--water); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); }   /* same navy as the box, so it needs the outline */
-.fellowship__copy .btn-primary:hover { background: #fff; color: var(--water); }
+/* ---------- Our fellowship (home page): a navy band with the text on the left and a contour map across it ----------
+   The map is scaled by its height, so wider screens see more land on the right. Its lines run off the edges of the band and fade
+   out before the text (the gradient is in the svg). On small screens the lines are a quiet background
+   behind the text, without the route. */
+.section--map { --pad-y: calc(var(--section-y) * 0.5); padding-block: var(--pad-y); overflow: hidden; }
+.fellowship__copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--space-3); }
+.fellowship__copy .btn-primary { background: var(--bg); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); }   /* same navy as the band, so it needs the outline */
+.fellowship__copy .btn-primary:hover { background: #fff; color: var(--bg); }
 .fellowship__copy .btn:focus-visible { outline-color: #fff; }
-.fellowship__copy ::selection { background: var(--glow); color: var(--water); }
 .facts { width: 100%; font-size: 1rem; line-height: 1.5rem; border-top: 1px solid var(--border); }
 .facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-2); padding-block: 12px; border-bottom: 1px solid var(--border); }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 500; }
-.fellowship__map { height: 340px; margin: 56px calc(-1 * var(--margin)) calc(var(--section-y) * -0.7 + 28px); }
+.fellowship__map { position: absolute; inset: 0; }
 .fellowship__map svg { width: auto; max-width: none; height: 100%; aspect-ratio: 880 / 568; overflow: visible; }
-.fellowship__map svg text { font-size: 23px; stroke: var(--surface); stroke-width: 6; paint-order: stroke; } /* the outline keeps the lines off the labels */
-.fellowship__map text:first-of-type { transform: translateY(10px); }
-@media (min-width: 40em) { .fellowship__map svg text { font-size: 14px; } .fellowship__map text:first-of-type { transform: none; } }
+.fellowship__map svg text { font-size: 14px; stroke: var(--bg); stroke-width: 6; paint-order: stroke; } /* the outline keeps the lines off the labels */
+@media (max-width: 55.99em) {   /* only the lines, as a quiet background, with more room around the text */
+  .section--map { --pad-y: calc(var(--section-y) * 0.5 + 32px); }
+  .fellowship__map { opacity: 0.55; }
+  .fellowship__map :is(.fmap__route, .fmap__dot, text) { display: none; }
+}
 @media (min-width: 56em) {
   /* --w: the width of the page's content. --copy: the text gets a third of it, the map the rest */
   .section--map { --w: min(var(--content-max), 100vw - 2 * var(--margin)); --copy: max(21.5rem, var(--w) / 3); }
-  .fellowship { display: grid; align-items: center; min-height: 450px; }
-  .fellowship__copy { --pad: min(44px, var(--margin) - 12px); z-index: 1; width: calc(var(--copy) + 2 * var(--pad)); padding-block: 44px; }
+  .fellowship { display: grid; align-items: center; min-height: 420px; }
+  .fellowship__copy { width: var(--copy); }
   .fellowship__copy .h2 { font-size: calc(var(--fs-h2) * 1.1); line-height: 1.12; letter-spacing: -0.028em; }
   .fellowship__copy .facts { max-width: 26.5rem; }
-  /* Measured against the section. The map starts where the box ends, also on wide screens, and is as high as the box:
-     the same distance to the section's edges as its padding (.section--tight) */
-  .fellowship__map { position: absolute; inset: calc(var(--section-y) * 0.7) 0 calc(var(--section-y) * 0.7) calc(50% - var(--w) / 2 + var(--copy) - 10px); height: auto; margin: 0; }
+  .fellowship__copy .facts > div { padding-block: 9px; }
+  /* Measured against the section. The route starts right of the text, also on wide screens; the lines go on in all directions */
+  .fellowship__map { position: absolute; inset: var(--pad-y) 0 var(--pad-y) calc(50% - var(--w) / 2 + var(--copy) - 10px); }
 }
 
-/* The contour map: in blue on light. Also in the hero of the fellowship page (.page-hero__map) */
-:is(.fellowship__map, .page-hero__map) svg { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+/* The contour map: light lines and a white route on navy. Also in the hero of the fellowship page (.page-hero__map) */
+:is(.fellowship__map, .page-hero__map) svg { fill: none; stroke: #8cc6ff; stroke-linecap: round; stroke-linejoin: round; }
 :is(.fellowship__map, .page-hero__map) text { fill: var(--text); stroke: none; font-family: var(--font-text); font-weight: 500; text-anchor: middle; }
-.fmap__line { opacity: 0.36; stroke-width: 1.1; }
-.fmap__route { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 0.01 9; }   /* round dots */
-.fmap__dot { fill: var(--accent); stroke: none; }
+.fmap__line { opacity: 0.42; stroke-width: 1.1; }
+:is(.fellowship__map .fmap__line, .fmap__land .fmap__line) { stroke: url(#fmap-fade); opacity: 1; }   /* the gradient fades them out on the left */
+.fmap__route { stroke: #fff; stroke-width: 3; stroke-dasharray: 0.01 9; }   /* round dots */
+.fmap__dot { fill: #fff; stroke: none; }
 
 /* A one-line pointer to the reading list, under the steps */
 .offers__more { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--space-4); color: var(--muted); font-size: 0.9375rem; }
@@ -523,14 +524,21 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 
 /* Stats */
 .stats { display: grid; gap: var(--space-6); }
-.stat-block { position: relative; display: grid; align-content: start; gap: 10px; padding-top: 28px; border-top: 1px solid var(--border-strong); }
-.stat-block::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.stat-block { display: grid; align-content: start; gap: 10px; }
 .stat-block__value { font-family: var(--font-display); font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: 600; letter-spacing: -0.02em; color: var(--accent); }
-.stat-block__desc { color: var(--text); }
+.stat-block__desc { color: var(--text); text-wrap: balance; }
 .stat-block__source { color: var(--muted); }
 .stat-block__source a { color: var(--text); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .stat-block__source a:hover { color: var(--accent); }
-@media (min-width: 56em) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
+/* Why (home page): heading and sentence side by side, below them the two facts. Both rows share the same two
+   columns: the left one is wide enough for the heading in two lines, about as high as the sentence. */
+@media (min-width: 56em) {
+  .why .section-head, .why .stats { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 var(--space-8); align-items: start; }
+  .why .section-head { max-width: none; margin-bottom: 56px; }
+  .why .section-head .lead { padding-top: 6px; }   /* its first line sits level with the heading */
+  .why .stat-block { grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; }   /* the same gap after both numbers, however wide they are */
+  .why .stat-block__value { grid-row: span 2; line-height: 1; }
+}
 
 /* ---------- Event calendar (home page): the Luma embed in a frame ---------- */
 .calendar { height: var(--embed-h); overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
@@ -634,7 +642,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 .track__art { flex: none; width: 56px; height: 56px; margin-left: -5px; overflow: visible; }   /* the drawings have a little air on the left */
 .track__text { display: grid; gap: 8px; }
 .track__text .track__kind { color: var(--accent); font-family: var(--font-display); font-size: 0.8125rem; line-height: 1.35; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.track__title { margin-top: -2px; font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.track__title { margin-top: -2px; font-family: var(--font-display); font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .track__text p { max-width: 74ch; color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
 .track__foot { display: grid; justify-items: start; gap: 4px; font-size: 1rem; line-height: 1.6; }
 .track__foot .track__lead { color: var(--text); }
@@ -685,7 +693,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-height)); padding-
 
 /* Questions: closes the fellowship page. No box: it stands directly on the section, the text on the left and the ways to write on the right */
 .questions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); }
-.questions .h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); line-height: 1.2; }   /* as large as the names of the tracks */
+.questions .h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); line-height: 1.2; }
 .questions p { max-width: 38rem; margin-top: 8px; color: var(--muted); }
 .questions__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--space-3); }
 
