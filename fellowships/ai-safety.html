@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Safety Fellowship | Munich AI Safety Initiative (MAISI)</title>
-<meta name="description" content="A six-week research sprint for students at Munich universities: work on your own project in alignment and interpretability or in compute verification.">
+<meta name="description" content="A six-week research sprint for students at Munich universities: work on your own project in mechanistic interpretability, alignment and evaluations, or compute verification.">
 <link rel="canonical" href="https://munichaisafety.com/fellowships/ai-safety">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Munich AI Safety Initiative (MAISI)">
 <meta property="og:title" content="AI Safety Fellowship | Munich AI Safety Initiative (MAISI)">
-<meta property="og:description" content="A six-week research sprint for students at Munich universities: work on your own project in alignment and interpretability or in compute verification.">
+<meta property="og:description" content="A six-week research sprint for students at Munich universities: work on your own project in mechanistic interpretability, alignment and evaluations, or compute verification.">
 <meta property="og:url" content="https://munichaisafety.com/fellowships/ai-safety">
 <meta property="og:image" content="https://munichaisafety.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "AI Safety Fellowship",
-  "description": "A six-week research sprint for students in Munich: each fellow works on their own AI safety research project, in alignment and interpretability or in compute verification.",
+  "description": "A six-week research sprint for students in Munich: each fellow works on their own AI safety research project, in mechanistic interpretability, alignment and evaluations, or compute verification.",
   "url": "https://munichaisafety.com/fellowships/ai-safety",
   "inLanguage": "en",
   "provider": {
@@ -120,7 +120,7 @@
           <span class="step__node" aria-hidden="true"></span>
           <span class="step__num" aria-hidden="true">02</span>
           <h3 class="step__title">Choose a topic</h3>
-          <p class="step__text">Pick a topic in alignment and interpretability or in compute verification. It can be a new question or a replication.</p>
+          <p class="step__text">Pick a topic in mechanistic interpretability, alignment and evaluations, or compute verification. It can be a new question or a replication.</p>
         </li>
         <li class="step" style="--i:2">
           <span class="step__node" aria-hidden="true"></span>
@@ -141,20 +141,35 @@
       </div>
       <div class="tracks" data-reveal>
         <ul class="tracks__list" role="list">
-          <li class="track" id="alignment-and-interpretability">
+          <li class="track" id="mechanistic-interpretability">
+            <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
+              <path class="art-line art-line--thin" d="M5 8L20 8M5 8L20 20M5 8L20 32M5 20L20 8M5 20L20 20M5 20L20 32M5 32L20 8M5 32L20 20M5 32L20 32M20 8L35 13M20 8L35 27M20 20L35 13M20 20L35 27M20 32L35 13M20 32L35 27"/>
+              <circle class="art-node" cx="5" cy="8" r="1.8"/><circle class="art-node" cx="5" cy="20" r="1.8"/><circle class="art-node" cx="5" cy="32" r="1.8"/><circle class="art-node" cx="35" cy="13" r="1.8"/><circle class="art-node" cx="35" cy="27" r="1.8"/>
+              <circle class="art-badge" cx="20" cy="8" r="2.4"/><circle class="art-badge" cx="20" cy="20" r="2.4"/><circle class="art-badge" cx="20" cy="32" r="2.4"/>
+            </svg>
+            <div class="track__text">
+              <p class="track__kind">Track 1</p>
+              <h3 class="track__title">Mechanistic interpretability</h3>
+              <p>How can we look inside a model to understand why it behaves the way it does? Which internal features and circuits produce a given answer?</p>
+            </div>
+            <div class="track__foot">
+              <p class="track__lead"><span>Track lead:</span> Begüm Balat</p>
+            </div>
+          </li>
+          <li class="track" id="alignment-and-evaluations">
             <svg class="track__art" viewBox="0 0 40 40" aria-hidden="true">
               <path class="art-line" d="M20 2L35 7.5V19C35 28 29 34.5 20 38C11 34.5 5 28 5 19V7.5Z"/>
               <path class="art-line art-line--thin" d="M12.5 13.5L20 10M12.5 13.5L20 18.5M12.5 13.5L20 27M12.5 23.5L20 10M12.5 23.5L20 18.5M12.5 23.5L20 27M20 10L27.5 18.5M20 18.5L27.5 18.5M20 27L27.5 18.5"/>
               <circle class="art-node" cx="12.5" cy="13.5" r="1.8"/><circle class="art-node" cx="12.5" cy="23.5" r="1.8"/><circle class="art-node" cx="20" cy="10" r="1.8"/><circle class="art-node" cx="20" cy="18.5" r="1.8"/><circle class="art-node" cx="20" cy="27" r="1.8"/>
-              <circle class="art-badge" cx="27.5" cy="18.5" r="3"/>
+              <circle class="art-badge" cx="27.5" cy="18.5" r="2.4"/>
             </svg>
             <div class="track__text">
-              <p class="track__kind">Track 1</p>
-              <h3 class="track__title">Alignment and interpretability</h3>
-              <p>How do we make sure AI systems do what we intend, even as they become more capable? And how can we look inside a model to understand why it behaves the way it does?</p>
+              <p class="track__kind">Track 2</p>
+              <h3 class="track__title">Alignment and evaluations</h3>
+              <p>How do we make sure AI systems do what we intend, even as they become more capable? And how do we test whether a model deceives, cheats or pursues goals of its own?</p>
             </div>
             <div class="track__foot">
-              <p class="track__lead"><span>Track lead:</span> Begüm Balat</p>
+              <p class="track__lead"><span>Track lead:</span> Julius Uhlmann</p>
             </div>
           </li>
           <li class="track" id="compute-verification">
@@ -164,7 +179,7 @@
               <circle class="art-badge" cx="29" cy="11" r="6"/><path class="art-check" d="M26.5 11l2 2 3.3-3.6"/>
             </svg>
             <div class="track__text">
-              <p class="track__kind">Track 2</p>
+              <p class="track__kind">Track 3</p>
               <h3 class="track__title">Compute verification</h3>
               <p>Countries can't yet check that others keep to international agreements on AI. How do you prove what a cluster was used for without exposing the model or the data?</p>
             </div>
@@ -181,7 +196,7 @@
           </svg>
           <div class="track__text">
             <h3 class="h3">Governance</h3>
-            <p>We are interested in pursuing this as a third track. It is in planning for Summer Semester 2027.</p>
+            <p>We are interested in pursuing this as a fourth track. It is in planning for Summer Semester 2027.</p>
           </div>
         </div>
       </div>
